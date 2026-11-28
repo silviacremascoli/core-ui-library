@@ -1,0 +1,149 @@
+/* Layout */
+
+/* Flex utilities */
+.cui-flex { display: flex; }
+.cui-inline-flex { display: inline-flex; }
+.cui-flex-col { flex-direction: column; }
+.cui-flex-wrap { flex-wrap: wrap; }
+.cui-items-center { align-items: center; }
+.cui-justify-center { justify-content: center; }
+
+/* Display utilities */
+.cui-block { display: block; }
+.cui-inline-block { display: inline-block; }
+.cui-grid { display: grid; }
+.cui-inline { display: inline; }
+
+/* Display utilities, per breakpoint (viewport-based; grid columns have
+   container-aware hide/show props instead — see Grid.css)
+*/
+
+/* Breakpoints: sm 576px, md 768px, lg 992px, xl 1200px, xxl 1400px */
+@media (min-width: 576px) {
+  .cui-block-sm { display: block; }
+  .cui-hidden-sm { display: none; }
+}
+@media (min-width: 768px) {
+  .cui-block-md { display: block; }
+  .cui-hidden-md { display: none; }
+}
+@media (min-width: 992px) {
+  .cui-block-lg { display: block; }
+  .cui-hidden-lg { display: none; }
+}
+@media (min-width: 1200px) {
+  .cui-block-xl { display: block; }
+  .cui-hidden-xl { display: none; }
+}
+@media (min-width: 1400px) {
+  .cui-block-xxl { display: block; }
+  .cui-hidden-xxl { display: none; }
+}
+
+/* Flexbox utilities (base) */
+.cui-flex-row{flex-direction:row}
+.cui-flex-row-reverse{flex-direction:row-reverse}
+.cui-flex-col{flex-direction:column}
+.cui-flex-col-reverse{flex-direction:column-reverse}
+.cui-justify-start{justify-content:start}
+.cui-justify-center{justify-content:center}
+.cui-justify-end{justify-content:end}
+.cui-justify-between{justify-content:between}
+.cui-justify-around{justify-content:around}
+.cui-justify-evenly{justify-content:evenly}
+.cui-items-start{align-items:start}
+.cui-items-center{align-items:center}
+.cui-items-end{align-items:end}
+.cui-items-stretch{align-items:stretch}
+.cui-items-baseline{align-items:baseline}
+
+@media (min-width: 576px) {
+  .cui-flex-row-sm{flex-direction:row}
+  .cui-flex-row-reverse-sm{flex-direction:row-reverse}
+  .cui-flex-col-sm{flex-direction:column}
+  .cui-flex-col-reverse-sm{flex-direction:column-reverse}
+  .cui-justify-start-sm{justify-content:start}
+  .cui-justify-center-sm{justify-content:center}
+  .cui-justify-end-sm{justify-content:end}
+  .cui-justify-between-sm{justify-content:between}
+  .cui-justify-around-sm{justify-content:around}
+  .cui-justify-evenly-sm{justify-content:evenly}
+  .cui-items-start-sm{align-items:start}
+  .cui-items-center-sm{align-items:center}
+  .cui-items-end-sm{align-items:end}
+  .cui-items-stretch-sm{align-items:stretch}
+  .cui-items-baseline-sm{align-items:baseline}
+}
+
+@media (min-width: 768px) {
+  .cui-flex-row-md{flex-direction:row}
+  .cui-flex-row-reverse-md{flex-direction:row-reverse}
+  .cui-flex-col-md{flex-direction:column}
+  .cui-flex-col-reverse-md{flex-direction:column-reverse}
+  .cui-justify-start-md{justify-content:start}
+  .cui-justify-center-md{justify-content:center}
+  .cui-justify-end-md{justify-content:end}
+  .cui-justify-between-md{justify-content:between}
+  .cui-justify-around-md{justify-content:around}
+  .cui-justify-evenly-md{justify-content:evenly}
+  .cui-items-start-md{align-items:start}
+  .cui-items-center-md{align-items:center}
+  .cui-items-end-md{align-items:end}
+  .cui-items-stretch-md{align-items:stretch}
+  .cui-items-baseline-md{align-items:baseline}
+}
+
+@media (min-width: 992px) {
+  .cui-flex-row-lg{flex-direction:row}
+  .cui-flex-row-reverse-lg{flex-direction:row-reverse}
+  .cui-flex-col-lg{flex-direction:column}
+  .cui-flex-col-reverse-lg{flex-direction:column-reverse}
+  .cui-justify-start-lg{justify-content:start}
+  .cui-justify-center-lg{justify-content:center}
+  .cui-justify-end-lg{justify-content:end}
+  .cui-justify-between-lg{justify-content:between}
+  .cui-justify-around-lg{justify-content:around}
+  .cui-justify-evenly-lg{justify-content:evenly}
+  .cui-items-start-lg{align-items:start}
+  .cui-items-center-lg{align-items:center}
+  .cui-items-end-lg{align-items:end}
+  .cui-items-stretch-lg{align-items:stretch}
+  .cui-items-baseline-lg{align-items:baseline}
+}
+
+@media (min-width: 1200px) {
+  .cui-flex-row-xl{flex-direction:row}
+  .cui-flex-row-reverse-xl{flex-direction:row-reverse}
+  .cui-flex-col-xl{flex-direction:column}
+  .cui-flex-col-reverse-xl{flex-direction:column-reverse}
+  .cui-justify-start-xl{justify-content:start}
+  .cui-justify-center-xl{justify-content:center}
+  .cui-justify-end-xl{justify-content:end}
+  .cui-justify-between-xl{justify-content:between}
+  .cui-justify-around-xl{justify-content:around}
+  .cui-justify-evenly-xl{justify-content:evenly}
+  .cui-items-start-xl{align-items:start}
+  .cui-items-center-xl{align-items:center}
+  .cui-items-end-xl{align-items:end}
+  .cui-items-stretch-xl{align-items:stretch}
+  .cui-items-baseline-xl{align-items:baseline}
+}
+
+@media (min-width: 1400px) {
+  .cui-flex-row-xxl{flex-direction:row}
+  .cui-flex-row-reverse-xxl{flex-direction:row-reverse}
+  .cui-flex-col-xxl{flex-direction:column}
+  .cui-flex-col-reverse-xxl{flex-direction:column-reverse}
+  .cui-justify-start-xxl{justify-content:start}
+  .cui-justify-center-xxl{justify-content:center}
+  .cui-justify-end-xxl{justify-content:end}
+  .cui-justify-between-xxl{justify-content:between}
+  .cui-justify-around-xxl{justify-content:around}
+  .cui-justify-evenly-xxl{justify-content:evenly}
+  .cui-items-start-xxl{align-items:start}
+  .cui-items-center-xxl{align-items:center}
+  .cui-items-end-xxl{align-items:end}
+  .cui-items-stretch-xxl{align-items:stretch}
+  .cui-items-baseline-xxl{align-items:baseline}
+}
+

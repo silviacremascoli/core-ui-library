@@ -1,0 +1,281 @@
+/* Text utilities */
+
+/* Typography utilities */
+.cui-text-xs { font-size: var(--cui-font-size-xs); }
+.cui-text-sm { font-size: var(--cui-font-size-sm); }
+.cui-text-base { font-size: var(--cui-font-size-base); }
+.cui-text-lg { font-size: var(--cui-font-size-lg); }
+.cui-text-xl { font-size: var(--cui-font-size-xl); }
+.cui-text-2xl { font-size: var(--cui-font-size-2xl); }
+.cui-text-3xl { font-size: var(--cui-font-size-3xl); }
+
+.cui-font-normal { font-weight: var(--cui-font-weight-normal); }
+.cui-font-medium { font-weight: var(--cui-font-weight-medium); }
+.cui-font-bold { font-weight: var(--cui-font-weight-bold); }
+.cui-font-strong { font-weight: var(--cui-font-weight-strong); }
+
+.cui-line-height-tight { line-height: var(--cui-line-height-tight); }
+.cui-line-height-normal { line-height: var(--cui-line-height-normal); }
+.cui-line-height-relaxed { line-height: var(--cui-line-height-relaxed); }
+
+.cui-text-left { text-align: left; }
+.cui-text-center { text-align: center; }
+.cui-text-right { text-align: right; }
+.cui-text-justify { text-align: justify; }
+.cui-text-nowrap { white-space: nowrap; }
+
+/* Text alignment utilities, per breakpoint (viewport-based, min-width).
+   Blocks run sm → xxl so that when several apply, the higher breakpoint
+   wins (equal specificity, later source order). The base cui-text-* rules
+   above cover everything below sm. */
+@media (min-width: 576px) {
+  .cui-text-left-sm { text-align: left; }
+  .cui-text-center-sm { text-align: center; }
+  .cui-text-right-sm { text-align: right; }
+  .cui-text-justify-sm { text-align: justify; }
+}
+@media (min-width: 768px) {
+  .cui-text-left-md { text-align: left; }
+  .cui-text-center-md { text-align: center; }
+  .cui-text-right-md { text-align: right; }
+  .cui-text-justify-md { text-align: justify; }
+}
+@media (min-width: 992px) {
+  .cui-text-left-lg { text-align: left; }
+  .cui-text-center-lg { text-align: center; }
+  .cui-text-right-lg { text-align: right; }
+  .cui-text-justify-lg { text-align: justify; }
+}
+@media (min-width: 1200px) {
+  .cui-text-left-xl { text-align: left; }
+  .cui-text-center-xl { text-align: center; }
+  .cui-text-right-xl { text-align: right; }
+  .cui-text-justify-xl { text-align: justify; }
+}
+@media (min-width: 1400px) {
+  .cui-text-left-xxl { text-align: left; }
+  .cui-text-center-xxl { text-align: center; }
+  .cui-text-right-xxl { text-align: right; }
+  .cui-text-justify-xxl { text-align: justify; }
+}
+
+/* Muted text */
+.cui-text-muted { color: var(--cui-color-text-light); }
+
+/* Fluid typography utilities */
+.cui-text-fluid-lg { font-size: var(--cui-font-size-fluid-lg); }
+.cui-text-fluid-xl { font-size: var(--cui-font-size-fluid-xl); }
+.cui-text-fluid-2xl { font-size: var(--cui-font-size-fluid-2xl); }
+.cui-text-fluid-3xl { font-size: var(--cui-font-size-fluid-3xl); }
+
+/* Font size utilities, arbitrary px (base) */
+.cui-text-\[8px\]{font-size:8px}
+.cui-text-\[9px\]{font-size:9px}
+.cui-text-\[10px\]{font-size:10px}
+.cui-text-\[11px\]{font-size:11px}
+.cui-text-\[12px\]{font-size:12px}
+.cui-text-\[13px\]{font-size:13px}
+.cui-text-\[14px\]{font-size:14px}
+.cui-text-\[15px\]{font-size:15px}
+.cui-text-\[16px\]{font-size:16px}
+.cui-text-\[17px\]{font-size:17px}
+.cui-text-\[18px\]{font-size:18px}
+.cui-text-\[19px\]{font-size:19px}
+.cui-text-\[20px\]{font-size:20px}
+.cui-text-\[21px\]{font-size:21px}
+.cui-text-\[22px\]{font-size:22px}
+.cui-text-\[23px\]{font-size:23px}
+.cui-text-\[24px\]{font-size:24px}
+.cui-text-\[25px\]{font-size:25px}
+.cui-text-\[26px\]{font-size:26px}
+.cui-text-\[27px\]{font-size:27px}
+.cui-text-\[28px\]{font-size:28px}
+.cui-text-\[29px\]{font-size:29px}
+.cui-text-\[30px\]{font-size:30px}
+.cui-text-\[31px\]{font-size:31px}
+.cui-text-\[32px\]{font-size:32px}
+.cui-text-\[33px\]{font-size:33px}
+.cui-text-\[34px\]{font-size:34px}
+.cui-text-\[35px\]{font-size:35px}
+.cui-text-\[36px\]{font-size:36px}
+.cui-text-\[37px\]{font-size:37px}
+.cui-text-\[38px\]{font-size:38px}
+.cui-text-\[39px\]{font-size:39px}
+.cui-text-\[40px\]{font-size:40px}
+.cui-text-\[41px\]{font-size:41px}
+.cui-text-\[42px\]{font-size:42px}
+.cui-text-\[43px\]{font-size:43px}
+.cui-text-\[44px\]{font-size:44px}
+.cui-text-\[45px\]{font-size:45px}
+.cui-text-\[46px\]{font-size:46px}
+.cui-text-\[47px\]{font-size:47px}
+.cui-text-\[48px\]{font-size:48px}
+.cui-text-\[49px\]{font-size:49px}
+.cui-text-\[50px\]{font-size:50px}
+.cui-text-\[51px\]{font-size:51px}
+.cui-text-\[52px\]{font-size:52px}
+.cui-text-\[53px\]{font-size:53px}
+.cui-text-\[54px\]{font-size:54px}
+.cui-text-\[55px\]{font-size:55px}
+.cui-text-\[56px\]{font-size:56px}
+.cui-text-\[57px\]{font-size:57px}
+.cui-text-\[58px\]{font-size:58px}
+.cui-text-\[59px\]{font-size:59px}
+.cui-text-\[60px\]{font-size:60px}
+.cui-text-\[61px\]{font-size:61px}
+.cui-text-\[62px\]{font-size:62px}
+.cui-text-\[63px\]{font-size:63px}
+.cui-text-\[64px\]{font-size:64px}
+.cui-text-\[65px\]{font-size:65px}
+.cui-text-\[66px\]{font-size:66px}
+.cui-text-\[67px\]{font-size:67px}
+.cui-text-\[68px\]{font-size:68px}
+.cui-text-\[69px\]{font-size:69px}
+.cui-text-\[70px\]{font-size:70px}
+.cui-text-\[71px\]{font-size:71px}
+.cui-text-\[72px\]{font-size:72px}
+.cui-text-\[73px\]{font-size:73px}
+.cui-text-\[74px\]{font-size:74px}
+.cui-text-\[75px\]{font-size:75px}
+.cui-text-\[76px\]{font-size:76px}
+.cui-text-\[77px\]{font-size:77px}
+.cui-text-\[78px\]{font-size:78px}
+.cui-text-\[79px\]{font-size:79px}
+.cui-text-\[80px\]{font-size:80px}
+.cui-text-\[81px\]{font-size:81px}
+.cui-text-\[82px\]{font-size:82px}
+.cui-text-\[83px\]{font-size:83px}
+.cui-text-\[84px\]{font-size:84px}
+.cui-text-\[85px\]{font-size:85px}
+.cui-text-\[86px\]{font-size:86px}
+.cui-text-\[87px\]{font-size:87px}
+.cui-text-\[88px\]{font-size:88px}
+.cui-text-\[89px\]{font-size:89px}
+.cui-text-\[90px\]{font-size:90px}
+.cui-text-\[91px\]{font-size:91px}
+.cui-text-\[92px\]{font-size:92px}
+.cui-text-\[93px\]{font-size:93px}
+.cui-text-\[94px\]{font-size:94px}
+.cui-text-\[95px\]{font-size:95px}
+.cui-text-\[96px\]{font-size:96px}
+.cui-text-\[97px\]{font-size:97px}
+.cui-text-\[98px\]{font-size:98px}
+.cui-text-\[99px\]{font-size:99px}
+.cui-text-\[100px\]{font-size:100px}
+
+@media (min-width: 576px) {
+  .cui-text-sm-xs{font-size:var(--cui-font-size-xs)}
+  .cui-text-sm-sm{font-size:var(--cui-font-size-sm)}
+  .cui-text-sm-base{font-size:var(--cui-font-size-base)}
+  .cui-text-sm-lg{font-size:var(--cui-font-size-lg)}
+  .cui-text-sm-xl{font-size:var(--cui-font-size-xl)}
+  .cui-text-sm-2xl{font-size:var(--cui-font-size-2xl)}
+  .cui-text-sm-3xl{font-size:var(--cui-font-size-3xl)}
+  .cui-text-sm-4xl{font-size:var(--cui-font-size-4xl)}
+}
+@media (min-width: 768px) {
+  .cui-text-md-xs{font-size:var(--cui-font-size-xs)}
+  .cui-text-md-sm{font-size:var(--cui-font-size-sm)}
+  .cui-text-md-base{font-size:var(--cui-font-size-base)}
+  .cui-text-md-lg{font-size:var(--cui-font-size-lg)}
+  .cui-text-md-xl{font-size:var(--cui-font-size-xl)}
+  .cui-text-md-2xl{font-size:var(--cui-font-size-2xl)}
+  .cui-text-md-3xl{font-size:var(--cui-font-size-3xl)}
+  .cui-text-md-4xl{font-size:var(--cui-font-size-4xl)}
+}
+@media (min-width: 992px) {
+  .cui-text-lg-xs{font-size:var(--cui-font-size-xs)}
+  .cui-text-lg-sm{font-size:var(--cui-font-size-sm)}
+  .cui-text-lg-base{font-size:var(--cui-font-size-base)}
+  .cui-text-lg-lg{font-size:var(--cui-font-size-lg)}
+  .cui-text-lg-xl{font-size:var(--cui-font-size-xl)}
+  .cui-text-lg-2xl{font-size:var(--cui-font-size-2xl)}
+  .cui-text-lg-3xl{font-size:var(--cui-font-size-3xl)}
+  .cui-text-lg-4xl{font-size:var(--cui-font-size-4xl)}
+}
+@media (min-width: 1200px) {
+  .cui-text-xl-xs{font-size:var(--cui-font-size-xs)}
+  .cui-text-xl-sm{font-size:var(--cui-font-size-sm)}
+  .cui-text-xl-base{font-size:var(--cui-font-size-base)}
+  .cui-text-xl-lg{font-size:var(--cui-font-size-lg)}
+  .cui-text-xl-xl{font-size:var(--cui-font-size-xl)}
+  .cui-text-xl-2xl{font-size:var(--cui-font-size-2xl)}
+  .cui-text-xl-3xl{font-size:var(--cui-font-size-3xl)}
+  .cui-text-xl-4xl{font-size:var(--cui-font-size-4xl)}
+}
+@media (min-width: 1400px) {
+  .cui-text-xxl-xs{font-size:var(--cui-font-size-xs)}
+  .cui-text-xxl-sm{font-size:var(--cui-font-size-sm)}
+  .cui-text-xxl-base{font-size:var(--cui-font-size-base)}
+  .cui-text-xxl-lg{font-size:var(--cui-font-size-lg)}
+  .cui-text-xxl-xl{font-size:var(--cui-font-size-xl)}
+  .cui-text-xxl-2xl{font-size:var(--cui-font-size-2xl)}
+  .cui-text-xxl-3xl{font-size:var(--cui-font-size-3xl)}
+  .cui-text-xxl-4xl{font-size:var(--cui-font-size-4xl)}
+}
+
+/* Line height utilities */
+.cui-line-height-compact{line-height:var(--cui-line-height-compact)}
+.cui-line-height-tight{line-height:var(--cui-line-height-tight)}
+.cui-line-height-normal{line-height:var(--cui-line-height-normal)}
+.cui-line-height-relaxed{line-height:var(--cui-line-height-relaxed)}
+.cui-line-height-\[1\.0\]{line-height:1.0}
+.cui-line-height-\[1\.05\]{line-height:1.05}
+.cui-line-height-\[1\.1\]{line-height:1.1}
+.cui-line-height-\[1\.15\]{line-height:1.15}
+.cui-line-height-\[1\.2\]{line-height:1.2}
+.cui-line-height-\[1\.25\]{line-height:1.25}
+.cui-line-height-\[1\.3\]{line-height:1.3}
+.cui-line-height-\[1\.35\]{line-height:1.35}
+.cui-line-height-\[1\.4\]{line-height:1.4}
+.cui-line-height-\[1\.45\]{line-height:1.45}
+.cui-line-height-\[1\.5\]{line-height:1.5}
+.cui-line-height-\[1\.55\]{line-height:1.55}
+.cui-line-height-\[1\.6\]{line-height:1.6}
+.cui-line-height-\[1\.65\]{line-height:1.65}
+.cui-line-height-\[1\.7\]{line-height:1.7}
+.cui-line-height-\[1\.75\]{line-height:1.75}
+.cui-line-height-\[1\.8\]{line-height:1.8}
+.cui-line-height-\[1\.85\]{line-height:1.85}
+.cui-line-height-\[1\.9\]{line-height:1.9}
+.cui-line-height-\[1\.95\]{line-height:1.95}
+.cui-line-height-\[2\.0\]{line-height:2.0}
+
+@media (min-width: 576px) {
+  .cui-line-height-sm-compact{line-height:var(--cui-line-height-compact)}
+  .cui-line-height-sm-tight{line-height:var(--cui-line-height-tight)}
+  .cui-line-height-sm-normal{line-height:var(--cui-line-height-normal)}
+  .cui-line-height-sm-relaxed{line-height:var(--cui-line-height-relaxed)}
+}
+@media (min-width: 768px) {
+  .cui-line-height-md-compact{line-height:var(--cui-line-height-compact)}
+  .cui-line-height-md-tight{line-height:var(--cui-line-height-tight)}
+  .cui-line-height-md-normal{line-height:var(--cui-line-height-normal)}
+  .cui-line-height-md-relaxed{line-height:var(--cui-line-height-relaxed)}
+}
+@media (min-width: 992px) {
+  .cui-line-height-lg-compact{line-height:var(--cui-line-height-compact)}
+  .cui-line-height-lg-tight{line-height:var(--cui-line-height-tight)}
+  .cui-line-height-lg-normal{line-height:var(--cui-line-height-normal)}
+  .cui-line-height-lg-relaxed{line-height:var(--cui-line-height-relaxed)}
+}
+@media (min-width: 1200px) {
+  .cui-line-height-xl-compact{line-height:var(--cui-line-height-compact)}
+  .cui-line-height-xl-tight{line-height:var(--cui-line-height-tight)}
+  .cui-line-height-xl-normal{line-height:var(--cui-line-height-normal)}
+  .cui-line-height-xl-relaxed{line-height:var(--cui-line-height-relaxed)}
+}
+@media (min-width: 1400px) {
+  .cui-line-height-xxl-compact{line-height:var(--cui-line-height-compact)}
+  .cui-line-height-xxl-tight{line-height:var(--cui-line-height-tight)}
+  .cui-line-height-xxl-normal{line-height:var(--cui-line-height-normal)}
+  .cui-line-height-xxl-relaxed{line-height:var(--cui-line-height-relaxed)}
+}
+
+/* Text decoration & wrapping */
+.cui-underline{text-decoration:underline}
+.cui-no-underline{text-decoration:none}
+.cui-line-through{text-decoration:line-through}
+.cui-text-balance{text-wrap:balance}
+.cui-text-pretty{text-wrap:pretty}
+

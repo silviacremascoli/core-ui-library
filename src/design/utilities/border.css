@@ -1,0 +1,171 @@
+/* Border */
+
+/* Border radius utilities */
+.cui-rounded-none { border-radius: var(--cui-border-radius-none); }
+.cui-rounded-sm { border-radius: var(--cui-border-radius-sm); }
+.cui-rounded-md { border-radius: var(--cui-border-radius-md); }
+.cui-rounded-lg { border-radius: var(--cui-border-radius-lg); }
+.cui-rounded-full { border-radius: var(--cui-border-radius-full); }
+
+/* Border utilities */
+.cui-border{border:1px solid var(--cui-color-border)}
+.cui-border-0{border:0}
+.cui-border-2{border-width:2px;border-style:solid}
+.cui-border-4{border-width:4px;border-style:solid}
+.cui-border-t{border-top-width:1px;border-top-style:solid}
+.cui-border-t-0{border-top-width:0;border-top-style:solid}
+.cui-border-b{border-bottom-width:1px;border-bottom-style:solid}
+.cui-border-b-0{border-bottom-width:0;border-bottom-style:solid}
+.cui-border-l{border-left-width:1px;border-left-style:solid}
+.cui-border-l-0{border-left-width:0;border-left-style:solid}
+.cui-border-r{border-right-width:1px;border-right-style:solid}
+.cui-border-r-0{border-right-width:0;border-right-style:solid}
+.cui-border-solid{border-style:solid}
+.cui-border-dotted{border-style:dotted}
+.cui-border-dashed{border-style:dashed}
+.cui-border-double{border-style:double}
+.cui-border-none{border-style:none}
+
+/* Border side utilities, per breakpoint (1px) and zeroing */
+@media (min-width: 576px) {
+  .cui-border-t-sm{border-top-width:1px;border-top-style:solid}
+  .cui-border-t-sm-0{border-top-width:0;border-top-style:solid}
+  .cui-border-b-sm{border-bottom-width:1px;border-bottom-style:solid}
+  .cui-border-b-sm-0{border-bottom-width:0;border-bottom-style:solid}
+  .cui-border-l-sm{border-left-width:1px;border-left-style:solid}
+  .cui-border-l-sm-0{border-left-width:0;border-left-style:solid}
+  .cui-border-r-sm{border-right-width:1px;border-right-style:solid}
+  .cui-border-r-sm-0{border-right-width:0;border-right-style:solid}
+}
+@media (min-width: 768px) {
+  .cui-border-t-md{border-top-width:1px;border-top-style:solid}
+  .cui-border-t-md-0{border-top-width:0;border-top-style:solid}
+  .cui-border-b-md{border-bottom-width:1px;border-bottom-style:solid}
+  .cui-border-b-md-0{border-bottom-width:0;border-bottom-style:solid}
+  .cui-border-l-md{border-left-width:1px;border-left-style:solid}
+  .cui-border-l-md-0{border-left-width:0;border-left-style:solid}
+  .cui-border-r-md{border-right-width:1px;border-right-style:solid}
+  .cui-border-r-md-0{border-right-width:0;border-right-style:solid}
+}
+@media (min-width: 992px) {
+  .cui-border-t-lg{border-top-width:1px;border-top-style:solid}
+  .cui-border-t-lg-0{border-top-width:0;border-top-style:solid}
+  .cui-border-b-lg{border-bottom-width:1px;border-bottom-style:solid}
+  .cui-border-b-lg-0{border-bottom-width:0;border-bottom-style:solid}
+  .cui-border-l-lg{border-left-width:1px;border-left-style:solid}
+  .cui-border-l-lg-0{border-left-width:0;border-left-style:solid}
+  .cui-border-r-lg{border-right-width:1px;border-right-style:solid}
+  .cui-border-r-lg-0{border-right-width:0;border-right-style:solid}
+}
+@media (min-width: 1200px) {
+  .cui-border-t-xl{border-top-width:1px;border-top-style:solid}
+  .cui-border-t-xl-0{border-top-width:0;border-top-style:solid}
+  .cui-border-b-xl{border-bottom-width:1px;border-bottom-style:solid}
+  .cui-border-b-xl-0{border-bottom-width:0;border-bottom-style:solid}
+  .cui-border-l-xl{border-left-width:1px;border-left-style:solid}
+  .cui-border-l-xl-0{border-left-width:0;border-left-style:solid}
+  .cui-border-r-xl{border-right-width:1px;border-right-style:solid}
+  .cui-border-r-xl-0{border-right-width:0;border-right-style:solid}
+}
+@media (min-width: 1400px) {
+  .cui-border-t-xxl{border-top-width:1px;border-top-style:solid}
+  .cui-border-t-xxl-0{border-top-width:0;border-top-style:solid}
+  .cui-border-b-xxl{border-bottom-width:1px;border-bottom-style:solid}
+  .cui-border-b-xxl-0{border-bottom-width:0;border-bottom-style:solid}
+  .cui-border-l-xxl{border-left-width:1px;border-left-style:solid}
+  .cui-border-l-xxl-0{border-left-width:0;border-left-style:solid}
+  .cui-border-r-xxl{border-right-width:1px;border-right-style:solid}
+  .cui-border-r-xxl-0{border-right-width:0;border-right-style:solid}
+}
+
+/* Border radius utilities, arbitrary px (base) */
+.cui-rounded-\[0px\]{border-radius:0px}
+.cui-rounded-\[5px\]{border-radius:5px}
+.cui-rounded-\[10px\]{border-radius:10px}
+.cui-rounded-\[15px\]{border-radius:15px}
+.cui-rounded-\[20px\]{border-radius:20px}
+.cui-rounded-\[25px\]{border-radius:25px}
+.cui-rounded-\[30px\]{border-radius:30px}
+.cui-rounded-\[35px\]{border-radius:35px}
+.cui-rounded-\[40px\]{border-radius:40px}
+.cui-rounded-\[45px\]{border-radius:45px}
+.cui-rounded-\[50px\]{border-radius:50px}
+.cui-rounded-\[55px\]{border-radius:55px}
+.cui-rounded-\[60px\]{border-radius:60px}
+
+@media (min-width: 576px) {
+  .cui-rounded-sm-\[0px\]{border-radius:0px}
+  .cui-rounded-sm-\[5px\]{border-radius:5px}
+  .cui-rounded-sm-\[10px\]{border-radius:10px}
+  .cui-rounded-sm-\[15px\]{border-radius:15px}
+  .cui-rounded-sm-\[20px\]{border-radius:20px}
+  .cui-rounded-sm-\[25px\]{border-radius:25px}
+  .cui-rounded-sm-\[30px\]{border-radius:30px}
+  .cui-rounded-sm-\[35px\]{border-radius:35px}
+  .cui-rounded-sm-\[40px\]{border-radius:40px}
+  .cui-rounded-sm-\[45px\]{border-radius:45px}
+  .cui-rounded-sm-\[50px\]{border-radius:50px}
+  .cui-rounded-sm-\[55px\]{border-radius:55px}
+  .cui-rounded-sm-\[60px\]{border-radius:60px}
+}
+@media (min-width: 768px) {
+  .cui-rounded-md-\[0px\]{border-radius:0px}
+  .cui-rounded-md-\[5px\]{border-radius:5px}
+  .cui-rounded-md-\[10px\]{border-radius:10px}
+  .cui-rounded-md-\[15px\]{border-radius:15px}
+  .cui-rounded-md-\[20px\]{border-radius:20px}
+  .cui-rounded-md-\[25px\]{border-radius:25px}
+  .cui-rounded-md-\[30px\]{border-radius:30px}
+  .cui-rounded-md-\[35px\]{border-radius:35px}
+  .cui-rounded-md-\[40px\]{border-radius:40px}
+  .cui-rounded-md-\[45px\]{border-radius:45px}
+  .cui-rounded-md-\[50px\]{border-radius:50px}
+  .cui-rounded-md-\[55px\]{border-radius:55px}
+  .cui-rounded-md-\[60px\]{border-radius:60px}
+}
+@media (min-width: 992px) {
+  .cui-rounded-lg-\[0px\]{border-radius:0px}
+  .cui-rounded-lg-\[5px\]{border-radius:5px}
+  .cui-rounded-lg-\[10px\]{border-radius:10px}
+  .cui-rounded-lg-\[15px\]{border-radius:15px}
+  .cui-rounded-lg-\[20px\]{border-radius:20px}
+  .cui-rounded-lg-\[25px\]{border-radius:25px}
+  .cui-rounded-lg-\[30px\]{border-radius:30px}
+  .cui-rounded-lg-\[35px\]{border-radius:35px}
+  .cui-rounded-lg-\[40px\]{border-radius:40px}
+  .cui-rounded-lg-\[45px\]{border-radius:45px}
+  .cui-rounded-lg-\[50px\]{border-radius:50px}
+  .cui-rounded-lg-\[55px\]{border-radius:55px}
+  .cui-rounded-lg-\[60px\]{border-radius:60px}
+}
+@media (min-width: 1200px) {
+  .cui-rounded-xl-\[0px\]{border-radius:0px}
+  .cui-rounded-xl-\[5px\]{border-radius:5px}
+  .cui-rounded-xl-\[10px\]{border-radius:10px}
+  .cui-rounded-xl-\[15px\]{border-radius:15px}
+  .cui-rounded-xl-\[20px\]{border-radius:20px}
+  .cui-rounded-xl-\[25px\]{border-radius:25px}
+  .cui-rounded-xl-\[30px\]{border-radius:30px}
+  .cui-rounded-xl-\[35px\]{border-radius:35px}
+  .cui-rounded-xl-\[40px\]{border-radius:40px}
+  .cui-rounded-xl-\[45px\]{border-radius:45px}
+  .cui-rounded-xl-\[50px\]{border-radius:50px}
+  .cui-rounded-xl-\[55px\]{border-radius:55px}
+  .cui-rounded-xl-\[60px\]{border-radius:60px}
+}
+@media (min-width: 1400px) {
+  .cui-rounded-xxl-\[0px\]{border-radius:0px}
+  .cui-rounded-xxl-\[5px\]{border-radius:5px}
+  .cui-rounded-xxl-\[10px\]{border-radius:10px}
+  .cui-rounded-xxl-\[15px\]{border-radius:15px}
+  .cui-rounded-xxl-\[20px\]{border-radius:20px}
+  .cui-rounded-xxl-\[25px\]{border-radius:25px}
+  .cui-rounded-xxl-\[30px\]{border-radius:30px}
+  .cui-rounded-xxl-\[35px\]{border-radius:35px}
+  .cui-rounded-xxl-\[40px\]{border-radius:40px}
+  .cui-rounded-xxl-\[45px\]{border-radius:45px}
+  .cui-rounded-xxl-\[50px\]{border-radius:50px}
+  .cui-rounded-xxl-\[55px\]{border-radius:55px}
+  .cui-rounded-xxl-\[60px\]{border-radius:60px}
+}
+

@@ -1,0 +1,78 @@
+/* Effects and visibility */
+
+/* Shadow utilities */
+.cui-shadow-sm { box-shadow: var(--cui-shadow-sm); }
+.cui-shadow-md { box-shadow: var(--cui-shadow-md); }
+.cui-shadow-lg { box-shadow: var(--cui-shadow-lg); }
+
+/* Transition utilities */
+.cui-transition-fast { transition: var(--cui-transition-fast); }
+.cui-transition-normal { transition: var(--cui-transition-normal); }
+.cui-transition-slow { transition: var(--cui-transition-slow); }
+
+/* Cursor utilities */
+.cui-cursor-pointer { cursor: pointer; }
+.cui-cursor-not-allowed { cursor: not-allowed; }
+
+/* Opacity utilities */
+.cui-opacity-50 { opacity: 0.5; }
+.cui-opacity-75 { opacity: 0.75; }
+
+/* Visibility */
+.cui-hidden { display: none; }
+.cui-visible { visibility: visible; }
+
+/* Visually hidden (screen readers only), optionally revealed on focus — e.g. skip links */
+.cui-visually-hidden,
+.cui-visually-hidden-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Opacity utilities, arbitrary */
+.cui-opacity-\[0\.05\]{opacity:0.05}
+.cui-opacity-\[0\.1\]{opacity:0.1}
+.cui-opacity-\[0\.15\]{opacity:0.15}
+.cui-opacity-\[0\.2\]{opacity:0.2}
+.cui-opacity-\[0\.25\]{opacity:0.25}
+.cui-opacity-\[0\.3\]{opacity:0.3}
+.cui-opacity-\[0\.35\]{opacity:0.35}
+.cui-opacity-\[0\.4\]{opacity:0.4}
+.cui-opacity-\[0\.45\]{opacity:0.45}
+.cui-opacity-\[0\.5\]{opacity:0.5}
+.cui-opacity-\[0\.55\]{opacity:0.55}
+.cui-opacity-\[0\.6\]{opacity:0.6}
+.cui-opacity-\[0\.65\]{opacity:0.65}
+.cui-opacity-\[0\.7\]{opacity:0.7}
+.cui-opacity-\[0\.75\]{opacity:0.75}
+.cui-opacity-\[0\.8\]{opacity:0.8}
+.cui-opacity-\[0\.85\]{opacity:0.85}
+.cui-opacity-\[0\.9\]{opacity:0.9}
+.cui-opacity-\[0\.95\]{opacity:0.95}
+.cui-opacity-\[1\.0\]{opacity:1.0}
+
+/* Overflow */
+.cui-overflow-auto{overflow:auto}
+.cui-overflow-x-auto{overflow-x:auto}
+.cui-overflow-y-auto{overflow-y:auto}
+.cui-overflow-hidden{overflow:hidden}
+.cui-overflow-x-hidden{overflow-x:hidden}
+.cui-overflow-y-hidden{overflow-y:hidden}
+.cui-overflow-visible{overflow:visible}
+.cui-overflow-x-visible{overflow-x:visible}
+.cui-overflow-y-visible{overflow-y:visible}
+.cui-overflow-clip{overflow:clip}
+.cui-overflow-x-clip{overflow-x:clip}
+.cui-overflow-y-clip{overflow-y:clip}
+.cui-overflow-scroll{overflow:scroll}
+.cui-overflow-x-scroll{overflow-x:scroll}
+.cui-overflow-y-scroll{overflow-y:scroll}
+

@@ -1,0 +1,453 @@
+/* Color */
+
+/* Color utilities - Background */
+.cui-bg-primary { background-color: var(--cui-color-primary); }
+.cui-bg-secondary { background-color: var(--cui-color-secondary); }
+.cui-bg-danger { background-color: var(--cui-color-danger); }
+.cui-bg-background { background-color: var(--cui-color-background); }
+.cui-bg-background-secondary { background-color: var(--cui-color-background-secondary); }
+.cui-bg-success { background-color: var(--cui-color-success); }
+.cui-bg-warning { background-color: var(--cui-color-warning); }
+.cui-bg-info { background-color: var(--cui-color-info); }
+
+/* Color utilities - Text */
+.cui-text-primary { color: var(--cui-color-primary); }
+.cui-text-secondary { color: var(--cui-color-secondary); }
+.cui-text-danger { color: var(--cui-color-danger); }
+.cui-text-text { color: var(--cui-color-text); }
+.cui-text-text-light { color: var(--cui-color-text-light); }
+.cui-text-inverse { color: var(--cui-color-text-inverse); }
+.cui-text-success { color: var(--cui-color-success); }
+.cui-text-warning { color: var(--cui-color-warning); }
+.cui-text-info { color: var(--cui-color-info); }
+
+/* Color utilities - Border */
+.cui-border-primary { border-color: var(--cui-color-primary); }
+.cui-border-secondary { border-color: var(--cui-color-secondary); }
+.cui-border-danger { border-color: var(--cui-color-danger); }
+.cui-border-text { border-color: var(--cui-color-text); }
+.cui-border-light { border-color: var(--cui-color-border-light); }
+.cui-border-dark { border-color: var(--cui-color-border-dark); }
+
+/* Color utilities for every --cui-color-* token */
+.cui-text-primary{color:var(--cui-color-primary)}
+.cui-bg-primary{background-color:var(--cui-color-primary)}
+.cui-border-primary{border-color:var(--cui-color-primary)}
+.cui-fill-primary{fill:var(--cui-color-primary)}
+.cui-hover-text-primary:hover{color:var(--cui-color-primary)}
+.cui-text-primary-hover{color:var(--cui-color-primary-hover)}
+.cui-bg-primary-hover{background-color:var(--cui-color-primary-hover)}
+.cui-border-primary-hover{border-color:var(--cui-color-primary-hover)}
+.cui-fill-primary-hover{fill:var(--cui-color-primary-hover)}
+.cui-hover-text-primary-hover:hover{color:var(--cui-color-primary-hover)}
+.cui-text-primary-active{color:var(--cui-color-primary-active)}
+.cui-bg-primary-active{background-color:var(--cui-color-primary-active)}
+.cui-border-primary-active{border-color:var(--cui-color-primary-active)}
+.cui-fill-primary-active{fill:var(--cui-color-primary-active)}
+.cui-hover-text-primary-active:hover{color:var(--cui-color-primary-active)}
+.cui-text-primary-text{color:var(--cui-color-primary-text)}
+.cui-bg-primary-text{background-color:var(--cui-color-primary-text)}
+.cui-border-primary-text{border-color:var(--cui-color-primary-text)}
+.cui-fill-primary-text{fill:var(--cui-color-primary-text)}
+.cui-hover-text-primary-text:hover{color:var(--cui-color-primary-text)}
+.cui-text-primary-border{color:var(--cui-color-primary-border)}
+.cui-bg-primary-border{background-color:var(--cui-color-primary-border)}
+.cui-border-primary-border{border-color:var(--cui-color-primary-border)}
+.cui-fill-primary-border{fill:var(--cui-color-primary-border)}
+.cui-hover-text-primary-border:hover{color:var(--cui-color-primary-border)}
+.cui-text-secondary{color:var(--cui-color-secondary)}
+.cui-bg-secondary{background-color:var(--cui-color-secondary)}
+.cui-border-secondary{border-color:var(--cui-color-secondary)}
+.cui-fill-secondary{fill:var(--cui-color-secondary)}
+.cui-hover-text-secondary:hover{color:var(--cui-color-secondary)}
+.cui-text-secondary-hover{color:var(--cui-color-secondary-hover)}
+.cui-bg-secondary-hover{background-color:var(--cui-color-secondary-hover)}
+.cui-border-secondary-hover{border-color:var(--cui-color-secondary-hover)}
+.cui-fill-secondary-hover{fill:var(--cui-color-secondary-hover)}
+.cui-hover-text-secondary-hover:hover{color:var(--cui-color-secondary-hover)}
+.cui-text-secondary-active{color:var(--cui-color-secondary-active)}
+.cui-bg-secondary-active{background-color:var(--cui-color-secondary-active)}
+.cui-border-secondary-active{border-color:var(--cui-color-secondary-active)}
+.cui-fill-secondary-active{fill:var(--cui-color-secondary-active)}
+.cui-hover-text-secondary-active:hover{color:var(--cui-color-secondary-active)}
+.cui-text-secondary-text{color:var(--cui-color-secondary-text)}
+.cui-bg-secondary-text{background-color:var(--cui-color-secondary-text)}
+.cui-border-secondary-text{border-color:var(--cui-color-secondary-text)}
+.cui-fill-secondary-text{fill:var(--cui-color-secondary-text)}
+.cui-hover-text-secondary-text:hover{color:var(--cui-color-secondary-text)}
+.cui-text-danger{color:var(--cui-color-danger)}
+.cui-bg-danger{background-color:var(--cui-color-danger)}
+.cui-border-danger{border-color:var(--cui-color-danger)}
+.cui-fill-danger{fill:var(--cui-color-danger)}
+.cui-hover-text-danger:hover{color:var(--cui-color-danger)}
+.cui-text-danger-hover{color:var(--cui-color-danger-hover)}
+.cui-bg-danger-hover{background-color:var(--cui-color-danger-hover)}
+.cui-border-danger-hover{border-color:var(--cui-color-danger-hover)}
+.cui-fill-danger-hover{fill:var(--cui-color-danger-hover)}
+.cui-hover-text-danger-hover:hover{color:var(--cui-color-danger-hover)}
+.cui-text-danger-active{color:var(--cui-color-danger-active)}
+.cui-bg-danger-active{background-color:var(--cui-color-danger-active)}
+.cui-border-danger-active{border-color:var(--cui-color-danger-active)}
+.cui-fill-danger-active{fill:var(--cui-color-danger-active)}
+.cui-hover-text-danger-active:hover{color:var(--cui-color-danger-active)}
+.cui-text-danger-text{color:var(--cui-color-danger-text)}
+.cui-bg-danger-text{background-color:var(--cui-color-danger-text)}
+.cui-border-danger-text{border-color:var(--cui-color-danger-text)}
+.cui-fill-danger-text{fill:var(--cui-color-danger-text)}
+.cui-hover-text-danger-text:hover{color:var(--cui-color-danger-text)}
+.cui-text-danger-border{color:var(--cui-color-danger-border)}
+.cui-bg-danger-border{background-color:var(--cui-color-danger-border)}
+.cui-border-danger-border{border-color:var(--cui-color-danger-border)}
+.cui-fill-danger-border{fill:var(--cui-color-danger-border)}
+.cui-hover-text-danger-border:hover{color:var(--cui-color-danger-border)}
+.cui-text-success{color:var(--cui-color-success)}
+.cui-bg-success{background-color:var(--cui-color-success)}
+.cui-border-success{border-color:var(--cui-color-success)}
+.cui-fill-success{fill:var(--cui-color-success)}
+.cui-hover-text-success:hover{color:var(--cui-color-success)}
+.cui-text-success-hover{color:var(--cui-color-success-hover)}
+.cui-bg-success-hover{background-color:var(--cui-color-success-hover)}
+.cui-border-success-hover{border-color:var(--cui-color-success-hover)}
+.cui-fill-success-hover{fill:var(--cui-color-success-hover)}
+.cui-hover-text-success-hover:hover{color:var(--cui-color-success-hover)}
+.cui-text-success-active{color:var(--cui-color-success-active)}
+.cui-bg-success-active{background-color:var(--cui-color-success-active)}
+.cui-border-success-active{border-color:var(--cui-color-success-active)}
+.cui-fill-success-active{fill:var(--cui-color-success-active)}
+.cui-hover-text-success-active:hover{color:var(--cui-color-success-active)}
+.cui-text-success-text{color:var(--cui-color-success-text)}
+.cui-bg-success-text{background-color:var(--cui-color-success-text)}
+.cui-border-success-text{border-color:var(--cui-color-success-text)}
+.cui-fill-success-text{fill:var(--cui-color-success-text)}
+.cui-hover-text-success-text:hover{color:var(--cui-color-success-text)}
+.cui-text-success-border{color:var(--cui-color-success-border)}
+.cui-bg-success-border{background-color:var(--cui-color-success-border)}
+.cui-border-success-border{border-color:var(--cui-color-success-border)}
+.cui-fill-success-border{fill:var(--cui-color-success-border)}
+.cui-hover-text-success-border:hover{color:var(--cui-color-success-border)}
+.cui-text-warning{color:var(--cui-color-warning)}
+.cui-bg-warning{background-color:var(--cui-color-warning)}
+.cui-border-warning{border-color:var(--cui-color-warning)}
+.cui-fill-warning{fill:var(--cui-color-warning)}
+.cui-hover-text-warning:hover{color:var(--cui-color-warning)}
+.cui-text-warning-hover{color:var(--cui-color-warning-hover)}
+.cui-bg-warning-hover{background-color:var(--cui-color-warning-hover)}
+.cui-border-warning-hover{border-color:var(--cui-color-warning-hover)}
+.cui-fill-warning-hover{fill:var(--cui-color-warning-hover)}
+.cui-hover-text-warning-hover:hover{color:var(--cui-color-warning-hover)}
+.cui-text-warning-active{color:var(--cui-color-warning-active)}
+.cui-bg-warning-active{background-color:var(--cui-color-warning-active)}
+.cui-border-warning-active{border-color:var(--cui-color-warning-active)}
+.cui-fill-warning-active{fill:var(--cui-color-warning-active)}
+.cui-hover-text-warning-active:hover{color:var(--cui-color-warning-active)}
+.cui-text-warning-text{color:var(--cui-color-warning-text)}
+.cui-bg-warning-text{background-color:var(--cui-color-warning-text)}
+.cui-border-warning-text{border-color:var(--cui-color-warning-text)}
+.cui-fill-warning-text{fill:var(--cui-color-warning-text)}
+.cui-hover-text-warning-text:hover{color:var(--cui-color-warning-text)}
+.cui-text-info{color:var(--cui-color-info)}
+.cui-bg-info{background-color:var(--cui-color-info)}
+.cui-border-info{border-color:var(--cui-color-info)}
+.cui-fill-info{fill:var(--cui-color-info)}
+.cui-hover-text-info:hover{color:var(--cui-color-info)}
+.cui-text-info-hover{color:var(--cui-color-info-hover)}
+.cui-bg-info-hover{background-color:var(--cui-color-info-hover)}
+.cui-border-info-hover{border-color:var(--cui-color-info-hover)}
+.cui-fill-info-hover{fill:var(--cui-color-info-hover)}
+.cui-hover-text-info-hover:hover{color:var(--cui-color-info-hover)}
+.cui-text-info-active{color:var(--cui-color-info-active)}
+.cui-bg-info-active{background-color:var(--cui-color-info-active)}
+.cui-border-info-active{border-color:var(--cui-color-info-active)}
+.cui-fill-info-active{fill:var(--cui-color-info-active)}
+.cui-hover-text-info-active:hover{color:var(--cui-color-info-active)}
+.cui-text-info-text{color:var(--cui-color-info-text)}
+.cui-bg-info-text{background-color:var(--cui-color-info-text)}
+.cui-border-info-text{border-color:var(--cui-color-info-text)}
+.cui-fill-info-text{fill:var(--cui-color-info-text)}
+.cui-hover-text-info-text:hover{color:var(--cui-color-info-text)}
+.cui-text-text{color:var(--cui-color-text)}
+.cui-bg-text{background-color:var(--cui-color-text)}
+.cui-border-text{border-color:var(--cui-color-text)}
+.cui-fill-text{fill:var(--cui-color-text)}
+.cui-hover-text-text:hover{color:var(--cui-color-text)}
+.cui-text-text-light{color:var(--cui-color-text-light)}
+.cui-bg-text-light{background-color:var(--cui-color-text-light)}
+.cui-border-text-light{border-color:var(--cui-color-text-light)}
+.cui-fill-text-light{fill:var(--cui-color-text-light)}
+.cui-hover-text-text-light:hover{color:var(--cui-color-text-light)}
+.cui-text-text-inverse{color:var(--cui-color-text-inverse)}
+.cui-bg-text-inverse{background-color:var(--cui-color-text-inverse)}
+.cui-border-text-inverse{border-color:var(--cui-color-text-inverse)}
+.cui-fill-text-inverse{fill:var(--cui-color-text-inverse)}
+.cui-hover-text-text-inverse:hover{color:var(--cui-color-text-inverse)}
+.cui-text-background{color:var(--cui-color-background)}
+.cui-bg-background{background-color:var(--cui-color-background)}
+.cui-border-background{border-color:var(--cui-color-background)}
+.cui-fill-background{fill:var(--cui-color-background)}
+.cui-hover-text-background:hover{color:var(--cui-color-background)}
+.cui-text-background-secondary{color:var(--cui-color-background-secondary)}
+.cui-bg-background-secondary{background-color:var(--cui-color-background-secondary)}
+.cui-border-background-secondary{border-color:var(--cui-color-background-secondary)}
+.cui-fill-background-secondary{fill:var(--cui-color-background-secondary)}
+.cui-hover-text-background-secondary:hover{color:var(--cui-color-background-secondary)}
+.cui-text-surface{color:var(--cui-color-surface)}
+.cui-bg-surface{background-color:var(--cui-color-surface)}
+.cui-border-surface{border-color:var(--cui-color-surface)}
+.cui-fill-surface{fill:var(--cui-color-surface)}
+.cui-hover-text-surface:hover{color:var(--cui-color-surface)}
+.cui-text-border{color:var(--cui-color-border)}
+.cui-bg-border{background-color:var(--cui-color-border)}
+.cui-border-border{border-color:var(--cui-color-border)}
+.cui-fill-border{fill:var(--cui-color-border)}
+.cui-hover-text-border:hover{color:var(--cui-color-border)}
+.cui-text-border-light{color:var(--cui-color-border-light)}
+.cui-bg-border-light{background-color:var(--cui-color-border-light)}
+.cui-border-border-light{border-color:var(--cui-color-border-light)}
+.cui-fill-border-light{fill:var(--cui-color-border-light)}
+.cui-hover-text-border-light:hover{color:var(--cui-color-border-light)}
+.cui-text-border-dark{color:var(--cui-color-border-dark)}
+.cui-bg-border-dark{background-color:var(--cui-color-border-dark)}
+.cui-border-border-dark{border-color:var(--cui-color-border-dark)}
+.cui-fill-border-dark{fill:var(--cui-color-border-dark)}
+.cui-hover-text-border-dark:hover{color:var(--cui-color-border-dark)}
+.cui-text-overlay{color:var(--cui-color-overlay)}
+.cui-bg-overlay{background-color:var(--cui-color-overlay)}
+.cui-border-overlay{border-color:var(--cui-color-overlay)}
+.cui-fill-overlay{fill:var(--cui-color-overlay)}
+.cui-hover-text-overlay:hover{color:var(--cui-color-overlay)}
+.cui-text-control-mark{color:var(--cui-color-control-mark)}
+.cui-bg-control-mark{background-color:var(--cui-color-control-mark)}
+.cui-border-control-mark{border-color:var(--cui-color-control-mark)}
+.cui-fill-control-mark{fill:var(--cui-color-control-mark)}
+.cui-hover-text-control-mark:hover{color:var(--cui-color-control-mark)}
+.cui-text-page-start{color:var(--cui-color-page-start)}
+.cui-bg-page-start{background-color:var(--cui-color-page-start)}
+.cui-border-page-start{border-color:var(--cui-color-page-start)}
+.cui-fill-page-start{fill:var(--cui-color-page-start)}
+.cui-hover-text-page-start:hover{color:var(--cui-color-page-start)}
+.cui-text-page-end{color:var(--cui-color-page-end)}
+.cui-bg-page-end{background-color:var(--cui-color-page-end)}
+.cui-border-page-end{border-color:var(--cui-color-page-end)}
+.cui-fill-page-end{fill:var(--cui-color-page-end)}
+.cui-hover-text-page-end:hover{color:var(--cui-color-page-end)}
+
+/* Background color utilities, per breakpoint */
+@media (min-width: 576px) {
+  .cui-bg-sm-primary{background-color:var(--cui-color-primary)}
+  .cui-bg-sm-primary-hover{background-color:var(--cui-color-primary-hover)}
+  .cui-bg-sm-primary-active{background-color:var(--cui-color-primary-active)}
+  .cui-bg-sm-primary-text{background-color:var(--cui-color-primary-text)}
+  .cui-bg-sm-primary-border{background-color:var(--cui-color-primary-border)}
+  .cui-bg-sm-secondary{background-color:var(--cui-color-secondary)}
+  .cui-bg-sm-secondary-hover{background-color:var(--cui-color-secondary-hover)}
+  .cui-bg-sm-secondary-active{background-color:var(--cui-color-secondary-active)}
+  .cui-bg-sm-secondary-text{background-color:var(--cui-color-secondary-text)}
+  .cui-bg-sm-danger{background-color:var(--cui-color-danger)}
+  .cui-bg-sm-danger-hover{background-color:var(--cui-color-danger-hover)}
+  .cui-bg-sm-danger-active{background-color:var(--cui-color-danger-active)}
+  .cui-bg-sm-danger-text{background-color:var(--cui-color-danger-text)}
+  .cui-bg-sm-danger-border{background-color:var(--cui-color-danger-border)}
+  .cui-bg-sm-success{background-color:var(--cui-color-success)}
+  .cui-bg-sm-success-hover{background-color:var(--cui-color-success-hover)}
+  .cui-bg-sm-success-active{background-color:var(--cui-color-success-active)}
+  .cui-bg-sm-success-text{background-color:var(--cui-color-success-text)}
+  .cui-bg-sm-success-border{background-color:var(--cui-color-success-border)}
+  .cui-bg-sm-warning{background-color:var(--cui-color-warning)}
+  .cui-bg-sm-warning-hover{background-color:var(--cui-color-warning-hover)}
+  .cui-bg-sm-warning-active{background-color:var(--cui-color-warning-active)}
+  .cui-bg-sm-warning-text{background-color:var(--cui-color-warning-text)}
+  .cui-bg-sm-info{background-color:var(--cui-color-info)}
+  .cui-bg-sm-info-hover{background-color:var(--cui-color-info-hover)}
+  .cui-bg-sm-info-active{background-color:var(--cui-color-info-active)}
+  .cui-bg-sm-info-text{background-color:var(--cui-color-info-text)}
+  .cui-bg-sm-text{background-color:var(--cui-color-text)}
+  .cui-bg-sm-text-light{background-color:var(--cui-color-text-light)}
+  .cui-bg-sm-text-inverse{background-color:var(--cui-color-text-inverse)}
+  .cui-bg-sm-background{background-color:var(--cui-color-background)}
+  .cui-bg-sm-background-secondary{background-color:var(--cui-color-background-secondary)}
+  .cui-bg-sm-surface{background-color:var(--cui-color-surface)}
+  .cui-bg-sm-border{background-color:var(--cui-color-border)}
+  .cui-bg-sm-border-light{background-color:var(--cui-color-border-light)}
+  .cui-bg-sm-border-dark{background-color:var(--cui-color-border-dark)}
+  .cui-bg-sm-overlay{background-color:var(--cui-color-overlay)}
+  .cui-bg-sm-control-mark{background-color:var(--cui-color-control-mark)}
+  .cui-bg-sm-page-start{background-color:var(--cui-color-page-start)}
+  .cui-bg-sm-page-end{background-color:var(--cui-color-page-end)}
+}
+@media (min-width: 768px) {
+  .cui-bg-md-primary{background-color:var(--cui-color-primary)}
+  .cui-bg-md-primary-hover{background-color:var(--cui-color-primary-hover)}
+  .cui-bg-md-primary-active{background-color:var(--cui-color-primary-active)}
+  .cui-bg-md-primary-text{background-color:var(--cui-color-primary-text)}
+  .cui-bg-md-primary-border{background-color:var(--cui-color-primary-border)}
+  .cui-bg-md-secondary{background-color:var(--cui-color-secondary)}
+  .cui-bg-md-secondary-hover{background-color:var(--cui-color-secondary-hover)}
+  .cui-bg-md-secondary-active{background-color:var(--cui-color-secondary-active)}
+  .cui-bg-md-secondary-text{background-color:var(--cui-color-secondary-text)}
+  .cui-bg-md-danger{background-color:var(--cui-color-danger)}
+  .cui-bg-md-danger-hover{background-color:var(--cui-color-danger-hover)}
+  .cui-bg-md-danger-active{background-color:var(--cui-color-danger-active)}
+  .cui-bg-md-danger-text{background-color:var(--cui-color-danger-text)}
+  .cui-bg-md-danger-border{background-color:var(--cui-color-danger-border)}
+  .cui-bg-md-success{background-color:var(--cui-color-success)}
+  .cui-bg-md-success-hover{background-color:var(--cui-color-success-hover)}
+  .cui-bg-md-success-active{background-color:var(--cui-color-success-active)}
+  .cui-bg-md-success-text{background-color:var(--cui-color-success-text)}
+  .cui-bg-md-success-border{background-color:var(--cui-color-success-border)}
+  .cui-bg-md-warning{background-color:var(--cui-color-warning)}
+  .cui-bg-md-warning-hover{background-color:var(--cui-color-warning-hover)}
+  .cui-bg-md-warning-active{background-color:var(--cui-color-warning-active)}
+  .cui-bg-md-warning-text{background-color:var(--cui-color-warning-text)}
+  .cui-bg-md-info{background-color:var(--cui-color-info)}
+  .cui-bg-md-info-hover{background-color:var(--cui-color-info-hover)}
+  .cui-bg-md-info-active{background-color:var(--cui-color-info-active)}
+  .cui-bg-md-info-text{background-color:var(--cui-color-info-text)}
+  .cui-bg-md-text{background-color:var(--cui-color-text)}
+  .cui-bg-md-text-light{background-color:var(--cui-color-text-light)}
+  .cui-bg-md-text-inverse{background-color:var(--cui-color-text-inverse)}
+  .cui-bg-md-background{background-color:var(--cui-color-background)}
+  .cui-bg-md-background-secondary{background-color:var(--cui-color-background-secondary)}
+  .cui-bg-md-surface{background-color:var(--cui-color-surface)}
+  .cui-bg-md-border{background-color:var(--cui-color-border)}
+  .cui-bg-md-border-light{background-color:var(--cui-color-border-light)}
+  .cui-bg-md-border-dark{background-color:var(--cui-color-border-dark)}
+  .cui-bg-md-overlay{background-color:var(--cui-color-overlay)}
+  .cui-bg-md-control-mark{background-color:var(--cui-color-control-mark)}
+  .cui-bg-md-page-start{background-color:var(--cui-color-page-start)}
+  .cui-bg-md-page-end{background-color:var(--cui-color-page-end)}
+}
+@media (min-width: 992px) {
+  .cui-bg-lg-primary{background-color:var(--cui-color-primary)}
+  .cui-bg-lg-primary-hover{background-color:var(--cui-color-primary-hover)}
+  .cui-bg-lg-primary-active{background-color:var(--cui-color-primary-active)}
+  .cui-bg-lg-primary-text{background-color:var(--cui-color-primary-text)}
+  .cui-bg-lg-primary-border{background-color:var(--cui-color-primary-border)}
+  .cui-bg-lg-secondary{background-color:var(--cui-color-secondary)}
+  .cui-bg-lg-secondary-hover{background-color:var(--cui-color-secondary-hover)}
+  .cui-bg-lg-secondary-active{background-color:var(--cui-color-secondary-active)}
+  .cui-bg-lg-secondary-text{background-color:var(--cui-color-secondary-text)}
+  .cui-bg-lg-danger{background-color:var(--cui-color-danger)}
+  .cui-bg-lg-danger-hover{background-color:var(--cui-color-danger-hover)}
+  .cui-bg-lg-danger-active{background-color:var(--cui-color-danger-active)}
+  .cui-bg-lg-danger-text{background-color:var(--cui-color-danger-text)}
+  .cui-bg-lg-danger-border{background-color:var(--cui-color-danger-border)}
+  .cui-bg-lg-success{background-color:var(--cui-color-success)}
+  .cui-bg-lg-success-hover{background-color:var(--cui-color-success-hover)}
+  .cui-bg-lg-success-active{background-color:var(--cui-color-success-active)}
+  .cui-bg-lg-success-text{background-color:var(--cui-color-success-text)}
+  .cui-bg-lg-success-border{background-color:var(--cui-color-success-border)}
+  .cui-bg-lg-warning{background-color:var(--cui-color-warning)}
+  .cui-bg-lg-warning-hover{background-color:var(--cui-color-warning-hover)}
+  .cui-bg-lg-warning-active{background-color:var(--cui-color-warning-active)}
+  .cui-bg-lg-warning-text{background-color:var(--cui-color-warning-text)}
+  .cui-bg-lg-info{background-color:var(--cui-color-info)}
+  .cui-bg-lg-info-hover{background-color:var(--cui-color-info-hover)}
+  .cui-bg-lg-info-active{background-color:var(--cui-color-info-active)}
+  .cui-bg-lg-info-text{background-color:var(--cui-color-info-text)}
+  .cui-bg-lg-text{background-color:var(--cui-color-text)}
+  .cui-bg-lg-text-light{background-color:var(--cui-color-text-light)}
+  .cui-bg-lg-text-inverse{background-color:var(--cui-color-text-inverse)}
+  .cui-bg-lg-background{background-color:var(--cui-color-background)}
+  .cui-bg-lg-background-secondary{background-color:var(--cui-color-background-secondary)}
+  .cui-bg-lg-surface{background-color:var(--cui-color-surface)}
+  .cui-bg-lg-border{background-color:var(--cui-color-border)}
+  .cui-bg-lg-border-light{background-color:var(--cui-color-border-light)}
+  .cui-bg-lg-border-dark{background-color:var(--cui-color-border-dark)}
+  .cui-bg-lg-overlay{background-color:var(--cui-color-overlay)}
+  .cui-bg-lg-control-mark{background-color:var(--cui-color-control-mark)}
+  .cui-bg-lg-page-start{background-color:var(--cui-color-page-start)}
+  .cui-bg-lg-page-end{background-color:var(--cui-color-page-end)}
+}
+@media (min-width: 1200px) {
+  .cui-bg-xl-primary{background-color:var(--cui-color-primary)}
+  .cui-bg-xl-primary-hover{background-color:var(--cui-color-primary-hover)}
+  .cui-bg-xl-primary-active{background-color:var(--cui-color-primary-active)}
+  .cui-bg-xl-primary-text{background-color:var(--cui-color-primary-text)}
+  .cui-bg-xl-primary-border{background-color:var(--cui-color-primary-border)}
+  .cui-bg-xl-secondary{background-color:var(--cui-color-secondary)}
+  .cui-bg-xl-secondary-hover{background-color:var(--cui-color-secondary-hover)}
+  .cui-bg-xl-secondary-active{background-color:var(--cui-color-secondary-active)}
+  .cui-bg-xl-secondary-text{background-color:var(--cui-color-secondary-text)}
+  .cui-bg-xl-danger{background-color:var(--cui-color-danger)}
+  .cui-bg-xl-danger-hover{background-color:var(--cui-color-danger-hover)}
+  .cui-bg-xl-danger-active{background-color:var(--cui-color-danger-active)}
+  .cui-bg-xl-danger-text{background-color:var(--cui-color-danger-text)}
+  .cui-bg-xl-danger-border{background-color:var(--cui-color-danger-border)}
+  .cui-bg-xl-success{background-color:var(--cui-color-success)}
+  .cui-bg-xl-success-hover{background-color:var(--cui-color-success-hover)}
+  .cui-bg-xl-success-active{background-color:var(--cui-color-success-active)}
+  .cui-bg-xl-success-text{background-color:var(--cui-color-success-text)}
+  .cui-bg-xl-success-border{background-color:var(--cui-color-success-border)}
+  .cui-bg-xl-warning{background-color:var(--cui-color-warning)}
+  .cui-bg-xl-warning-hover{background-color:var(--cui-color-warning-hover)}
+  .cui-bg-xl-warning-active{background-color:var(--cui-color-warning-active)}
+  .cui-bg-xl-warning-text{background-color:var(--cui-color-warning-text)}
+  .cui-bg-xl-info{background-color:var(--cui-color-info)}
+  .cui-bg-xl-info-hover{background-color:var(--cui-color-info-hover)}
+  .cui-bg-xl-info-active{background-color:var(--cui-color-info-active)}
+  .cui-bg-xl-info-text{background-color:var(--cui-color-info-text)}
+  .cui-bg-xl-text{background-color:var(--cui-color-text)}
+  .cui-bg-xl-text-light{background-color:var(--cui-color-text-light)}
+  .cui-bg-xl-text-inverse{background-color:var(--cui-color-text-inverse)}
+  .cui-bg-xl-background{background-color:var(--cui-color-background)}
+  .cui-bg-xl-background-secondary{background-color:var(--cui-color-background-secondary)}
+  .cui-bg-xl-surface{background-color:var(--cui-color-surface)}
+  .cui-bg-xl-border{background-color:var(--cui-color-border)}
+  .cui-bg-xl-border-light{background-color:var(--cui-color-border-light)}
+  .cui-bg-xl-border-dark{background-color:var(--cui-color-border-dark)}
+  .cui-bg-xl-overlay{background-color:var(--cui-color-overlay)}
+  .cui-bg-xl-control-mark{background-color:var(--cui-color-control-mark)}
+  .cui-bg-xl-page-start{background-color:var(--cui-color-page-start)}
+  .cui-bg-xl-page-end{background-color:var(--cui-color-page-end)}
+}
+@media (min-width: 1400px) {
+  .cui-bg-xxl-primary{background-color:var(--cui-color-primary)}
+  .cui-bg-xxl-primary-hover{background-color:var(--cui-color-primary-hover)}
+  .cui-bg-xxl-primary-active{background-color:var(--cui-color-primary-active)}
+  .cui-bg-xxl-primary-text{background-color:var(--cui-color-primary-text)}
+  .cui-bg-xxl-primary-border{background-color:var(--cui-color-primary-border)}
+  .cui-bg-xxl-secondary{background-color:var(--cui-color-secondary)}
+  .cui-bg-xxl-secondary-hover{background-color:var(--cui-color-secondary-hover)}
+  .cui-bg-xxl-secondary-active{background-color:var(--cui-color-secondary-active)}
+  .cui-bg-xxl-secondary-text{background-color:var(--cui-color-secondary-text)}
+  .cui-bg-xxl-danger{background-color:var(--cui-color-danger)}
+  .cui-bg-xxl-danger-hover{background-color:var(--cui-color-danger-hover)}
+  .cui-bg-xxl-danger-active{background-color:var(--cui-color-danger-active)}
+  .cui-bg-xxl-danger-text{background-color:var(--cui-color-danger-text)}
+  .cui-bg-xxl-danger-border{background-color:var(--cui-color-danger-border)}
+  .cui-bg-xxl-success{background-color:var(--cui-color-success)}
+  .cui-bg-xxl-success-hover{background-color:var(--cui-color-success-hover)}
+  .cui-bg-xxl-success-active{background-color:var(--cui-color-success-active)}
+  .cui-bg-xxl-success-text{background-color:var(--cui-color-success-text)}
+  .cui-bg-xxl-success-border{background-color:var(--cui-color-success-border)}
+  .cui-bg-xxl-warning{background-color:var(--cui-color-warning)}
+  .cui-bg-xxl-warning-hover{background-color:var(--cui-color-warning-hover)}
+  .cui-bg-xxl-warning-active{background-color:var(--cui-color-warning-active)}
+  .cui-bg-xxl-warning-text{background-color:var(--cui-color-warning-text)}
+  .cui-bg-xxl-info{background-color:var(--cui-color-info)}
+  .cui-bg-xxl-info-hover{background-color:var(--cui-color-info-hover)}
+  .cui-bg-xxl-info-active{background-color:var(--cui-color-info-active)}
+  .cui-bg-xxl-info-text{background-color:var(--cui-color-info-text)}
+  .cui-bg-xxl-text{background-color:var(--cui-color-text)}
+  .cui-bg-xxl-text-light{background-color:var(--cui-color-text-light)}
+  .cui-bg-xxl-text-inverse{background-color:var(--cui-color-text-inverse)}
+  .cui-bg-xxl-background{background-color:var(--cui-color-background)}
+  .cui-bg-xxl-background-secondary{background-color:var(--cui-color-background-secondary)}
+  .cui-bg-xxl-surface{background-color:var(--cui-color-surface)}
+  .cui-bg-xxl-border{background-color:var(--cui-color-border)}
+  .cui-bg-xxl-border-light{background-color:var(--cui-color-border-light)}
+  .cui-bg-xxl-border-dark{background-color:var(--cui-color-border-dark)}
+  .cui-bg-xxl-overlay{background-color:var(--cui-color-overlay)}
+  .cui-bg-xxl-control-mark{background-color:var(--cui-color-control-mark)}
+  .cui-bg-xxl-page-start{background-color:var(--cui-color-page-start)}
+  .cui-bg-xxl-page-end{background-color:var(--cui-color-page-end)}
+}
+
+/* Gradient backgrounds */
+.cui-bg-gradient{background-image:linear-gradient(var(--cui-gradient-direction,180deg),var(--cui-gradient-from,var(--cui-color-primary)),var(--cui-gradient-to,var(--cui-color-secondary)))}
+.cui-bg-gradient-to-b{--cui-gradient-direction:180deg}
+.cui-bg-gradient-to-t{--cui-gradient-direction:0deg}
+.cui-bg-gradient-to-r{--cui-gradient-direction:90deg}
+.cui-bg-gradient-to-l{--cui-gradient-direction:270deg}
+.cui-bg-gradient-primary-secondary{background-image:linear-gradient(180deg,var(--cui-color-primary) 0%,var(--cui-color-secondary) 100%)}
+.cui-bg-page-gradient{background-image:linear-gradient(180deg,var(--cui-color-page-start),var(--cui-color-page-end))}
