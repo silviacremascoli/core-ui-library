@@ -1,0 +1,45 @@
+{# Textarea Component - Twig Template #}
+{# id is auto-generated when omitted; pass an explicit id when the page renders the component twice #}
+{% set textareaId = id|default('cui-textarea-' ~ random(999999999)) %}
+{% set errorId = textareaId ~ '-error' %}
+{% set hasLabel = label is defined and label is not empty %}
+{% set hasError = error and errorMessage is defined and errorMessage is not empty %}
+{% set hasMaxLength = maxLength is defined %}
+{% set describedBy = (ariaDescribedBy|default('') ~ (hasError ? ' ' ~ errorId : ''))|trim %}
+
+<div class="cui-textarea-wrapper">
+  {% if hasLabel %}
+  <label for="{{ textareaId }}" class="cui-textarea-label">
+    {{ label }}
+    {% if required %}<span aria-hidden="true">*</span>{% endif %}
+  </label>
+  {% endif %}
+
+  <textarea
+    id="{{ textareaId }}"
+    {% if name is defined %}name="{{ name }}"{% endif %}
+    class="cui-textarea cui-textarea--{{ size|default('medium') }}{% if variant is defined and variant != 'default' %} cui-textarea--{{ variant }}{% endif %}{% if error %} cui-textarea--error{% endif %}{% if readOnly %} cui-textarea--read-only{% endif %}{% if className is defined %} {{ className|raw }}{% endif %}"
+    placeholder="{{ placeholder|default('') }}"
+    rows="{{ rows|default(4) }}"
+    {% if cols is defined %}cols="{{ cols }}"{% endif %}
+    {% if disabled %}disabled{% endif %}
+    {% if readOnly %}readonly{% endif %}
+    {% if required %}required{% endif %}
+    {% if maxLength is defined %}maxlength="{{ maxLength }}"{% endif %}
+    {% if minLength is defined %}minlength="{{ minLength }}"{% endif %}
+    {% if not hasLabel and ariaLabel is defined %}aria-label="{{ ariaLabel }}"{% endif %}
+    {% if error %}aria-invalid="true"{% endif %}
+    {% if describedBy is not empty %}aria-describedby="{{ describedBy }}"{% endif %}
+  >{{ value|default('')|raw }}</textarea>
+
+  {% if hasError %}
+  <span id="{{ errorId }}" class="cui-textarea-error-message" role="alert">{{ errorMessage }}</span>
+  {% endif %}
+
+  {% if hasMaxLength %}
+    {% set currentLength = value|default('')|length %}
+  <div class="cui-textarea-counter{% if currentLength > maxLength %} cui-textarea-counter--error{% endif %}" role="status" aria-live="polite">
+    {{ currentLength }}/{{ maxLength }}
+  </div>
+  {% endif %}
+</div>

@@ -9,13 +9,16 @@ export { default as Label, labelTemplate } from './Label';
 export { default as Typography, typographyTemplate } from './Typography';
 export { default as Container, containerTemplate } from './Container';
 export { rowTemplate, colTemplate } from './Grid';
+export { default as Select, selectTemplate } from './Select';
+export { default as Textarea, textareaTemplate } from './Textarea';
 export type { RowArgs, ColArgs } from '../components/Grid/Grid.types';
 export type { IconArgs } from '../components/Icon/Icon.types';
-export type { TypographyArgs, TypographyTag, TypographyVariant, TypographyAlign, TypographyWeight, TypographyColor } from '../components/Typography/Typography.types';
+export type { TypographyArgs, TypographyTag, TypographyVariant, TypographyAlign, TypographyWeight, TypographyLineHeight, TypographyTextWrap, TypographyColor } from '../components/Typography/Typography.types';
+export type { SelectArgs } from '../components/Select/Select.types';
+export type { TextareaArgs } from '../components/Textarea/Textarea.types';
 
 // Utilities must be imported only here, from the last lib entry: the bundler emits
-// a CSS module after the component styles of entries listed after its importers.
-// Keeping this the sole import puts utilities last in the bundled core-ui.css,
-// so utility classes override component styles at equal specificity.
-// scripts/check-css-order.mjs fails the build if that invariant breaks.
+// each entry's CSS in entry order (see vite.config.js), so keeping this the sole
+// import puts utilities last in the bundled core-ui.css, where utility classes
+// override component styles at equal specificity.
 import '../design/utilities.css';

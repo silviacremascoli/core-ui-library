@@ -10,6 +10,8 @@ export type * from './components/Grid/Grid.types';
 export type * from './components/Input/Input.types';
 export type * from './components/Label/Label.types';
 export type * from './components/Typography/Typography.types';
+export type * from './components/Select/Select.types';
+export type * from './components/Textarea/Textarea.types';
 
 // Preserve framework-qualified names at the combined package root.
 export {

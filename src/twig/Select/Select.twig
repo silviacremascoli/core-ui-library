@@ -1,0 +1,38 @@
+{# Select Component - Twig Template #}
+{# id is auto-generated when omitted; pass an explicit id when the page renders the component twice #}
+{% set selectId = id|default('cui-select-' ~ random(999999999)) %}
+{% set errorId = selectId ~ '-error' %}
+{% set hasLabel = label is defined and label is not empty %}
+{% set hasError = error and errorMessage is defined and errorMessage is not empty %}
+{% set describedBy = (ariaDescribedBy|default('') ~ (hasError ? ' ' ~ errorId : ''))|trim %}
+
+<div class="cui-select-wrapper">
+  {% if hasLabel %}
+  <label for="{{ selectId }}" class="cui-select-label">
+    {{ label }}
+    {% if required %}<span aria-hidden="true">*</span>{% endif %}
+  </label>
+  {% endif %}
+
+  <select
+    id="{{ selectId }}"
+    {% if name is defined %}name="{{ name }}"{% endif %}
+    class="cui-select cui-select--{{ size|default('medium') }}{% if variant is defined and variant != 'default' %} cui-select--{{ variant }}{% endif %}{% if error %} cui-select--error{% endif %}{% if className is defined %} {{ className|raw }}{% endif %}"
+    {% if disabled %}disabled{% endif %}
+    {% if required %}required{% endif %}
+    {% if not hasLabel and ariaLabel is defined %}aria-label="{{ ariaLabel }}"{% endif %}
+    {% if error %}aria-invalid="true"{% endif %}
+    {% if describedBy is not empty %}aria-describedby="{{ describedBy }}"{% endif %}
+  >
+    <option value="" disabled hidden {% if value is not defined or value is empty %}selected{% endif %}>{{ placeholder|default('Select an option') }}</option>
+    {% for option in options|default([]) %}
+    <option value="{{ option.value }}"{% if option.disabled %} disabled{% endif %}{% if option.value == value|default('') %} selected{% endif %}>{{ option.label }}</option>
+    {% endfor %}
+  </select>
+
+  <div class="cui-select-arrow" aria-hidden="true">▼</div>
+
+  {% if hasError %}
+  <span id="{{ errorId }}" class="cui-select-error-message" role="alert">{{ errorMessage }}</span>
+  {% endif %}
+</div>

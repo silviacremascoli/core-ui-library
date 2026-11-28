@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.3] - 2026-11-30
+
+### Added
+
+- **Select & Textarea components are now live** across React, Vue, and Twig (exported from `core-ui-library/react|vue|twig` and the package root types), with Storybook stories, controls, interaction tests, and README documentation
+- **Select/Textarea (a11y):** SSR-safe auto-generated ids (`useId` in React/Vue) so `<label for>` survives hydration; `aria-label` fallback (`ariaLabel` prop) when no visible label is rendered; decorative select arrow is `aria-hidden`; error messages use `role="alert"` and are referenced via `aria-describedby` (merged with `ariaDescribedBy`); `aria-invalid` is only rendered when true; required renders the attribute plus an `aria-hidden` asterisk; Textarea `maxLength` counter is `role="status" aria-live="polite"`
+- **Select/Textarea (API):** new shared props/args `id`, `name`, `required`, `ariaLabel`, `ariaDescribedBy`; Vue `Select` now supports `modelValue`/`v-model` with real preselection (previously `:value` on `<select>` was a no-op); Twig `Select` renders `selected` on the matching option
+- **Select/Textarea (CSS):** `:focus-visible` added alongside `:focus` for the focus ring, matching `Input`
+- **Utilities (utilities.css, now split into `src/design/utilities/` partials):** per-breakpoint variants for all spacing utilities (padding/margin/gap incl. `0` and `auto`), arbitrary values `cui-*-[Npx]` (e.g. `cui-mt-[50px]`, `cui-px-sm-[30px]`), new spacing tokens `--cui-spacing-4xl/5xl/6xl` (64/80/96px), responsive flexbox utilities (`cui-flex-row-lg`, `cui-justify-between-md`, …), sizing utilities (`cui-w-full`, `cui-max-w-[350px]`, …), color utilities for every `--cui-color-*` token (`cui-text-*`, `cui-bg-*` incl. per-breakpoint, `cui-border-*`, `cui-fill-*`, `cui-hover-text-*`), border structure utilities (sides/styles/widths, per-breakpoint), radius arbitrary values, `cui-underline`/`cui-no-underline`, `cui-text-balance`/`cui-text-pretty`, `cui-object-*`, `cui-aspect-*`, `cui-overflow-*`, `cui-opacity-[0.7]`, gradient backgrounds (`cui-bg-gradient-primary-secondary`, `cui-bg-page-gradient`), arbitrary font sizes (`cui-text-[22px]`) and per-breakpoint tier sizes (`cui-text-lg-2xl`)
+- **Typography:** new `lineHeight` (`compact`/`tight`/`normal`/`relaxed`) and `textWrap` (`wrap`/`balance`/`pretty`) props; `--cui-line-height-compact` token (1.2); per-variant font-size tokens `--cui-font-size-{display1,display2,h1..h6}` so themes can rescale a variant without breaking `cui-text-*` utilities
+
+### Changed
+
+- **Utilities:** `src/design/utilities.css` is now an `@import` index over purpose-based partials in `src/design/utilities/` (spacing, form, text, color, border, layout, sizing, effects); still imported only from the last lib entry so utilities stay after component styles in `dist/core-ui.css`
+- **Build:** removed `scripts/check-css-order.mjs` (read-only guard; output is unchanged without it)
+
 ## [0.3.2] - 2026-11-27
 
 ### Added

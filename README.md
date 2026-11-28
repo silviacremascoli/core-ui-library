@@ -19,7 +19,7 @@ At work I built and maintained enterprise design systems (Storybook, Twig, TYPO3
 
 ## Current components
 
-Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, and **Grid** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices.
+Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, and **Textarea** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices.
 
 | Component | React | Vue | Twig | Stories | Status | Highlights |
 | --------- | :-----: | :---: | :----: | :-------: | :------: | :--------- |
@@ -30,6 +30,8 @@ Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Contain
 | **Icon** | ✅ | ✅ | ✅ | ✅ | **Live** | 2,100+ Font Awesome Free icons (solid, regular, brands), all sizes (xs-2xl), all colors, link support, accessibility features. Regular icons use `-regular` suffix (e.g., `envelope-regular`) |
 | **Container** | ✅ | ✅ | ✅ | ✅ | **Live** | Fluid max-width caps from tokens (`--cui-container-small/medium/large/full`), `align`, `fluid`, `noPadding`, opt-in container queries (`queryable`), `as` tag override, `--cui-container-max-width` per-instance escape hatch |
 | **Grid** (`Row` + `Col`) | ✅ | ✅ | ✅ | ✅ | **Live** | CSS-Grid rows with native gap gutters (`--cui-grid-columns` adjustable), 12-col spans at sm–xxl, offsets, order, row-cols, `auto` auto-fit mode, `alignItems`/`justifyContent`, container-aware `hide`/`hideBelow`/`showBelow` on Col |
+| **Select** | ✅ | ✅ | ✅ | ✅ | **Live** | Native `<select>` with custom arrow (aria-hidden), associated `<label>` or `aria-label` fallback, `value` preselection, disabled options, required marker, error state with `role="alert"` + `aria-describedby`, SSR-safe ids, keyboard focus ring |
+| **Textarea** | ✅ | ✅ | ✅ | ✅ | **Live** | Associated `<label>` or `aria-label` fallback, sizes/variants, required/disabled/read-only, error state with `role="alert"` + `aria-describedby`, `maxLength` counter as polite live region, SSR-safe ids, keyboard focus ring |
 
 *Note: The other components shown in the roadmap below are currently in local development and have not been committed to Git yet. They are rolling out in upcoming releases.*
 
@@ -421,7 +423,8 @@ export const Elevated: Story = { args: { variant: 'elevated', content: 'Elevated
 
 - [x] **Phase 1 — Foundation ✅ Complete:** Button, Input, Label, Typography, Icon
 - [x] **Phase 2 — Layout ✅ Complete:** Container, Grid (Row + Col)
-- [ ] **Phase 3 — Forms 🚧 In progress:** Select, Textarea, Form, Checkbox, Radio
+- [x] **Phase 3a — Forms ✅ Select & Textarea live:** Select, Textarea
+- [ ] **Phase 3b — Forms 🚧 In progress:** Form, Checkbox, Radio
 - [ ] **Phase 4 — Media:** Image, Video
 - [ ] **Phase 5 — Surfaces:** Card, Modal, Loader
 - [ ] **Phase 6 — Feedback:** Alert, Toast, Progress

@@ -4,7 +4,7 @@
 
 Core UI Library is a framework-agnostic component library built on a CSS-first design system architecture. Each component is implemented once in CSS and TypeScript, then exposed across **React**, **Vue**, and **Twig** frameworks.
 
-**Status:** Actively maintained with 7 live components (Button, Input, Label, Typography, Icon, Container, Grid) and comprehensive documentation.
+**Status:** Actively maintained with 9 live components (Button, Input, Label, Typography, Icon, Container, Grid, Select, Textarea) and comprehensive documentation.
 
 ---
 
@@ -31,12 +31,14 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 | **Icon** | ✅ Live | 9 stories | ✅ Complete |
 | **Container** | ✅ Live | 9 stories | ✅ Complete |
 | **Grid** (Row + Col) | ✅ Live | 5 stories | ✅ Complete |
+| **Select** | ✅ Live | 10 stories | ✅ Complete |
+| **Textarea** | ✅ Live | 12 stories | ✅ Complete |
 
-**Total: 69 documented story variants**
+**Total: 91 documented story variants**
 
 ### 🚧 In Development
 
-- **Forms:** Select, Textarea, Form, Checkbox, Radio
+- **Forms:** Form, Checkbox, Radio
 - **Media:** Image, Video
 - **Surfaces:** Card, Modal, Loader
 - **Feedback:** Alert, Toast, Progress
@@ -59,22 +61,22 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 
 All visual properties are defined as CSS custom properties in `global.css` and `themes.css`:
 
-- **Colors:** `--cui-color-primary`, `--cui-color-danger`, `--cui-color-text`, etc.
-- **Spacing:** `--cui-spacing-xs`, `--cui-spacing-sm`, `--cui-spacing-md`, etc.
-- **Typography:** `--cui-font-family`, `--cui-font-size-base`, `--cui-line-height-normal`, etc.
+- **Colors:** `--cui-color-primary`, `--cui-color-danger`, `--cui-color-text`, etc. (every token has `cui-text-*` / `cui-bg-*` / `cui-border-*` / `cui-fill-*` utilities)
+- **Spacing:** `--cui-spacing-0` … `--cui-spacing-6xl` (0/2/4/6/8/10/12/16/24/32/48/64/80/96px), plus arbitrary-value utilities (`cui-mt-[50px]`)
+- **Typography:** `--cui-font-family`, `--cui-font-size-base` … `--cui-font-size-4xl`, per-variant tokens `--cui-font-size-{display1,display2,h1..h6}` (theme-rescalable without breaking `cui-text-*`), `--cui-line-height-compact/tight/normal/relaxed`
 - **Border Radius:** `--cui-border-radius-md`, `--cui-border-radius-full`, etc.
 - **Shadows:** `--cui-shadow-sm`, `--cui-shadow-md`, etc.
 - **Transitions:** `--cui-transition-normal`, etc.
 - **Grid:** `--cui-grid-gutter-x` (fluid: `clamp(1rem, 2.5vw, 1.5rem)`), `--cui-grid-gutter-y`, `--cui-grid-columns` (default 12)
 - **Container caps:** `--cui-container-small/medium/large/full` (36/48/62/80rem); per-instance override via `--cui-container-max-width`
-- **Fluid type scale:** `--cui-font-size-fluid-lg/xl/2xl/3xl` (clamp-based)
+- **Fluid type scale:** `--cui-font-size-fluid-lg/xl/2xl/3xl/4xl` (clamp-based)
 
 ### Layout system highlights
 
 - **Fluid, not stepped:** container width is `min(100%, cap)` and gutters are clamp-based — no breakpoint jumps in widths
 - **CSS Grid rows** with native `gap` gutters (no negative-margin compensation)
 - **Container queries:** `queryable` containers (`container-name: cui`) make every responsive grid class respond to the container's own width via `@container` rules (emitted alongside the viewport `@media` rules; breakpoints sm 576 / md 768 / lg 992 / xl 1200 / xxl 1400 px)
-- **Utility classes:** per-breakpoint display (`cui-block-lg`, `cui-hidden-lg`, …), `cui-img-fluid`, `cui-text-muted`, `cui-text-fluid-*`
+- **Utility classes** (`utilities.css` → `utilities/` partials: spacing, form, text, color, border, layout, sizing, effects): per-breakpoint spacing/flexbox/alignment/font-size/background (`cui-px-sm-[30px]`, `cui-flex-row-lg`, `cui-mt-lg-0`, `cui-text-lg-2xl`, `cui-bg-lg-secondary`, …), arbitrary values (`cui-*-[Npx]`), auto margins, sizing (`cui-w-full`, `cui-max-w-[350px]`, …), borders (sides/styles/widths, per-breakpoint), full color-token coverage incl. `cui-fill-*` and `cui-hover-text-*`, `cui-underline`/`cui-text-balance`, `cui-object-cover`, `cui-aspect-square`, `cui-img-fluid`, `cui-text-muted`, `cui-text-fluid-*`, gradient backgrounds (`cui-bg-gradient-primary-secondary`, `cui-bg-page-gradient`)
 
 ---
 
@@ -83,8 +85,10 @@ All visual properties are defined as CSS custom properties in `global.css` and `
 ```
 src/
 ├── design/
-│   ├── global.css           # CSS custom properties + utility classes
-│   └── themes.css           # Theme definitions
+│   ├── global.css           # CSS custom properties (tokens)
+│   ├── themes.css           # Theme definitions
+│   ├── utilities.css        # @import index for the utility partials
+│   └── utilities/           # spacing, form, text, color, border, layout, sizing, effects
 ├── components/              # Framework-agnostic core
 │   ├── Button/              # Button.css + Button.types.ts
 │   ├── Container/           # Container.css + Container.types.ts
@@ -92,6 +96,8 @@ src/
 │   ├── Icon/                # Icon.css + Icon.types.ts + Icon.registry.ts
 │   ├── Input/               # Input.css + Input.types.ts
 │   ├── Label/               # Label.css + Label.types.ts
+│   ├── Select/              # Select.css + Select.types.ts
+│   ├── Textarea/            # Textarea.css + Textarea.types.ts
 │   └── Typography/          # Typography.css + Typography.types.ts
 ├── react/                  # React adapters
 │   ├── Button/
@@ -100,6 +106,8 @@ src/
 │   ├── Icon/
 │   ├── Input/
 │   ├── Label/
+│   ├── Select/
+│   ├── Textarea/
 │   └── index.ts
 ├── vue/                    # Vue adapters
 │   ├── Button/
@@ -108,6 +116,8 @@ src/
 │   ├── Icon/
 │   ├── Input/
 │   ├── Label/
+│   ├── Select/
+│   ├── Textarea/
 │   └── index.ts
 ├── twig/                   # Twig templates
 │   ├── Button/
@@ -116,6 +126,8 @@ src/
 │   ├── Icon/
 │   ├── Input/
 │   ├── Label/
+│   ├── Select/
+│   ├── Textarea/
 │   └── index.ts
 └── stories/components/     # Storybook stories
     ├── controls/
@@ -203,6 +215,41 @@ src/
   - Visually hidden (screen-reader only)
   - Form association via `htmlFor`
 
+### Select Component
+
+**Status:** ✅ Live with 10 stories
+
+- **Options:** array of `{ value, label, disabled? }`; placeholder rendered as a disabled, hidden option
+- **Sizes:** small, medium, large — **Variants:** default, outlined, bordered
+- **Features:**
+  - Associated `<label>` (with required asterisk) or `aria-label` fallback (`ariaLabel`)
+  - `value` / `modelValue` preselection (Vue: `v-model` supported)
+  - `required`, `name`, `id` props; SSR-safe auto-generated ids
+  - Error state: `aria-invalid`, `role="alert"` message referenced via `aria-describedby`
+  - Decorative custom arrow is `aria-hidden`; theme focus ring incl. `:focus-visible`
+
+**Usage:**
+```tsx
+<Select label="Country" name="country" required options={[{ value: 'at', label: 'Austria' }]} />
+```
+
+### Textarea Component
+
+**Status:** ✅ Live with 12 stories
+
+- **Sizes:** small, medium, large — **Variants:** default, outlined, bordered
+- **Features:**
+  - Associated `<label>` (with required asterisk) or `aria-label` fallback (`ariaLabel`)
+  - `rows`, `cols`, `placeholder`, `disabled`, `readOnly`, `required`, `name`, `id`; SSR-safe auto-generated ids
+  - Error state: `aria-invalid`, `role="alert"` message referenced via `aria-describedby`
+  - `maxLength` renders a character counter as a polite live region (`role="status" aria-live="polite"`)
+  - Theme focus ring incl. `:focus-visible`
+
+**Usage:**
+```tsx
+<Textarea label="Message" name="message" rows={8} required maxLength={500} />
+```
+
 ### Typography Component
 
 **Status:** ✅ Live with 14 variants
@@ -212,10 +259,12 @@ src/
 - **Features:**
   - Text alignment (left, center, right, justify)
   - Font weights (normal, medium, bold, strong)
+  - Line heights (`lineHeight`: compact/tight/normal/relaxed) and text wrapping (`textWrap`: wrap/balance/pretty)
   - Theme colors
   - Truncation with ellipsis
   - No-wrap
   - Custom font families
+- **Per-variant type tokens:** heading/display variants resolve `--cui-font-size-{display1,display2,h1..h6}`, so a theme can rescale a variant without affecting `cui-text-*` utilities
 
 ### Container & Grid (Layout)
 
@@ -253,7 +302,8 @@ Full versioned history lives in **[CHANGELOG.md](../CHANGELOG.md)**
 
 **At a glance:**
 
-- **v0.3.0 (2026-11-25) — layout system redesign:** fluid container caps (`min(100%, cap)`), container queries (`queryable` + `@container cui` rules), CSS-Grid rows with gap gutters, new props (`as`, `auto`, `hide`/`hideBelow`/`showBelow`, `alignItems`/`justifyContent`), new global utilities (`cui-block-*`/`cui-hidden-*` per breakpoint, `cui-img-fluid`, `cui-text-muted`, `cui-text-fluid-*`). Breaking: plain `Col` is now full-width; container sizes are fluid caps, not fixed widths
+- **v0.3.3 (2026-11-28):** Select & Textarea live across React/Vue/Twig (a11y: SSR-safe ids, `aria-label` fallback, `role="alert"` errors, polite char counter; interaction-tested stories); utilities expanded and split into `src/design/utilities/` partials (per-breakpoint spacing/flexbox, arbitrary values `cui-*-[Npx]`, full color-token coverage incl. `cui-fill-*`, borders, sizing, gradients, `cui-text-balance`, `cui-object-cover`, …); Typography `lineHeight`/`textWrap` props + per-variant font-size tokens; `check-css-order.mjs` build guard removed
+- **v0.3.0 (2026-11-25):** fluid container caps (`min(100%, cap)`), container queries (`queryable` + `@container cui` rules), CSS-Grid rows with gap gutters, new props (`as`, `auto`, `hide`/`hideBelow`/`showBelow`, `alignItems`/`justifyContent`), new global utilities (`cui-block-*`/`cui-hidden-*` per breakpoint, `cui-img-fluid`, `cui-text-muted`, `cui-text-fluid-*`). Breaking: plain `Col` is now full-width; container sizes are fluid caps, not fixed widths
 - **v0.2.0 (2026-11-16):** full FontAwesome Free icon registry (~2,100 icons), documented stories for all live components, Button CSS simplification + test fix
 
 ---
@@ -301,9 +351,11 @@ Use the Storybook toolbar's Theme selector to preview components in each of the 
 - Container
 - Grid (Row + Col)
 
-### Phase 3 - Forms 🚧 In Progress
+### Phase 3a - Forms ✅ Complete
 - Select
 - Textarea
+
+### Phase 3b - Forms 🚧 In Progress
 - Form
 - Checkbox, Radio
 
@@ -363,6 +415,15 @@ import "core-ui-library/styles";
 />
 ```
 
+### Select & Textarea
+```tsx
+<Label htmlFor="topic">I want to:</Label>
+<Select id="topic" name="topic" required options={[{ value: 'role', label: 'Discuss a role' }]} />
+
+<Label htmlFor="message">Your message:</Label>
+<Textarea id="message" name="message" rows={8} required maxLength={500} />
+```
+
 ### Typography
 ```tsx
 <Typography variant="h1">Welcome</Typography>
@@ -392,8 +453,8 @@ import "core-ui-library/styles";
 
 ## 📊 Statistics
 
-- **Components:** 7 live, ~13 in development
-- **Total Stories:** 69+ documented
+- **Components:** 9 live, ~11 in development
+- **Total Stories:** 91+ documented
 - **Icon Coverage:** 2,100+ FontAwesome Free icons
 - **Themes:** 5 (default, sage, amber, ocean, midnight)
 - **Frameworks:** 3 (React, Vue, Twig)
@@ -404,9 +465,11 @@ import "core-ui-library/styles";
 
 ### Accessibility
 - Always provide `ariaLabel` for icon-only buttons and links
+- Form fields: use the components' `label` (rendered as an associated `<label>`) or fall back to `ariaLabel` — never leave a control unnamed
+- Error messages are announced via `role="alert"` + `aria-describedby`; don't rely on border color alone
 - Use semantic HTML tags (h1-h6, p, etc.)
 - Ensure color contrast meets WCAG 2.1 AA standards
-- Test keyboard navigation
+- Test keyboard navigation (every interactive component has a visible `:focus-visible` ring)
 
 ### Theming
 - Use theme classes on container elements

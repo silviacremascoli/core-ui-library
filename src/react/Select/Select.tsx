@@ -1,0 +1,102 @@
+import React, { useId } from 'react';
+import type { SelectProps, SelectOption } from '../../components/Select/Select.types';
+import '../../components/Select/Select.css';
+
+export function Select({
+  options = [],
+  value,
+  label,
+  ariaLabel,
+  placeholder = 'Select an option',
+  id,
+  name,
+  required = false,
+  ariaDescribedBy,
+  size = 'medium',
+  variant = 'default',
+  disabled = false,
+  error = false,
+  errorMessage,
+  className = '',
+  onChange,
+  onFocus,
+  onBlur,
+  ...props
+}: SelectProps & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'onChange' | 'onFocus' | 'onBlur'>) {
+  // useId() is SSR-safe: server and client render the same id, keeping the
+  // <label htmlFor> association intact under hydration.
+  const generatedId = useId();
+  const selectId = id || `cui-select-${generatedId}`;
+  const errorId = `${selectId}-error`;
+  const describedBy = [ariaDescribedBy, error && errorMessage ? errorId : ''].filter(Boolean).join(' ') || undefined;
+
+  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    onChange?.(event.target.value, event.nativeEvent);
+  };
+
+  const handleFocus = (event: React.FocusEvent<HTMLSelectElement>) => {
+    onFocus?.(event.nativeEvent);
+  };
+
+  const handleBlur = (event: React.FocusEvent<HTMLSelectElement>) => {
+    onBlur?.(event.nativeEvent);
+  };
+
+  const classNames = [
+    'cui-select',
+    `cui-select--${size}`,
+    variant !== 'default' ? `cui-select--${variant}` : '',
+    error ? 'cui-select--error' : '',
+    className
+  ].filter(Boolean).join(' ');
+
+  return (
+    <div className="cui-select-wrapper">
+      {label && (
+        <label htmlFor={selectId} className="cui-select-label">
+          {label}
+          {required && <span aria-hidden="true">*</span>}
+        </label>
+      )}
+
+      <select
+        id={selectId}
+        name={name}
+        className={classNames}
+        value={value}
+        disabled={disabled}
+        required={required}
+        aria-label={label ? undefined : ariaLabel}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        onChange={handleChange}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        {...props}
+      >
+        <option value="" disabled hidden>
+          {placeholder}
+        </option>
+        {options.map((option: SelectOption) => (
+          <option
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+          >
+            {option.label}
+          </option>
+        ))}
+      </select>
+
+      <div className="cui-select-arrow" aria-hidden="true">
+        ▼
+      </div>
+
+      {error && errorMessage && (
+        <span id={errorId} className="cui-select-error-message" role="alert">
+          {errorMessage}
+        </span>
+      )}
+    </div>
+  );
+}
