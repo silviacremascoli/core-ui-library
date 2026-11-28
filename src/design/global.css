@@ -15,6 +15,9 @@
   --cui-spacing-xl: 24px;
   --cui-spacing-2xl: 32px;
   --cui-spacing-3xl: 48px;
+  --cui-spacing-4xl: 64px;
+  --cui-spacing-5xl: 80px;
+  --cui-spacing-6xl: 96px;
 
   /* TYPOGRAPHY */
   --cui-font-family: 'Poppins', system-ui, -apple-system, sans-serif;
@@ -31,6 +34,19 @@
   --cui-font-size-2xl: 1.5rem;
   --cui-font-size-3xl: 1.85rem;
   --cui-font-size-4xl: 2.25rem;
+
+  /* PER-VARIANT TYPE TOKENS — Typography variants resolve font-size from these,
+     so themes can rescale a variant without breaking cui-text-* utilities
+     (which use the base --cui-font-size-* scale). Defaults match the variants. */
+  --cui-font-size-display1: var(--cui-font-size-4xl);
+  --cui-font-size-display2: var(--cui-font-size-3xl);
+  --cui-font-size-h1: var(--cui-font-size-2xl);
+  --cui-font-size-h2: var(--cui-font-size-xl);
+  --cui-font-size-h3: var(--cui-font-size-lg);
+  --cui-font-size-h4: var(--cui-font-size-base);
+  --cui-font-size-h5: var(--cui-font-size-sm);
+  --cui-font-size-h6: var(--cui-font-size-xs);
+  --cui-line-height-compact: 1.2;
   --cui-line-height-tight: 1.25;
   --cui-line-height-normal: 1.5;
   --cui-line-height-relaxed: 1.75;

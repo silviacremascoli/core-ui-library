@@ -10,6 +10,8 @@ export type TypographyVariant =
 
 export type TypographyAlign = 'left' | 'center' | 'right' | 'justify';
 export type TypographyWeight = 'normal' | 'medium' | 'bold' | 'strong';
+export type TypographyLineHeight = 'compact' | 'tight' | 'normal' | 'relaxed';
+export type TypographyTextWrap = 'wrap' | 'balance' | 'pretty';
 export type TypographyFontFamily = 'text' | 'heading' | (string & {});
 export type TypographyTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span' | 'div' | 'blockquote' | 'small' | 'strong' | 'em';
 export type TypographyColor = 
@@ -31,6 +33,12 @@ export interface TypographyProps {
   
   /** Font weight */
   weight?: TypographyWeight;
+
+  /** Line height step */
+  lineHeight?: TypographyLineHeight;
+
+  /** Text wrapping behaviour (noWrap still available for white-space: nowrap) */
+  textWrap?: TypographyTextWrap;
 
   /** Theme text or heading font, or a custom CSS font-family value */
   fontFamily?: TypographyFontFamily;
@@ -54,6 +62,8 @@ export interface TypographyArgs {
   variant?: TypographyVariant;
   align?: TypographyAlign;
   weight?: TypographyWeight;
+  lineHeight?: TypographyLineHeight;
+  textWrap?: TypographyTextWrap;
   fontFamily?: TypographyFontFamily;
   color?: TypographyColor;
   truncate?: boolean;

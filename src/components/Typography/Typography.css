@@ -14,7 +14,7 @@
 /* Hero-scale text, larger than h1. Renders as h1 by default. */
 .cui-typography--display1 {
   font-family: var(--cui-font-family-heading, var(--cui-font-family));
-  font-size: var(--cui-font-size-4xl);
+  font-size: var(--cui-font-size-display1);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
   margin-bottom: var(--cui-spacing-xl);
@@ -22,7 +22,7 @@
 
 .cui-typography--display2 {
   font-family: var(--cui-font-family-heading, var(--cui-font-family));
-  font-size: var(--cui-font-size-3xl);
+  font-size: var(--cui-font-size-display2);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
   margin-bottom: var(--cui-spacing-xl);
@@ -31,7 +31,7 @@
 /* ===== VARIANTS (HTML HEADINGS) ===== */
 .cui-typography--h1 {
   font-family: var(--cui-font-family-heading, var(--cui-font-family));
-  font-size: var(--cui-font-size-2xl);
+  font-size: var(--cui-font-size-h1);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
   margin-bottom: var(--cui-spacing-xl);
@@ -39,7 +39,7 @@
 
 .cui-typography--h2 {
   font-family: var(--cui-font-family-heading, var(--cui-font-family));
-  font-size: var(--cui-font-size-xl);
+  font-size: var(--cui-font-size-h2);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
   margin-bottom: var(--cui-spacing-lg);
@@ -47,7 +47,7 @@
 
 .cui-typography--h3 {
   font-family: var(--cui-font-family-heading, var(--cui-font-family));
-  font-size: var(--cui-font-size-lg);
+  font-size: var(--cui-font-size-h3);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
   margin-bottom: var(--cui-spacing-md);
@@ -55,7 +55,7 @@
 
 .cui-typography--h4 {
   font-family: var(--cui-font-family-heading, var(--cui-font-family));
-  font-size: var(--cui-font-size-base);
+  font-size: var(--cui-font-size-h4);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
   margin-bottom: var(--cui-spacing-md);
@@ -63,7 +63,7 @@
 
 .cui-typography--h5 {
   font-family: var(--cui-font-family-heading, var(--cui-font-family));
-  font-size: var(--cui-font-size-sm);
+  font-size: var(--cui-font-size-h5);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
   margin-bottom: var(--cui-spacing-sm);
@@ -71,7 +71,7 @@
 
 .cui-typography--h6 {
   font-family: var(--cui-font-family-heading, var(--cui-font-family));
-  font-size: var(--cui-font-size-xs);
+  font-size: var(--cui-font-size-h6);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
   margin-bottom: var(--cui-spacing-sm);
@@ -139,6 +139,17 @@
 .cui-typography--color-text { color: var(--cui-color-text); }
 .cui-typography--color-text-light { color: var(--cui-color-text-light); }
 .cui-typography--color-inverse { color: var(--cui-color-text-inverse); }
+
+/* ===== LINE HEIGHT ===== */
+.cui-typography--line-height-compact { line-height: var(--cui-line-height-compact); }
+.cui-typography--line-height-tight { line-height: var(--cui-line-height-tight); }
+.cui-typography--line-height-normal { line-height: var(--cui-line-height-normal); }
+.cui-typography--line-height-relaxed { line-height: var(--cui-line-height-relaxed); }
+
+/* ===== TEXT WRAP ===== */
+.cui-typography--text-wrap-wrap { text-wrap: wrap; }
+.cui-typography--text-wrap-balance { text-wrap: balance; }
+.cui-typography--text-wrap-pretty { text-wrap: pretty; }
 
 /* ===== UTILITY CLASSES ===== */
 .cui-typography--truncate {

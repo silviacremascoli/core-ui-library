@@ -22,6 +22,8 @@
     cui-typography--{{ resolvedVariant|escape('html') }}
     {% if align %} cui-typography--align-{{ align|escape('html') }}{% endif %}
     {% if weight %} cui-typography--weight-{{ weight|escape('html') }}{% endif %}
+    {% if lineHeight in ['compact', 'tight', 'normal', 'relaxed'] %} cui-typography--line-height-{{ lineHeight }}{% endif %}
+    {% if textWrap in ['wrap', 'balance', 'pretty'] %} cui-typography--text-wrap-{{ textWrap }}{% endif %}
     {% if color %} cui-typography--color-{{ color|escape('html') }}{% endif %}
     {% if truncate %} cui-typography--truncate{% endif %}
     {% if noWrap %} cui-typography--no-wrap{% endif %}

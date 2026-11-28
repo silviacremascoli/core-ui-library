@@ -11,7 +11,7 @@
 
 <script lang="ts">
 import { defineComponent, computed, PropType } from 'vue';
-import type { TypographyVariant, TypographyAlign, TypographyWeight, TypographyFontFamily, TypographyColor, TypographyTag } from '../../components/Typography/Typography.types';
+import type { TypographyVariant, TypographyAlign, TypographyWeight, TypographyLineHeight, TypographyTextWrap, TypographyFontFamily, TypographyColor, TypographyTag } from '../../components/Typography/Typography.types';
 
 export default defineComponent({
   name: 'Typography',
@@ -21,6 +21,8 @@ export default defineComponent({
     variant: { type: String as PropType<TypographyVariant>, default: '' },
     align: { type: String as PropType<TypographyAlign>, default: '' },
     weight: { type: String as PropType<TypographyWeight>, default: '' },
+    lineHeight: { type: String as PropType<TypographyLineHeight>, default: '' },
+    textWrap: { type: String as PropType<TypographyTextWrap>, default: '' },
     fontFamily: { type: String as PropType<TypographyFontFamily>, default: '' },
     color: { type: String as PropType<TypographyColor>, default: '' },
     truncate: { type: Boolean, default: false },
@@ -49,6 +51,8 @@ export default defineComponent({
         `cui-typography--${resolvedVariant.value}`,
         props.align ? `cui-typography--align-${props.align}` : '',
         props.weight ? `cui-typography--weight-${props.weight}` : '',
+        props.lineHeight ? `cui-typography--line-height-${props.lineHeight}` : '',
+        props.textWrap ? `cui-typography--text-wrap-${props.textWrap}` : '',
         props.color ? `cui-typography--color-${props.color}` : '',
         props.truncate ? 'cui-typography--truncate' : '',
         props.noWrap ? 'cui-typography--no-wrap' : '',
