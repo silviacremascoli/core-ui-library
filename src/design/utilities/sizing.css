@@ -22,9 +22,25 @@
 .cui-h-0{height:0}
 
 /* Sizing utilities, arbitrary px values (base; max-w also per breakpoint) */
+.cui-w-\[10px\]{width:10px}
+.cui-w-\[20px\]{width:20px}
+.cui-w-\[30px\]{width:30px}
+.cui-w-\[40px\]{width:40px}
 .cui-w-\[50px\]{width:50px}
+.cui-w-\[60px\]{width:60px}
+.cui-w-\[70px\]{width:70px}
+.cui-w-\[80px\]{width:80px}
+.cui-w-\[90px\]{width:90px}
 .cui-w-\[100px\]{width:100px}
+.cui-w-\[110px\]{width:110px}
+.cui-w-\[120px\]{width:120px}
+.cui-w-\[130px\]{width:130px}
+.cui-w-\[140px\]{width:140px}
 .cui-w-\[150px\]{width:150px}
+.cui-w-\[160px\]{width:160px}
+.cui-w-\[170px\]{width:170px}
+.cui-w-\[180px\]{width:180px}
+.cui-w-\[190px\]{width:190px}
 .cui-w-\[200px\]{width:200px}
 .cui-w-\[250px\]{width:250px}
 .cui-w-\[300px\]{width:300px}
@@ -42,9 +58,25 @@
 .cui-w-\[900px\]{width:900px}
 .cui-w-\[950px\]{width:950px}
 .cui-w-\[1000px\]{width:1000px}
+.cui-h-\[10px\]{height:10px}
+.cui-h-\[20px\]{height:20px}
+.cui-h-\[30px\]{height:30px}
+.cui-h-\[40px\]{height:40px}
 .cui-h-\[50px\]{height:50px}
+.cui-h-\[60px\]{height:60px}
+.cui-h-\[70px\]{height:70px}
+.cui-h-\[80px\]{height:80px}
+.cui-h-\[90px\]{height:90px}
 .cui-h-\[100px\]{height:100px}
+.cui-h-\[110px\]{height:110px}
+.cui-h-\[120px\]{height:120px}
+.cui-h-\[130px\]{height:130px}
+.cui-h-\[140px\]{height:140px}
 .cui-h-\[150px\]{height:150px}
+.cui-h-\[160px\]{height:160px}
+.cui-h-\[170px\]{height:170px}
+.cui-h-\[180px\]{height:180px}
+.cui-h-\[190px\]{height:190px}
 .cui-h-\[200px\]{height:200px}
 .cui-h-\[250px\]{height:250px}
 .cui-h-\[300px\]{height:300px}
@@ -62,9 +94,25 @@
 .cui-h-\[900px\]{height:900px}
 .cui-h-\[950px\]{height:950px}
 .cui-h-\[1000px\]{height:1000px}
+.cui-max-w-\[10px\]{max-width:10px}
+.cui-max-w-\[20px\]{max-width:20px}
+.cui-max-w-\[30px\]{max-width:30px}
+.cui-max-w-\[40px\]{max-width:40px}
 .cui-max-w-\[50px\]{max-width:50px}
+.cui-max-w-\[60px\]{max-width:60px}
+.cui-max-w-\[70px\]{max-width:70px}
+.cui-max-w-\[80px\]{max-width:80px}
+.cui-max-w-\[90px\]{max-width:90px}
 .cui-max-w-\[100px\]{max-width:100px}
+.cui-max-w-\[110px\]{max-width:110px}
+.cui-max-w-\[120px\]{max-width:120px}
+.cui-max-w-\[130px\]{max-width:130px}
+.cui-max-w-\[140px\]{max-width:140px}
 .cui-max-w-\[150px\]{max-width:150px}
+.cui-max-w-\[160px\]{max-width:160px}
+.cui-max-w-\[170px\]{max-width:170px}
+.cui-max-w-\[180px\]{max-width:180px}
+.cui-max-w-\[190px\]{max-width:190px}
 .cui-max-w-\[200px\]{max-width:200px}
 .cui-max-w-\[250px\]{max-width:250px}
 .cui-max-w-\[300px\]{max-width:300px}
@@ -82,9 +130,25 @@
 .cui-max-w-\[900px\]{max-width:900px}
 .cui-max-w-\[950px\]{max-width:950px}
 .cui-max-w-\[1000px\]{max-width:1000px}
+.cui-min-w-\[10px\]{min-width:10px}
+.cui-min-w-\[20px\]{min-width:20px}
+.cui-min-w-\[30px\]{min-width:30px}
+.cui-min-w-\[40px\]{min-width:40px}
 .cui-min-w-\[50px\]{min-width:50px}
+.cui-min-w-\[60px\]{min-width:60px}
+.cui-min-w-\[70px\]{min-width:70px}
+.cui-min-w-\[80px\]{min-width:80px}
+.cui-min-w-\[90px\]{min-width:90px}
 .cui-min-w-\[100px\]{min-width:100px}
+.cui-min-w-\[110px\]{min-width:110px}
+.cui-min-w-\[120px\]{min-width:120px}
+.cui-min-w-\[130px\]{min-width:130px}
+.cui-min-w-\[140px\]{min-width:140px}
 .cui-min-w-\[150px\]{min-width:150px}
+.cui-min-w-\[160px\]{min-width:160px}
+.cui-min-w-\[170px\]{min-width:170px}
+.cui-min-w-\[180px\]{min-width:180px}
+.cui-min-w-\[190px\]{min-width:190px}
 .cui-min-w-\[200px\]{min-width:200px}
 .cui-min-w-\[250px\]{min-width:250px}
 .cui-min-w-\[300px\]{min-width:300px}
@@ -102,11 +166,26 @@
 .cui-min-w-\[900px\]{min-width:900px}
 .cui-min-w-\[950px\]{min-width:950px}
 .cui-min-w-\[1000px\]{min-width:1000px}
-
 @media (min-width: 576px) {
+  .cui-max-w-sm-\[10px\]{max-width:10px}
+  .cui-max-w-sm-\[20px\]{max-width:20px}
+  .cui-max-w-sm-\[30px\]{max-width:30px}
+  .cui-max-w-sm-\[40px\]{max-width:40px}
   .cui-max-w-sm-\[50px\]{max-width:50px}
+  .cui-max-w-sm-\[60px\]{max-width:60px}
+  .cui-max-w-sm-\[70px\]{max-width:70px}
+  .cui-max-w-sm-\[80px\]{max-width:80px}
+  .cui-max-w-sm-\[90px\]{max-width:90px}
   .cui-max-w-sm-\[100px\]{max-width:100px}
+  .cui-max-w-sm-\[110px\]{max-width:110px}
+  .cui-max-w-sm-\[120px\]{max-width:120px}
+  .cui-max-w-sm-\[130px\]{max-width:130px}
+  .cui-max-w-sm-\[140px\]{max-width:140px}
   .cui-max-w-sm-\[150px\]{max-width:150px}
+  .cui-max-w-sm-\[160px\]{max-width:160px}
+  .cui-max-w-sm-\[170px\]{max-width:170px}
+  .cui-max-w-sm-\[180px\]{max-width:180px}
+  .cui-max-w-sm-\[190px\]{max-width:190px}
   .cui-max-w-sm-\[200px\]{max-width:200px}
   .cui-max-w-sm-\[250px\]{max-width:250px}
   .cui-max-w-sm-\[300px\]{max-width:300px}
@@ -125,10 +204,27 @@
   .cui-max-w-sm-\[950px\]{max-width:950px}
   .cui-max-w-sm-\[1000px\]{max-width:1000px}
 }
+
 @media (min-width: 768px) {
+  .cui-max-w-md-\[10px\]{max-width:10px}
+  .cui-max-w-md-\[20px\]{max-width:20px}
+  .cui-max-w-md-\[30px\]{max-width:30px}
+  .cui-max-w-md-\[40px\]{max-width:40px}
   .cui-max-w-md-\[50px\]{max-width:50px}
+  .cui-max-w-md-\[60px\]{max-width:60px}
+  .cui-max-w-md-\[70px\]{max-width:70px}
+  .cui-max-w-md-\[80px\]{max-width:80px}
+  .cui-max-w-md-\[90px\]{max-width:90px}
   .cui-max-w-md-\[100px\]{max-width:100px}
+  .cui-max-w-md-\[110px\]{max-width:110px}
+  .cui-max-w-md-\[120px\]{max-width:120px}
+  .cui-max-w-md-\[130px\]{max-width:130px}
+  .cui-max-w-md-\[140px\]{max-width:140px}
   .cui-max-w-md-\[150px\]{max-width:150px}
+  .cui-max-w-md-\[160px\]{max-width:160px}
+  .cui-max-w-md-\[170px\]{max-width:170px}
+  .cui-max-w-md-\[180px\]{max-width:180px}
+  .cui-max-w-md-\[190px\]{max-width:190px}
   .cui-max-w-md-\[200px\]{max-width:200px}
   .cui-max-w-md-\[250px\]{max-width:250px}
   .cui-max-w-md-\[300px\]{max-width:300px}
@@ -147,10 +243,27 @@
   .cui-max-w-md-\[950px\]{max-width:950px}
   .cui-max-w-md-\[1000px\]{max-width:1000px}
 }
+
 @media (min-width: 992px) {
+  .cui-max-w-lg-\[10px\]{max-width:10px}
+  .cui-max-w-lg-\[20px\]{max-width:20px}
+  .cui-max-w-lg-\[30px\]{max-width:30px}
+  .cui-max-w-lg-\[40px\]{max-width:40px}
   .cui-max-w-lg-\[50px\]{max-width:50px}
+  .cui-max-w-lg-\[60px\]{max-width:60px}
+  .cui-max-w-lg-\[70px\]{max-width:70px}
+  .cui-max-w-lg-\[80px\]{max-width:80px}
+  .cui-max-w-lg-\[90px\]{max-width:90px}
   .cui-max-w-lg-\[100px\]{max-width:100px}
+  .cui-max-w-lg-\[110px\]{max-width:110px}
+  .cui-max-w-lg-\[120px\]{max-width:120px}
+  .cui-max-w-lg-\[130px\]{max-width:130px}
+  .cui-max-w-lg-\[140px\]{max-width:140px}
   .cui-max-w-lg-\[150px\]{max-width:150px}
+  .cui-max-w-lg-\[160px\]{max-width:160px}
+  .cui-max-w-lg-\[170px\]{max-width:170px}
+  .cui-max-w-lg-\[180px\]{max-width:180px}
+  .cui-max-w-lg-\[190px\]{max-width:190px}
   .cui-max-w-lg-\[200px\]{max-width:200px}
   .cui-max-w-lg-\[250px\]{max-width:250px}
   .cui-max-w-lg-\[300px\]{max-width:300px}
@@ -169,10 +282,27 @@
   .cui-max-w-lg-\[950px\]{max-width:950px}
   .cui-max-w-lg-\[1000px\]{max-width:1000px}
 }
+
 @media (min-width: 1200px) {
+  .cui-max-w-xl-\[10px\]{max-width:10px}
+  .cui-max-w-xl-\[20px\]{max-width:20px}
+  .cui-max-w-xl-\[30px\]{max-width:30px}
+  .cui-max-w-xl-\[40px\]{max-width:40px}
   .cui-max-w-xl-\[50px\]{max-width:50px}
+  .cui-max-w-xl-\[60px\]{max-width:60px}
+  .cui-max-w-xl-\[70px\]{max-width:70px}
+  .cui-max-w-xl-\[80px\]{max-width:80px}
+  .cui-max-w-xl-\[90px\]{max-width:90px}
   .cui-max-w-xl-\[100px\]{max-width:100px}
+  .cui-max-w-xl-\[110px\]{max-width:110px}
+  .cui-max-w-xl-\[120px\]{max-width:120px}
+  .cui-max-w-xl-\[130px\]{max-width:130px}
+  .cui-max-w-xl-\[140px\]{max-width:140px}
   .cui-max-w-xl-\[150px\]{max-width:150px}
+  .cui-max-w-xl-\[160px\]{max-width:160px}
+  .cui-max-w-xl-\[170px\]{max-width:170px}
+  .cui-max-w-xl-\[180px\]{max-width:180px}
+  .cui-max-w-xl-\[190px\]{max-width:190px}
   .cui-max-w-xl-\[200px\]{max-width:200px}
   .cui-max-w-xl-\[250px\]{max-width:250px}
   .cui-max-w-xl-\[300px\]{max-width:300px}
@@ -191,10 +321,27 @@
   .cui-max-w-xl-\[950px\]{max-width:950px}
   .cui-max-w-xl-\[1000px\]{max-width:1000px}
 }
+
 @media (min-width: 1400px) {
+  .cui-max-w-xxl-\[10px\]{max-width:10px}
+  .cui-max-w-xxl-\[20px\]{max-width:20px}
+  .cui-max-w-xxl-\[30px\]{max-width:30px}
+  .cui-max-w-xxl-\[40px\]{max-width:40px}
   .cui-max-w-xxl-\[50px\]{max-width:50px}
+  .cui-max-w-xxl-\[60px\]{max-width:60px}
+  .cui-max-w-xxl-\[70px\]{max-width:70px}
+  .cui-max-w-xxl-\[80px\]{max-width:80px}
+  .cui-max-w-xxl-\[90px\]{max-width:90px}
   .cui-max-w-xxl-\[100px\]{max-width:100px}
+  .cui-max-w-xxl-\[110px\]{max-width:110px}
+  .cui-max-w-xxl-\[120px\]{max-width:120px}
+  .cui-max-w-xxl-\[130px\]{max-width:130px}
+  .cui-max-w-xxl-\[140px\]{max-width:140px}
   .cui-max-w-xxl-\[150px\]{max-width:150px}
+  .cui-max-w-xxl-\[160px\]{max-width:160px}
+  .cui-max-w-xxl-\[170px\]{max-width:170px}
+  .cui-max-w-xxl-\[180px\]{max-width:180px}
+  .cui-max-w-xxl-\[190px\]{max-width:190px}
   .cui-max-w-xxl-\[200px\]{max-width:200px}
   .cui-max-w-xxl-\[250px\]{max-width:250px}
   .cui-max-w-xxl-\[300px\]{max-width:300px}

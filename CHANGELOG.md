@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Utilities (sizing):** arbitrary sizing values (`cui-w-[Npx]` / `cui-h-[Npx]` / `cui-max-w-[Npx]` / `cui-min-w-[Npx]`, base plus per-breakpoint `max-w`) now step by 10px from 10-200px and by 50px from 250-1000px, so fine-grained values like `cui-max-w-[60px]` are generated; they are emitted after `.cui-img-fluid` in the same file, so an arbitrary `max-w` wins over `max-width: 100%` at equal specificity
+
 ## [0.3.3] - 2026-11-30
 
 ### Added
