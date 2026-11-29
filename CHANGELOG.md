@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Select:** new `fullWidth` prop (React, Vue, Twig) adding `cui-select-wrapper--full-width` to the wrapper — the wrapper is `inline-block` by default, so without it the select shrink-wraps instead of taking the full row width
-- **Select/Textarea:** new `--cui-control-focus-border-width` token (default `1px`) controlling the border width on `:focus` of the border-styled controls, so themes can opt into a bolder focus border (e.g. 2px) without layout hacks
+- **Select/Textarea (styles aligned with Input):** the base control now uses a zero-specificity `:where()` rule with the same property set and per-component token hooks as Input (`--cui-select-*` / `--cui-textarea-*` for padding, border width/color, radius, color, background, focus outline width/color/offset, focus box-shadow); focus switched from border+shadow to Input's outline-based ring (`--cui-focus-ring-*`), so focusing no longer shifts layout; size paddings now match the Input scale (`xs sm` / `sm md` / `md lg`); the wrapper mirrors `.cui-input-wrapper` (`inline-flex`, `fullWidth` → `display:flex; width:100%`); hover no longer changes the border; error state colors the border and the focus outline like Input; shape classes `--rounded` / `--pill` mirror Input's. The now-unused `--cui-control-focus-border-width` token is removed. The Select keeps its `outlined`/`bordered` variants and gains arrow room via `--cui-select-padding-adornment` (defaults to `--cui-input-padding-adornment`)
 - **Select:** the custom arrow is now the FontAwesome `chevron-down` icon from the registry (rendered inline in React/Vue/Twig) instead of a `▼` text glyph
 
 ### Changed
