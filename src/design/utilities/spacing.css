@@ -7,6 +7,7 @@
 .cui-p-lg { padding: var(--cui-spacing-lg); }
 .cui-p-xl { padding: var(--cui-spacing-xl); }
 .cui-p-2xl { padding: var(--cui-spacing-2xl); }
+.cui-p-3xl { padding: var(--cui-spacing-3xl); }
 
 .cui-pt-xs { padding-top: var(--cui-spacing-xs); }
 .cui-pt-sm { padding-top: var(--cui-spacing-sm); }
@@ -14,6 +15,7 @@
 .cui-pt-lg { padding-top: var(--cui-spacing-lg); }
 .cui-pt-xl { padding-top: var(--cui-spacing-xl); }
 .cui-pt-2xl { padding-top: var(--cui-spacing-2xl); }
+.cui-pt-3xl { padding-top: var(--cui-spacing-3xl); }
 
 .cui-pb-xs { padding-bottom: var(--cui-spacing-xs); }
 .cui-pb-sm { padding-bottom: var(--cui-spacing-sm); }
@@ -21,6 +23,7 @@
 .cui-pb-lg { padding-bottom: var(--cui-spacing-lg); }
 .cui-pb-xl { padding-bottom: var(--cui-spacing-xl); }
 .cui-pb-2xl { padding-bottom: var(--cui-spacing-2xl); }
+.cui-pb-3xl { padding-bottom: var(--cui-spacing-3xl); }
 
 .cui-px-xs { padding-right: var(--cui-spacing-xs); padding-left: var(--cui-spacing-xs); }
 .cui-px-sm { padding-right: var(--cui-spacing-sm); padding-left: var(--cui-spacing-sm); }
@@ -28,6 +31,7 @@
 .cui-px-lg { padding-right: var(--cui-spacing-lg); padding-left: var(--cui-spacing-lg); }
 .cui-px-xl { padding-right: var(--cui-spacing-xl); padding-left: var(--cui-spacing-xl); }
 .cui-px-2xl { padding-right: var(--cui-spacing-2xl); padding-left: var(--cui-spacing-2xl); }
+.cui-px-3xl { padding-right: var(--cui-spacing-3xl); padding-left: var(--cui-spacing-3xl); }
 
 .cui-py-xs { padding-top: var(--cui-spacing-xs); padding-bottom: var(--cui-spacing-xs); }
 .cui-py-sm { padding-top: var(--cui-spacing-sm); padding-bottom: var(--cui-spacing-sm); }
@@ -35,6 +39,7 @@
 .cui-py-lg { padding-top: var(--cui-spacing-lg); padding-bottom: var(--cui-spacing-lg); }
 .cui-py-xl { padding-top: var(--cui-spacing-xl); padding-bottom: var(--cui-spacing-xl); }
 .cui-py-2xl { padding-top: var(--cui-spacing-2xl); padding-bottom: var(--cui-spacing-2xl); }
+.cui-py-3xl { padding-top: var(--cui-spacing-3xl); padding-bottom: var(--cui-spacing-3xl); }
 
 .cui-m-0 { margin: var(--cui-spacing-0); }
 .cui-m-xs { margin: var(--cui-spacing-xs); }
