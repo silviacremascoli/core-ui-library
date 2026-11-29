@@ -48,9 +48,9 @@
 .cui-justify-start{justify-content:start}
 .cui-justify-center{justify-content:center}
 .cui-justify-end{justify-content:end}
-.cui-justify-between{justify-content:between}
-.cui-justify-around{justify-content:around}
-.cui-justify-evenly{justify-content:evenly}
+.cui-justify-between{justify-content:space-between}
+.cui-justify-around{justify-content:space-around}
+.cui-justify-evenly{justify-content:space-evenly}
 .cui-items-start{align-items:start}
 .cui-items-center{align-items:center}
 .cui-items-end{align-items:end}
@@ -65,9 +65,9 @@
   .cui-justify-start-sm{justify-content:start}
   .cui-justify-center-sm{justify-content:center}
   .cui-justify-end-sm{justify-content:end}
-  .cui-justify-between-sm{justify-content:between}
-  .cui-justify-around-sm{justify-content:around}
-  .cui-justify-evenly-sm{justify-content:evenly}
+  .cui-justify-between-sm{justify-content:space-between}
+  .cui-justify-around-sm{justify-content:space-around}
+  .cui-justify-evenly-sm{justify-content:space-evenly}
   .cui-items-start-sm{align-items:start}
   .cui-items-center-sm{align-items:center}
   .cui-items-end-sm{align-items:end}
@@ -83,9 +83,9 @@
   .cui-justify-start-md{justify-content:start}
   .cui-justify-center-md{justify-content:center}
   .cui-justify-end-md{justify-content:end}
-  .cui-justify-between-md{justify-content:between}
-  .cui-justify-around-md{justify-content:around}
-  .cui-justify-evenly-md{justify-content:evenly}
+  .cui-justify-between-md{justify-content:space-between}
+  .cui-justify-around-md{justify-content:space-around}
+  .cui-justify-evenly-md{justify-content:space-evenly}
   .cui-items-start-md{align-items:start}
   .cui-items-center-md{align-items:center}
   .cui-items-end-md{align-items:end}
@@ -101,9 +101,9 @@
   .cui-justify-start-lg{justify-content:start}
   .cui-justify-center-lg{justify-content:center}
   .cui-justify-end-lg{justify-content:end}
-  .cui-justify-between-lg{justify-content:between}
-  .cui-justify-around-lg{justify-content:around}
-  .cui-justify-evenly-lg{justify-content:evenly}
+  .cui-justify-between-lg{justify-content:space-between}
+  .cui-justify-around-lg{justify-content:space-around}
+  .cui-justify-evenly-lg{justify-content:space-evenly}
   .cui-items-start-lg{align-items:start}
   .cui-items-center-lg{align-items:center}
   .cui-items-end-lg{align-items:end}
@@ -119,9 +119,9 @@
   .cui-justify-start-xl{justify-content:start}
   .cui-justify-center-xl{justify-content:center}
   .cui-justify-end-xl{justify-content:end}
-  .cui-justify-between-xl{justify-content:between}
-  .cui-justify-around-xl{justify-content:around}
-  .cui-justify-evenly-xl{justify-content:evenly}
+  .cui-justify-between-xl{justify-content:space-between}
+  .cui-justify-around-xl{justify-content:space-around}
+  .cui-justify-evenly-xl{justify-content:space-evenly}
   .cui-items-start-xl{align-items:start}
   .cui-items-center-xl{align-items:center}
   .cui-items-end-xl{align-items:end}
@@ -137,9 +137,9 @@
   .cui-justify-start-xxl{justify-content:start}
   .cui-justify-center-xxl{justify-content:center}
   .cui-justify-end-xxl{justify-content:end}
-  .cui-justify-between-xxl{justify-content:between}
-  .cui-justify-around-xxl{justify-content:around}
-  .cui-justify-evenly-xxl{justify-content:evenly}
+  .cui-justify-between-xxl{justify-content:space-between}
+  .cui-justify-around-xxl{justify-content:space-around}
+  .cui-justify-evenly-xxl{justify-content:space-evenly}
   .cui-items-start-xxl{align-items:start}
   .cui-items-center-xxl{align-items:center}
   .cui-items-end-xxl{align-items:end}
