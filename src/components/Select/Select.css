@@ -62,7 +62,7 @@
 /* ===== SELECT ARROW (CUSTOM) ===== */
 .cui-select-arrow {
   position: absolute;
-  top: 0;
+  top: 15%;
   bottom: 0;
   right: var(--cui-spacing-md);
   display: flex;
