@@ -6,7 +6,7 @@
 {% set hasError = error and errorMessage is defined and errorMessage is not empty %}
 {% set describedBy = (ariaDescribedBy|default('') ~ (hasError ? ' ' ~ errorId : ''))|trim %}
 
-<div class="cui-select-wrapper">
+<div class="cui-select-wrapper{% if fullWidth %} cui-select-wrapper--full-width{% endif %}">
   {% if hasLabel %}
   <label for="{{ selectId }}" class="cui-select-label">
     {{ label }}
@@ -30,7 +30,7 @@
     {% endfor %}
   </select>
 
-  <div class="cui-select-arrow" aria-hidden="true">▼</div>
+  <div class="cui-select-arrow" aria-hidden="true">{{ arrowMarkup|raw }}</div>
 
   {% if hasError %}
   <span id="{{ errorId }}" class="cui-select-error-message" role="alert">{{ errorMessage }}</span>

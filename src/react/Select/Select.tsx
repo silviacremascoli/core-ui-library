@@ -1,5 +1,6 @@
 import React, { useId } from 'react';
 import type { SelectProps, SelectOption } from '../../components/Select/Select.types';
+import { resolveIconMarkup } from '../../components/Icon/Icon.registry';
 import '../../components/Select/Select.css';
 
 export function Select({
@@ -18,6 +19,7 @@ export function Select({
   error = false,
   errorMessage,
   className = '',
+  fullWidth = false,
   onChange,
   onFocus,
   onBlur,
@@ -51,7 +53,7 @@ export function Select({
   ].filter(Boolean).join(' ');
 
   return (
-    <div className="cui-select-wrapper">
+    <div className={fullWidth ? 'cui-select-wrapper cui-select-wrapper--full-width' : 'cui-select-wrapper'}>
       {label && (
         <label htmlFor={selectId} className="cui-select-label">
           {label}
@@ -88,9 +90,11 @@ export function Select({
         ))}
       </select>
 
-      <div className="cui-select-arrow" aria-hidden="true">
-        ▼
-      </div>
+      <div
+        className="cui-select-arrow"
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: resolveIconMarkup('chevron-down') ?? '' }}
+      />
 
       {error && errorMessage && (
         <span id={errorId} className="cui-select-error-message" role="alert">

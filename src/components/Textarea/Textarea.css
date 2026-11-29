@@ -68,6 +68,7 @@
 .cui-textarea:focus:not(:disabled),
 .cui-textarea:focus-visible:not(:disabled) {
   outline: none;
+  border-width: var(--cui-control-focus-border-width, 1px);
   border-color: var(--cui-color-primary-border, var(--cui-color-primary));
   box-shadow: var(--cui-control-focus-ring-shadow, var(--cui-focus-ring-shadow));
 }

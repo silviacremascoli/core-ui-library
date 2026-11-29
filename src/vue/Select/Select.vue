@@ -1,5 +1,5 @@
 <template>
-  <div class="cui-select-wrapper">
+  <div :class="wrapperClass">
     <label v-if="label" :for="selectId" class="cui-select-label">
       {{ label }}
       <span v-if="required" aria-hidden="true">*</span>
@@ -33,9 +33,7 @@
       </option>
     </select>
 
-    <div class="cui-select-arrow" aria-hidden="true">
-      ▼
-    </div>
+    <div class="cui-select-arrow" aria-hidden="true" v-html="arrowMarkup"></div>
 
     <span v-if="error && errorMessage" :id="errorId" class="cui-select-error-message" role="alert">
       {{ errorMessage }}
@@ -46,6 +44,7 @@
 <script lang="ts">
 import { defineComponent, computed, useId, PropType } from 'vue';
 import type { SelectOption, SelectSize, SelectVariant } from '../../components/Select/Select.types';
+import { resolveIconMarkup } from '../../components/Icon/Icon.registry';
 
 export default defineComponent({
   name: 'Select',
@@ -65,6 +64,7 @@ export default defineComponent({
     error: { type: Boolean, default: false },
     errorMessage: { type: String, default: '' },
     className: { type: String, default: '' },
+    fullWidth: { type: Boolean, default: false },
   },
   emits: ['update:modelValue', 'change', 'focus', 'blur'],
   setup(props, { emit }) {
@@ -95,6 +95,15 @@ export default defineComponent({
       ].filter(Boolean).join(' ');
     });
 
+    const wrapperClass = computed(() => {
+      return [
+        'cui-select-wrapper',
+        props.fullWidth ? 'cui-select-wrapper--full-width' : ''
+      ].filter(Boolean).join(' ');
+    });
+
+    const arrowMarkup = resolveIconMarkup('chevron-down') ?? '';
+
     const handleChange = (event: Event) => {
       const target = event.target as HTMLSelectElement;
       emit('change', target.value, event);
@@ -106,6 +115,8 @@ export default defineComponent({
       selected,
       describedBy,
       classNames,
+      wrapperClass,
+      arrowMarkup,
       handleChange
     };
   }

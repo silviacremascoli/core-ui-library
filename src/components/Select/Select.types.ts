@@ -57,6 +57,9 @@ export interface SelectProps {
   /** Additional CSS class name(s) */
   className?: string;
   
+  /** Whether the wrapper takes the full available width (default wrapper is inline-block/shrink-to-fit) */
+  fullWidth?: boolean;
+  
   /** Event handler for value change */
   onChange?: (value: string, event?: Event) => void;
   
@@ -83,4 +86,5 @@ export interface SelectArgs {
   error?: boolean;
   errorMessage?: string;
   className?: string;
+  fullWidth?: boolean;
 }

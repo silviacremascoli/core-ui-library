@@ -4,7 +4,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.4] - 2026-11-29
+
+### Added
+
+- **Select:** new `fullWidth` prop (React, Vue, Twig) adding `cui-select-wrapper--full-width` to the wrapper — the wrapper is `inline-block` by default, so without it the select shrink-wraps instead of taking the full row width
+- **Select/Textarea:** new `--cui-control-focus-border-width` token (default `1px`) controlling the border width on `:focus` of the border-styled controls, so themes can opt into a bolder focus border (e.g. 2px) without layout hacks
+- **Select:** the custom arrow is now the FontAwesome `chevron-down` icon from the registry (rendered inline in React/Vue/Twig) instead of a `▼` text glyph
 
 ### Changed
 
@@ -15,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Utilities (layout):** `cui-justify-between` / `cui-justify-around` / `cui-justify-evenly` and their `-sm` / `-md` / `-lg` / `-xl` / `-xxl` variants emitted invalid CSS values (`between` / `around` / `evenly`), which browsers drop — so e.g. `cui-justify-between-md` silently had no effect. Values are now `space-between` / `space-around` / `space-evenly`
 - **Utilities (spacing):** base padding utilities (`cui-p-3xl`, `cui-pt-3xl`, `cui-pb-3xl`, `cui-px-3xl`, `cui-py-3xl`) were missing even though the per-breakpoint variants and `cui-m-3xl` / `cui-gap-3xl` existed; added so e.g. `cui-px-3xl` resolves at base
 
-## [0.3.3] - 2026-11-30
+## [0.3.3] - 2026-11-28
 
 ### Added
 

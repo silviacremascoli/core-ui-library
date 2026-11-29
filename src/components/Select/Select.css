@@ -39,6 +39,12 @@
   font-size: var(--cui-font-size-xs);
 }
 
+.cui-select-arrow svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
 /* ===== SIZES ===== */
 .cui-select--small {
   padding: var(--cui-spacing-xs) var(--cui-spacing-xl) var(--cui-spacing-xs) var(--cui-spacing-sm);
@@ -86,6 +92,7 @@
 .cui-select:focus:not(:disabled),
 .cui-select:focus-visible:not(:disabled) {
   outline: none;
+  border-width: var(--cui-control-focus-border-width, 1px);
   border-color: var(--cui-color-primary-border, var(--cui-color-primary));
   box-shadow: var(--cui-control-focus-ring-shadow, var(--cui-focus-ring-shadow));
 }
