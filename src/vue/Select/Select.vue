@@ -16,6 +16,7 @@
       :aria-invalid="error ? true : undefined"
       :aria-describedby="describedBy || undefined"
       @change="handleChange"
+      @keydown="handleKeydown"
       @focus="$emit('focus', $event)"
       @blur="$emit('blur', $event)"
       v-bind="$attrs"
@@ -45,6 +46,7 @@
 import { defineComponent, computed, useId, PropType } from 'vue';
 import type { SelectOption, SelectSize, SelectVariant } from '../../components/Select/Select.types';
 import { resolveIconMarkup } from '../../components/Icon/Icon.registry';
+import { handleSelectKeydown } from '../../components/Select/Select.behavior';
 
 export default defineComponent({
   name: 'Select',
@@ -109,6 +111,10 @@ export default defineComponent({
       emit('change', target.value, event);
     };
 
+    const handleKeydown = (event: KeyboardEvent) => {
+      handleSelectKeydown(event);
+    };
+
     return {
       selectId,
       errorId,
@@ -117,7 +123,8 @@ export default defineComponent({
       classNames,
       wrapperClass,
       arrowMarkup,
-      handleChange
+      handleChange,
+      handleKeydown
     };
   }
 });

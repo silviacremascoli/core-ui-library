@@ -1,6 +1,7 @@
 import React, { useId } from 'react';
 import type { SelectProps, SelectOption } from '../../components/Select/Select.types';
 import { resolveIconMarkup } from '../../components/Icon/Icon.registry';
+import { handleSelectKeydown } from '../../components/Select/Select.behavior';
 import '../../components/Select/Select.css';
 
 export function Select({
@@ -23,6 +24,7 @@ export function Select({
   onChange,
   onFocus,
   onBlur,
+  onKeyDown,
   ...props
 }: SelectProps & Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'onChange' | 'onFocus' | 'onBlur'>) {
   // useId() is SSR-safe: server and client render the same id, keeping the
@@ -74,6 +76,10 @@ export function Select({
         onChange={handleChange}
         onFocus={handleFocus}
         onBlur={handleBlur}
+        onKeyDown={(event) => {
+          handleSelectKeydown(event.nativeEvent);
+          onKeyDown?.(event);
+        }}
         {...props}
       >
         <option value="" disabled hidden>

@@ -9,7 +9,7 @@ export { default as Label, labelTemplate } from './Label';
 export { default as Typography, typographyTemplate } from './Typography';
 export { default as Container, containerTemplate } from './Container';
 export { rowTemplate, colTemplate } from './Grid';
-export { default as Select, selectTemplate } from './Select';
+export { default as Select, selectTemplate, initSelectKeyboard } from './Select';
 export { default as Textarea, textareaTemplate } from './Textarea';
 export type { RowArgs, ColArgs } from '../components/Grid/Grid.types';
 export type { IconArgs } from '../components/Icon/Icon.types';

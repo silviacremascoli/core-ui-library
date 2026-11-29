@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Utilities (layout):** `cui-justify-between` / `cui-justify-around` / `cui-justify-evenly` and their `-sm` / `-md` / `-lg` / `-xl` / `-xxl` variants emitted invalid CSS values (`between` / `around` / `evenly`), which browsers drop — so e.g. `cui-justify-between-md` silently had no effect. Values are now `space-between` / `space-around` / `space-evenly`
 - **Utilities (spacing):** base padding utilities (`cui-p-3xl`, `cui-pt-3xl`, `cui-pb-3xl`, `cui-px-3xl`, `cui-py-3xl`) were missing even though the per-breakpoint variants and `cui-m-3xl` / `cui-gap-3xl` existed; added so e.g. `cui-px-3xl` resolves at base
+- **Select/Textarea:** the base-control tokens now fall back to the `--cui-input-*` tokens (background, border width/color, radius, color, padding, focus outline/box-shadow), so theme-level Input styling applies to them too — e.g. in the sage theme the white `--cui-input-background` now also fills the select/textarea instead of the page background
+- **Select:** the arrow is now vertically centered with flex (`top: 0; bottom: 0; align-items: center`) instead of `top: 50%` + `translateY(-50%)`
+- **Select (a11y):** pressing Enter on a focused select now opens the dropdown via `showPicker()` where supported (some browsers, e.g. Firefox on macOS, don't open it natively) — keydown handler in the Vue/React components, opt-in `initSelectKeyboard()` helper exported from `core-ui-library/twig` for static Twig pages; without `showPicker()` support the native keyboard behavior is unchanged
 
 ## [0.3.3] - 2026-11-28
 
