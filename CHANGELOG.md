@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Utilities (sizing):** arbitrary sizing values (`cui-w-[Npx]` / `cui-h-[Npx]` / `cui-max-w-[Npx]` / `cui-min-w-[Npx]`, base plus per-breakpoint `max-w`) now step by 10px from 10-200px and by 50px from 250-1000px, so fine-grained values like `cui-max-w-[60px]` are generated; they are emitted after `.cui-img-fluid` in the same file, so an arbitrary `max-w` wins over `max-width: 100%` at equal specificity
 
+### Fixed
+
+- **Utilities (layout):** `cui-justify-between` / `cui-justify-around` / `cui-justify-evenly` and their `-sm` / `-md` / `-lg` / `-xl` / `-xxl` variants emitted invalid CSS values (`between` / `around` / `evenly`), which browsers drop — so e.g. `cui-justify-between-md` silently had no effect. Values are now `space-between` / `space-around` / `space-evenly`
+- **Utilities (spacing):** base padding utilities (`cui-p-3xl`, `cui-pt-3xl`, `cui-pb-3xl`, `cui-px-3xl`, `cui-py-3xl`) were missing even though the per-breakpoint variants and `cui-m-3xl` / `cui-gap-3xl` existed; added so e.g. `cui-px-3xl` resolves at base
+
 ## [0.3.3] - 2026-11-30
 
 ### Added
