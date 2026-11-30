@@ -37,10 +37,10 @@ export async function testButtonShapes() {
     }
 
     container.className = "cui-theme--default";
-    container.style.setProperty("--cui-spacing-xs", "3px");
-    container.style.setProperty("--cui-spacing-sm", "7px");
-    container.style.setProperty("--cui-spacing-md", "11px");
-    container.style.setProperty("--cui-spacing-lg", "15px");
+    container.style.setProperty("--cui-spacing-4", "3px");
+    container.style.setProperty("--cui-spacing-8", "7px");
+    container.style.setProperty("--cui-spacing-12", "11px");
+    container.style.setProperty("--cui-spacing-16", "15px");
     const textPadding = { small: "3px 7px", medium: "7px 11px", large: "11px 15px" };
     const iconPadding = { small: "7px 7px", medium: "11px 11px", large: "15px 15px" };
     for (const size of sizes) {

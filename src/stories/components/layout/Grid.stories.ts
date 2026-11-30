@@ -19,7 +19,7 @@ export interface GridStoryArgs {
 
 const demoCol = (label: string, args: GridStoryArgs) =>
   colTemplate({
-    content: `<div style="background:var(--cui-color-secondary);padding:var(--cui-spacing-lg);border-radius:var(--cui-border-radius-md)">${label}</div>`,
+    content: `<div style="background:var(--cui-color-secondary);padding:var(--cui-spacing-16);border-radius:var(--cui-border-radius-md)">${label}</div>`,
     span: args.colSpan,
     lg: args.colLg,
     hideBelow: args.hideBelow,
@@ -121,9 +121,9 @@ export const OffsetOrderAndGutters: Story = {
       g: 4,
       gxLg: 2,
       content:
-        colTemplate({ content: '<div style="background:var(--cui-color-secondary);padding:var(--cui-spacing-lg);border-radius:var(--cui-border-radius-md)">First in DOM, offset</div>', span: 4, offset: 2, order: 2 }) +
-        colTemplate({ content: '<div style="background:var(--cui-color-secondary);padding:var(--cui-spacing-lg);border-radius:var(--cui-border-radius-md)">Second in DOM</div>', span: 4, order: 'first' }) +
-        colTemplate({ content: '<div style="background:var(--cui-color-secondary);padding:var(--cui-spacing-lg);border-radius:var(--cui-border-radius-md)">Third in DOM</div>', span: 4, offsetLg: 4 }),
+        colTemplate({ content: '<div style="background:var(--cui-color-secondary);padding:var(--cui-spacing-16);border-radius:var(--cui-border-radius-md)">First in DOM, offset</div>', span: 4, offset: 2, order: 2 }) +
+        colTemplate({ content: '<div style="background:var(--cui-color-secondary);padding:var(--cui-spacing-16);border-radius:var(--cui-border-radius-md)">Second in DOM</div>', span: 4, order: 'first' }) +
+        colTemplate({ content: '<div style="background:var(--cui-color-secondary);padding:var(--cui-spacing-16);border-radius:var(--cui-border-radius-md)">Third in DOM</div>', span: 4, offsetLg: 4 }),
     }),
   parameters: { docs: { description: { story: '`.cui-col--offset-*` column-start offsets, `.cui-col--order-*` (incl. `first`/`last`) reordering, and `.cui-row--g-*`/`--gx-*` gutter levels 0-5 (0, .25, .5, 1, 1.5, 3rem) — each also available per breakpoint, e.g. `.cui-col--offset-lg-4`, `.cui-row--gx-lg-2`.' } } },
 };

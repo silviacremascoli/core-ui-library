@@ -53,7 +53,7 @@
 .cui-label--required::after {
   content: '*';
   color: var(--cui-color-danger-text, var(--cui-color-danger));
-  margin-left: var(--cui-spacing-xs);
+  margin-left: var(--cui-spacing-4);
 }
 
 /* ===== VISUALLY HIDDEN ===== */
@@ -76,6 +76,6 @@
 
 /* ===== UTILITY CLASSES ===== */
 .cui-label--block { display: block; }
-.cui-label--margin-bottom-xs { margin-bottom: var(--cui-spacing-xs); }
-.cui-label--margin-bottom-sm { margin-bottom: var(--cui-spacing-sm); }
-.cui-label--margin-bottom-md { margin-bottom: var(--cui-spacing-md); }
+.cui-label--margin-bottom-xs { margin-bottom: var(--cui-spacing-4); }
+.cui-label--margin-bottom-sm { margin-bottom: var(--cui-spacing-8); }
+.cui-label--margin-bottom-md { margin-bottom: var(--cui-spacing-12); }

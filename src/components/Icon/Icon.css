@@ -95,14 +95,14 @@
 }
 
 /* ===== MARGIN UTILITIES ===== */
-.cui-icon--margin-xs { margin: var(--cui-spacing-xs); }
-.cui-icon--margin-sm { margin: var(--cui-spacing-sm); }
-.cui-icon--margin-md { margin: var(--cui-spacing-md); }
-.cui-icon--margin-lg { margin: var(--cui-spacing-lg); }
+.cui-icon--margin-xs { margin: var(--cui-spacing-4); }
+.cui-icon--margin-sm { margin: var(--cui-spacing-8); }
+.cui-icon--margin-md { margin: var(--cui-spacing-12); }
+.cui-icon--margin-lg { margin: var(--cui-spacing-16); }
 
-.cui-icon--margin-right-xs { margin-right: var(--cui-spacing-xs); }
-.cui-icon--margin-right-sm { margin-right: var(--cui-spacing-sm); }
-.cui-icon--margin-right-md { margin-right: var(--cui-spacing-md); }
-.cui-icon--margin-left-xs { margin-left: var(--cui-spacing-xs); }
-.cui-icon--margin-left-sm { margin-left: var(--cui-spacing-sm); }
-.cui-icon--margin-left-md { margin-left: var(--cui-spacing-md); }
+.cui-icon--margin-right-xs { margin-right: var(--cui-spacing-4); }
+.cui-icon--margin-right-sm { margin-right: var(--cui-spacing-8); }
+.cui-icon--margin-right-md { margin-right: var(--cui-spacing-12); }
+.cui-icon--margin-left-xs { margin-left: var(--cui-spacing-4); }
+.cui-icon--margin-left-sm { margin-left: var(--cui-spacing-8); }
+.cui-icon--margin-left-md { margin-left: var(--cui-spacing-12); }

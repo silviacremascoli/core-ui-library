@@ -25,7 +25,7 @@
 :where(.cui-input) {
   display: block;
   width: 100%;
-  padding: var(--cui-input-padding, var(--cui-spacing-sm) var(--cui-spacing-md));
+  padding: var(--cui-input-padding, var(--cui-spacing-8) var(--cui-spacing-12));
   border: var(--cui-input-border-width, 1px) solid var(--cui-input-border-color, var(--cui-color-border));
   border-radius: var(--cui-input-border-radius, var(--cui-border-radius-md));
   font-size: var(--cui-font-size-base);
@@ -64,25 +64,25 @@
 
 /* ===== SIZES ===== */
 .cui-input--small {
-  padding: var(--cui-spacing-xs) var(--cui-spacing-sm);
+  padding: var(--cui-spacing-4) var(--cui-spacing-8);
   font-size: var(--cui-font-size-sm);
 }
 
 .cui-input--medium {
-  padding: var(--cui-spacing-sm) var(--cui-spacing-md);
+  padding: var(--cui-spacing-8) var(--cui-spacing-12);
   font-size: var(--cui-font-size-base);
 }
 
 .cui-input--large {
-  padding: var(--cui-spacing-md) var(--cui-spacing-lg);
+  padding: var(--cui-spacing-12) var(--cui-spacing-16);
   font-size: var(--cui-font-size-lg);
 }
 
 /* ===== SHAPES ===== */
 .cui-input--pill {
   border-radius: var(--cui-border-radius-pill);
-  padding-left: var(--cui-spacing-lg);
-  padding-right: var(--cui-spacing-lg);
+  padding-left: var(--cui-spacing-16);
+  padding-right: var(--cui-spacing-16);
 }
 
 .cui-input--rounded {
@@ -121,11 +121,11 @@
 }
 
 .cui-input--icon-left {
-  left: var(--cui-spacing-md);
+  left: var(--cui-spacing-12);
 }
 
 .cui-input--icon-right {
-  right: var(--cui-spacing-md);
+  right: var(--cui-spacing-12);
 }
 
 .cui-input--has-icon-left {
@@ -139,7 +139,7 @@
 /* Button with clear icon */
 .cui-input__clear-btn {
   position: absolute;
-  right: var(--cui-spacing-sm);
+  right: var(--cui-spacing-8);
   top: 50%;
   transform: translateY(-50%);
   background: transparent;

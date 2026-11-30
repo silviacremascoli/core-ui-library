@@ -17,7 +17,7 @@
   font-size: var(--cui-font-size-display1);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
-  margin-bottom: var(--cui-spacing-xl);
+  margin-bottom: var(--cui-spacing-24);
 }
 
 .cui-typography--display2 {
@@ -25,7 +25,7 @@
   font-size: var(--cui-font-size-display2);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
-  margin-bottom: var(--cui-spacing-xl);
+  margin-bottom: var(--cui-spacing-24);
 }
 
 /* ===== VARIANTS (HTML HEADINGS) ===== */
@@ -34,7 +34,7 @@
   font-size: var(--cui-font-size-h1);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
-  margin-bottom: var(--cui-spacing-xl);
+  margin-bottom: var(--cui-spacing-24);
 }
 
 .cui-typography--h2 {
@@ -42,7 +42,7 @@
   font-size: var(--cui-font-size-h2);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
-  margin-bottom: var(--cui-spacing-lg);
+  margin-bottom: var(--cui-spacing-16);
 }
 
 .cui-typography--h3 {
@@ -50,7 +50,7 @@
   font-size: var(--cui-font-size-h3);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
-  margin-bottom: var(--cui-spacing-md);
+  margin-bottom: var(--cui-spacing-12);
 }
 
 .cui-typography--h4 {
@@ -58,7 +58,7 @@
   font-size: var(--cui-font-size-h4);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
-  margin-bottom: var(--cui-spacing-md);
+  margin-bottom: var(--cui-spacing-12);
 }
 
 .cui-typography--h5 {
@@ -66,7 +66,7 @@
   font-size: var(--cui-font-size-h5);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
-  margin-bottom: var(--cui-spacing-sm);
+  margin-bottom: var(--cui-spacing-8);
 }
 
 .cui-typography--h6 {
@@ -74,7 +74,7 @@
   font-size: var(--cui-font-size-h6);
   font-weight: var(--cui-font-weight-bold);
   line-height: var(--cui-line-height-tight);
-  margin-bottom: var(--cui-spacing-sm);
+  margin-bottom: var(--cui-spacing-8);
 }
 
 /* ===== VARIANTS (BODY TEXT) ===== */

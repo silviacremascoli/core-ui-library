@@ -196,7 +196,7 @@ export const DecorativeIcon: Story = {
   args: { 
     icon: 'bolt', 
     ariaHidden: true,
-    className: 'cui-m-md'
+    className: 'cui-m-12'
   },
   parameters: {
     docs: {
