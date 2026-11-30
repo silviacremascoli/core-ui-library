@@ -4,6 +4,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-11-30
+
+### Breaking
+
+- **Utilities (spacing):** spacing tokens are now named by their px value — `--cui-spacing-2xs/xs/xs-sm/sm/sm-md/md/lg/xl/2xl/3xl/4xl/5xl/6xl` became `--cui-spacing-2/4/6/8/10/12/16/24/32/48/64/80/96` (`--cui-spacing-0` unchanged), so bigger sizes are easy to manage (e.g. add `--cui-spacing-120: 120px`)
+- **Utilities (spacing):** utility classes are value-named too — `cui-p-md` → `cui-p-12`, `cui-mt-2xl` → `cui-mt-48`; per-breakpoint classes keep the breakpoint prefix and use the value as the tier: `cui-px-sm-2xl` → `cui-px-sm-32` (breakpoint prefixes `sm`/`md`/`lg`/`xl`/`xxl` unchanged)
+- **Utilities (sizing):** arbitrary bracket values are gone — `cui-max-w-[350px]` → `cui-max-w-350`, `cui-w-[100px]` → `cui-w-100` (see Removed for the trimmed scale)
+
+### Removed
+
+- **Utilities (spacing):** all arbitrary `[Npx]` spacing classes (`cui-mt-[50px]`, `cui-px-sm-[30px]`, …, base + per-breakpoint) — use the value-named classes instead, e.g. `cui-mt-48`, `cui-px-sm-32` (closest token values; exact px is no longer offered)
+- **Utilities (sizing):** the fixed px scale is trimmed — `cui-w-N`/`cui-h-N` keep only 16/24/32/48/64/96 (aligned with the spacing token scale), `cui-max-w-N` keeps 60/100/200/350/450/500/750/1000 at base plus `sm`/`lg` breakpoint variants only; the `cui-min-w-N` px scale and the `md`/`xl`/`xxl` `max-w` blocks are removed entirely (keyword utilities like `cui-w-full`/`cui-min-w-0` are unchanged)
+
+### Changed
+
+- **Utilities (spacing):** removed 7 duplicate zero-margin rules (`cui-m-0` … `cui-my-0` were defined twice at base); base groups merged and sorted ascending (0 → 96) so bigger values sit underneath the lower ones; all rules reformatted with spaces (`.cui-m-auto { margin: auto }`); per-breakpoint blocks now have per-value comments (`/* zero margin (sm) */`, `/* margin 12px (md) */`, `/* auto margins (xxl) */`, …)
+- **Components & stories:** all internal usages migrated to the new names — the component stylesheets (`Button`, `Icon`, `Input`, `Label`, `Select`, `Textarea`, `Typography`) and `utilities/form.css` now reference the `--cui-spacing-<px>` tokens (e.g. `var(--cui-spacing-16)`), and the stories/interaction tests (`Icon.stories.ts`, `Grid.stories.ts`, `Button.interactions.ts`) use the value-named classes/tokens (e.g. `cui-m-12`, `--cui-spacing-4`); no visual change intended
+- **Docs:** README and `docs/PROJECT-OVERVIEW.md` examples updated to the value-named tokens/classes
+
 ## [0.3.4] - 2026-11-29
 
 ### Added
@@ -22,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Utilities (spacing):** base padding utilities (`cui-p-3xl`, `cui-pt-3xl`, `cui-pb-3xl`, `cui-px-3xl`, `cui-py-3xl`) were missing even though the per-breakpoint variants and `cui-m-3xl` / `cui-gap-3xl` existed; added so e.g. `cui-px-3xl` resolves at base
 - **Select/Textarea:** the base-control tokens now fall back to the `--cui-input-*` tokens (background, border width/color, radius, color, padding, focus outline/box-shadow), so theme-level Input styling applies to them too — e.g. in the sage theme the white `--cui-input-background` now also fills the select/textarea instead of the page background
 - **Select:** the arrow is now vertically centered with flex (`top: 0; bottom: 0; align-items: center`) instead of `top: 50%` + `translateY(-50%)`
-- **Select (a11y):** pressing Enter on a focused select now opens the dropdown via `showPicker()` where supported (some browsers, e.g. Firefox on macOS, don't open it natively) — keydown handler in the Vue/React components, opt-in `initSelectKeyboard()` helper exported from `core-ui-library/twig` for static Twig pages; without `showPicker()` support the native keyboard behavior is unchanged
+- **Select (a11y):** pressing Enter on a focused select now opens the dropdown via `showPicker()` where supported (some browsers, e.g. Firefox on macOS, don't open it natively) — keydown handler in the Vue/React components, opt-in `initSelectKeyboard()` helper exported from `core-ui-library/twig` for static Twig pages; without `showPicker()` support the native keyboard behavior is unchanged. Note: in SSR setups (e.g. Astro) the Vue/React component must be hydrated (e.g. `client:load`) for the keydown handler to attach — a server-rendered-only component keeps native keyboard behavior only
 
 ## [0.3.3] - 2026-11-28
 

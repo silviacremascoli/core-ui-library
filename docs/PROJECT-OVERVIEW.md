@@ -62,7 +62,7 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 All visual properties are defined as CSS custom properties in `global.css` and `themes.css`:
 
 - **Colors:** `--cui-color-primary`, `--cui-color-danger`, `--cui-color-text`, etc. (every token has `cui-text-*` / `cui-bg-*` / `cui-border-*` / `cui-fill-*` utilities)
-- **Spacing:** `--cui-spacing-0` … `--cui-spacing-6xl` (0/2/4/6/8/10/12/16/24/32/48/64/80/96px), plus arbitrary-value utilities (`cui-mt-[50px]`)
+- **Spacing:** `--cui-spacing-0` … `--cui-spacing-96` (0/2/4/6/8/10/12/16/24/32/48/64/80/96px), exposed as value-named utilities (`cui-p-12`, `cui-mt-48`, per-breakpoint `cui-px-sm-32`, …)
 - **Typography:** `--cui-font-family`, `--cui-font-size-base` … `--cui-font-size-4xl`, per-variant tokens `--cui-font-size-{display1,display2,h1..h6}` (theme-rescalable without breaking `cui-text-*`), `--cui-line-height-compact/tight/normal/relaxed`
 - **Border Radius:** `--cui-border-radius-md`, `--cui-border-radius-full`, etc.
 - **Shadows:** `--cui-shadow-sm`, `--cui-shadow-md`, etc.
@@ -76,7 +76,7 @@ All visual properties are defined as CSS custom properties in `global.css` and `
 - **Fluid, not stepped:** container width is `min(100%, cap)` and gutters are clamp-based — no breakpoint jumps in widths
 - **CSS Grid rows** with native `gap` gutters (no negative-margin compensation)
 - **Container queries:** `queryable` containers (`container-name: cui`) make every responsive grid class respond to the container's own width via `@container` rules (emitted alongside the viewport `@media` rules; breakpoints sm 576 / md 768 / lg 992 / xl 1200 / xxl 1400 px)
-- **Utility classes** (`utilities.css` → `utilities/` partials: spacing, form, text, color, border, layout, sizing, effects): per-breakpoint spacing/flexbox/alignment/font-size/background (`cui-px-sm-[30px]`, `cui-flex-row-lg`, `cui-mt-lg-0`, `cui-text-lg-2xl`, `cui-bg-lg-secondary`, …), arbitrary values (`cui-*-[Npx]`), auto margins, sizing (`cui-w-full`, `cui-max-w-[350px]`, …), borders (sides/styles/widths, per-breakpoint), full color-token coverage incl. `cui-fill-*` and `cui-hover-text-*`, `cui-underline`/`cui-text-balance`, `cui-object-cover`, `cui-aspect-square`, `cui-img-fluid`, `cui-text-muted`, `cui-text-fluid-*`, gradient backgrounds (`cui-bg-gradient-primary-secondary`, `cui-bg-page-gradient`)
+- **Utility classes** (`utilities.css` → `utilities/` partials: spacing, form, text, color, border, layout, sizing, effects): per-breakpoint spacing/flexbox/alignment/font-size/background (`cui-px-sm-32`, `cui-flex-row-lg`, `cui-mt-lg-0`, `cui-text-lg-2xl`, `cui-bg-lg-secondary`, …), auto margins, sizing (`cui-w-full`, px scale `cui-max-w-350`, …), borders (sides/styles/widths, per-breakpoint), full color-token coverage incl. `cui-fill-*` and `cui-hover-text-*`, `cui-underline`/`cui-text-balance`, `cui-object-cover`, `cui-aspect-square`, `cui-img-fluid`, `cui-text-muted`, `cui-text-fluid-*`, gradient backgrounds (`cui-bg-gradient-primary-secondary`, `cui-bg-page-gradient`)
 
 ---
 

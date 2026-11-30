@@ -285,9 +285,9 @@ export interface CardArgs {
   box-sizing: border-box;
 }
 
-.card--small  { padding: var(--cui-spacing-sm); }
-.card--medium { padding: var(--cui-spacing-md); }
-.card--large  { padding: var(--cui-spacing-lg); }
+.card--small  { padding: var(--cui-spacing-8); }
+.card--medium { padding: var(--cui-spacing-12); }
+.card--large  { padding: var(--cui-spacing-16); }
 
 .card--bordered { border: 1px solid var(--cui-color-border); }
 .card--elevated {
