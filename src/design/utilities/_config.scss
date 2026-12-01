@@ -1,0 +1,10 @@
+// Shared config for the generated utility partials (spacing.scss, sizing.scss).
+// Breakpoint prefix => min-width. Emission order matters: at equal specificity
+// the last matching rule wins, so xxl must stay last.
+$breakpoints: (
+  "sm": 576px,
+  "md": 768px,
+  "lg": 992px,
+  "xl": 1200px,
+  "xxl": 1400px,
+);

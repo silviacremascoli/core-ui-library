@@ -3,17 +3,19 @@
    within each partial, base rules come before their per-breakpoint variants, and
    layout.css is imported before effects.css so that .cui-hidden keeps winning over
    the per-breakpoint display utilities, as before the split.
+   Only spacing.scss and sizing.scss are Sass (their rules are @each loops over the
+   config at the top of each file); every other partial is plain CSS — valid as-is.
 
    This file must be imported only from the last lib entry (src/twig/index.ts):
    the bundler emits each entry's CSS in entry order, so importing it solely from
    the last entry places every utility after the component styles in the bundled
    core-ui.css, where utilities override component styles at equal specificity.
 */
-@import './utilities/spacing.css';
+@import './utilities/spacing.scss';
 @import './utilities/form.css';
 @import './utilities/text.css';
 @import './utilities/color.css';
 @import './utilities/border.css';
 @import './utilities/layout.css';
-@import './utilities/sizing.css';
+@import './utilities/sizing.scss';
 @import './utilities/effects.css';

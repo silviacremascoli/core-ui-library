@@ -1,0 +1,77 @@
+@use "config" as *;
+
+// Spacing utilities, compiled by Sass loops at build time
+// To add new utilities, $spacing-values must match the --cui-spacing-* tokens in ../global.css
+$spacing-values: 0, 2, 4, 6, 8, 10, 12, 16, 24, 32, 48, 64, 80, 96;
+
+// prop => comment group ("margin" | "padding" | "gap"); map order is the emission order
+$prop-kinds: (
+  "p": padding, "pt": padding, "pb": padding, "pl": padding, "pr": padding, "px": padding, "py": padding,
+  "m": margin, "mt": margin, "mb": margin, "ml": margin, "mr": margin, "mx": margin, "my": margin,
+  "gap": gap,
+);
+$auto-props: m, mt, mb, ml, mr, mx, my;
+
+@mixin spacing-decl($prop, $token) {
+  @if $prop == "p" { padding: $token; }
+  @else if $prop == "pt" { padding-top: $token; }
+  @else if $prop == "pb" { padding-bottom: $token; }
+  @else if $prop == "pl" { padding-left: $token; }
+  @else if $prop == "pr" { padding-right: $token; }
+  @else if $prop == "px" { padding-right: $token; padding-left: $token; }
+  @else if $prop == "py" { padding-top: $token; padding-bottom: $token; }
+  @else if $prop == "m" { margin: $token; }
+  @else if $prop == "mt" { margin-top: $token; }
+  @else if $prop == "mb" { margin-bottom: $token; }
+  @else if $prop == "ml" { margin-left: $token; }
+  @else if $prop == "mr" { margin-right: $token; }
+  @else if $prop == "mx" { margin-right: $token; margin-left: $token; }
+  @else if $prop == "my" { margin-top: $token; margin-bottom: $token; }
+  @else if $prop == "gap" { gap: $token; }
+}
+
+@mixin auto-decl($prop) {
+  @if $prop == "m" { margin: auto; }
+  @else if $prop == "mt" { margin-top: auto; }
+  @else if $prop == "mb" { margin-bottom: auto; }
+  @else if $prop == "ml" { margin-left: auto; }
+  @else if $prop == "mr" { margin-right: auto; }
+  @else if $prop == "mx" { margin-right: auto; margin-left: auto; }
+  @else if $prop == "my" { margin-top: auto; margin-bottom: auto; }
+}
+
+/* Spacing */
+
+/* Spacing utilities */
+// base: grouped by property, values ascending
+@each $prop, $kind in $prop-kinds {
+  @each $v in $spacing-values {
+    .cui-#{$prop}-#{$v} { @include spacing-decl($prop, var(--cui-spacing-#{$v})); }
+  }
+}
+
+/* Auto margins (base) */
+@each $prop in $auto-props {
+  .cui-#{$prop}-auto { @include auto-decl($prop); }
+}
+
+// per breakpoint: grouped by value, then margin/padding/gap, with comments
+@each $bp, $px in $breakpoints {
+  @media (min-width: $px) {
+    @each $v in $spacing-values {
+      @each $kind in margin, padding, gap {
+        @if $v == 0 { /* zero #{$kind} (#{$bp}) */ }
+        @else { /* #{$v}px #{$kind} (#{$bp}) */ }
+        @each $prop, $k in $prop-kinds {
+          @if $k == $kind {
+            .cui-#{$prop}-#{$bp}-#{$v} { @include spacing-decl($prop, var(--cui-spacing-#{$v})); }
+          }
+        }
+      }
+    }
+    /* auto margins (#{$bp}) */
+    @each $prop in $auto-props {
+      .cui-#{$prop}-#{$bp}-auto { @include auto-decl($prop); }
+    }
+  }
+}

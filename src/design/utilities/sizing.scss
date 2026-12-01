@@ -1,0 +1,64 @@
+@use "config" as *;
+
+// Sizing utilities. The px scales below are compiled by Sass loops at build time —
+// do not hand-write rules for them. Keyword/object/aspect utilities are static.
+
+/* Sizing */
+
+/* Responsive image */
+.cui-img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Sizing utilities (keywords, base) */
+.cui-w-auto { width: auto }
+.cui-h-auto { height: auto }
+.cui-max-w-auto { max-width: auto }
+.cui-min-w-auto { min-width: auto }
+.cui-w-full { width: 100% }
+.cui-h-full { height: 100% }
+.cui-w-fit { width: fit-content }
+.cui-h-fit { height: fit-content }
+.cui-max-w-full { max-width: 100% }
+.cui-max-w-none { max-width: none }
+.cui-min-w-0 { min-width: 0 }
+.cui-w-0 { width: 0 }
+.cui-h-0 { height: 0 }
+
+// fixed px sizes, base only — values align with the spacing token scale
+$sizing-fixed: (w: width, h: height);
+$sizing-fixed-values: 16, 24, 32, 48, 64, 96;
+
+/* Sizing utilities, fixed px sizes (base) — values align with the spacing token scale */
+@each $prop, $css-prop in $sizing-fixed {
+  @each $value in $sizing-fixed-values {
+    .cui-#{$prop}-#{$value} { #{$css-prop}: #{$value}px; }
+  }
+}
+
+// max-width px scale: base + every breakpoint
+$sizing-max-w-values: 60, 100, 200, 350, 450, 500, 750, 1000;
+
+/* Sizing utilities, max-width px scale (base) */
+@each $value in $sizing-max-w-values {
+  .cui-max-w-#{$value} { max-width: #{$value}px; }
+}
+
+@each $bp, $px in $breakpoints {
+  @media (min-width: $px) {
+    @each $value in $sizing-max-w-values {
+      .cui-max-w-#{$bp}-#{$value} { max-width: #{$value}px; }
+    }
+  }
+}
+
+/* Object fit & aspect ratio */
+.cui-object-cover { object-fit: cover }
+.cui-object-contain { object-fit: contain }
+.cui-object-fill { object-fit: fill }
+.cui-object-none { object-fit: none }
+.cui-object-scale-down { object-fit: scale-down }
+.cui-aspect-square { aspect-ratio: 1/1 }
+.cui-aspect-video { aspect-ratio: 16/9 }
+.cui-aspect-auto { aspect-ratio: auto }
