@@ -4,8 +4,6 @@
 
 A framework-agnostic component library: each component is implemented once in CSS and TypeScript, then exposed as **React**, **Vue**, and **Twig** — mirroring the multi-framework, CMS-integrated design systems I build professionally (Storybook + Twig in TYPO3 environments).
 
-> **Status: work in progress.** **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, and **Grid** are live in the library across React, Vue, and Twig. The remaining components are in local development. See the [Roadmap](#roadmap) for what's coming next.
-
 ## Why this project exists
 
 At work I built and maintained enterprise design systems (Storybook, Twig, TYPO3, WCAG 2.1 AA). This library is my personal take on that architecture — small enough to read in one sitting, but covering the real problems of a design system:
@@ -19,7 +17,7 @@ At work I built and maintained enterprise design systems (Storybook, Twig, TYPO3
 
 ## Current components
 
-Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, and **Textarea** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices.
+Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, and **Textarea** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices. See the [Roadmap](#roadmap) for what's coming next.
 
 | Component | React | Vue | Twig | Stories | Status | Highlights |
 | --------- | :-----: | :---: | :----: | :-------: | :------: | :--------- |
@@ -86,9 +84,11 @@ Requires Node.js 20.19 or later in the 20.x series, or 22.12 or later.
 npm install        # install dependencies
 npm run storybook  # component development on port 6006
 npm run dev        # Vite dev server
-npm run build      # build the library
+npm run build      # build the library (and compile the .scss utility partials)
 npm run build-storybook  # static Storybook build (as deployed on Netlify)
 ```
+
+The spacing and sizing utility classes are **compiled by Sass loops** in `src/design/utilities/spacing.scss` and `sizing.scss` — those rules should not be handwritten. The value × property × breakpoint matrices live in the SCSS variables at the top of those files: `$spacing-values` must match the `--cui-spacing-*` tokens in `src/design/global.css`, and `$breakpoints` (shared via `_config.scss`) controls which responsive variants are emitted.
 
 Use the Storybook toolbar's Theme selector to preview components in each theme.
 

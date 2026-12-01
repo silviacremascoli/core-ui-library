@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Utilities (spacing):** removed 7 duplicate zero-margin rules (`cui-m-0` … `cui-my-0` were defined twice at base); base groups merged and sorted ascending (0 → 96) so bigger values sit underneath the lower ones; all rules reformatted with spaces (`.cui-m-auto { margin: auto }`); per-breakpoint blocks now have per-value comments (`/* zero margin (sm) */`, `/* margin 12px (md) */`, `/* auto margins (xxl) */`, …)
+- **Utilities (spacing):** base utilities now cover the full scale (0/2/4/6/8/10/12/16/24/32/48/64/80/96) for every property, matching the per-breakpoint variants — previously 2/6/10 (and `pl`/`pr` at most values) existed only inside media queries, so e.g. `cui-pb-10` was invalid at base while `cui-pb-sm-10` worked
+- **Utilities (sizing):** `cui-max-w-{bp}-*` variants are now emitted for all five breakpoints (sm/md/lg/xl/xxl), not just sm/lg
+- **Utilities (build):** `utilities/spacing.css` and `utilities/sizing.css` are replaced by Sass partials (`spacing.scss`, `sizing.scss`, shared `_config.scss`) compiled by Vite at build time — the value × property × breakpoint matrices now live in SCSS variables and `@each` loops, so they can't drift between base and breakpoint scopes. Compiled output is byte-identical to the previous generated files.
 - **Components & stories:** all internal usages migrated to the new names — the component stylesheets (`Button`, `Icon`, `Input`, `Label`, `Select`, `Textarea`, `Typography`) and `utilities/form.css` now reference the `--cui-spacing-<px>` tokens (e.g. `var(--cui-spacing-16)`), and the stories/interaction tests (`Icon.stories.ts`, `Grid.stories.ts`, `Button.interactions.ts`) use the value-named classes/tokens (e.g. `cui-m-12`, `--cui-spacing-4`); no visual change intended
 - **Docs:** README and `docs/PROJECT-OVERVIEW.md` examples updated to the value-named tokens/classes
 
