@@ -13,7 +13,7 @@
     <Icon
       v-if="iconLeft && !$slots.iconLeft"
       :icon="iconLeft"
-      :size="iconSize"
+      :size="resolvedIconSize"
       ariaHidden
       class="cui-btn--icon"
     />
@@ -22,7 +22,7 @@
     <Icon
       v-if="iconRight && !$slots.iconRight"
       :icon="iconRight"
-      :size="iconSize"
+      :size="resolvedIconSize"
       ariaHidden
       class="cui-btn--icon"
     />
@@ -41,7 +41,7 @@
     <Icon
       v-if="iconLeft && !$slots.iconLeft"
       :icon="iconLeft"
-      :size="iconSize"
+      :size="resolvedIconSize"
       ariaHidden
       class="cui-btn--icon"
     />
@@ -50,7 +50,7 @@
     <Icon
       v-if="iconRight && !$slots.iconRight"
       :icon="iconRight"
-      :size="iconSize"
+      :size="resolvedIconSize"
       ariaHidden
       class="cui-btn--icon"
     />
@@ -132,7 +132,7 @@ export default defineComponent({
       const value = (this.$attrs.tabindex ?? this.$attrs.tabIndex) as string | number | undefined;
       return this.unavailable ? -1 : typeof value === 'string' || typeof value === 'number' ? value : undefined;
     },
-    iconSize(): IconSize {
+    resolvedIconSize(): IconSize {
       return this.iconSize || buttonSizeToIconSize[this.size] || 'md';
     },
     buttonClasses() {

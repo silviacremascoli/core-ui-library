@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Components & stories:** all internal usages migrated to the new names — the component stylesheets (`Button`, `Icon`, `Input`, `Label`, `Select`, `Textarea`, `Typography`) and `utilities/form.css` now reference the `--cui-spacing-<px>` tokens (e.g. `var(--cui-spacing-16)`), and the stories/interaction tests (`Icon.stories.ts`, `Grid.stories.ts`, `Button.interactions.ts`) use the value-named classes/tokens (e.g. `cui-m-12`, `--cui-spacing-4`); no visual change intended
 - **Docs:** README and `docs/PROJECT-OVERVIEW.md` examples updated to the value-named tokens/classes
 
+### Fixed
+
+- **Button (Vue):** `iconSize` was declared as both a prop and a computed, so every `<Button>` render logged `Computed property "iconSize" is already defined in Props` — the computed is renamed to the internal `resolvedIconSize` (no public API change; the prop still wins, with the size-based fallback intact)
+
 ## [0.3.4] - 2026-11-29
 
 ### Added
