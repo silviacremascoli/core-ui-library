@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Button (Vue):** `iconSize` was declared as both a prop and a computed, so every `<Button>` render logged `Computed property "iconSize" is already defined in Props` — the computed is renamed to the internal `resolvedIconSize` (no public API change; the prop still wins, with the size-based fallback intact)
+- **Input (Vue):** the template uses `<Icon>` for the `iconLeft`/`iconRight` slots but never registered it, so every Input with an icon logged `Failed to resolve component: Icon` — added `components: { Icon }`
 
 ## [0.3.4] - 2026-11-29
 

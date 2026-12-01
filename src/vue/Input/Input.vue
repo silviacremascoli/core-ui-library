@@ -53,6 +53,7 @@ import type { FontAwesomeIconName } from '../../components/Icon/Icon.types';
 
 export default defineComponent({
   name: 'Input',
+  components: { Icon },
   props: {
     label: { type: String, default: '' },
     type: {
