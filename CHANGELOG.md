@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.4.1] - 2026-12-02
 
+### Fixed
+
+- **Storybook interaction tests:** the Select/Textarea "keyboard focus ring" play tests asserted a `box-shadow` ring, but focus is outline-based since v0.3.4 and `transition: all` animates the outline in — they now `waitFor` the computed `outline` (style + width), so they pass in the deployed Storybook. Also fixed the stale Textarea counter expectation
+
 ### Added
 
 - **Input:** new `errorMessage` prop — when `variant` is `'error'`, the message renders in a `.cui-input-error-message` element with `role="alert"` and is referenced via `aria-describedby` (same pattern as Select/Textarea); the input now always gets an id (SSR-safe auto-generated when omitted) so the reference is stable

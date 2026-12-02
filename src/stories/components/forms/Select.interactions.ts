@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 /** Default story: label is associated with the select via for/id, the
  *  decorative arrow is hidden from AT, and no aria-invalid is rendered. */
@@ -52,7 +52,12 @@ export async function testSelectKeyboardFocus(canvasElement: HTMLElement) {
   const select = within(canvasElement).getByRole("combobox") as HTMLSelectElement;
   await userEvent.tab();
   expect(select).toHaveFocus();
-  expect(getComputedStyle(select).boxShadow).not.toBe("none");
+  // `transition: all` animates the outline in, so wait for it to settle
+  await waitFor(() => {
+    const styles = getComputedStyle(select);
+    expect(styles.outlineStyle).toBe("solid");
+    expect(styles.outlineWidth).not.toBe("0px");
+  });
   select.blur();
 }
 

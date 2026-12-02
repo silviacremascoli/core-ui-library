@@ -1,4 +1,4 @@
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 /** Default story: label is associated with the textarea via for/id and no
  *  aria-invalid is rendered when there is no error. */
@@ -43,7 +43,7 @@ export function testTextareaCounter(canvasElement: HTMLElement) {
   expect(counter).not.toBeNull();
   expect(counter!.getAttribute("role")).toBe("status");
   expect(counter!.getAttribute("aria-live")).toBe("polite");
-  expect(counter!.textContent?.trim()).toBe("8/50");
+  expect(counter!.textContent?.trim()).toBe("9/50");
 }
 
 /** Keyboard users get a visible focus ring on the textarea. */
@@ -51,6 +51,11 @@ export async function testTextareaKeyboardFocus(canvasElement: HTMLElement) {
   const textarea = within(canvasElement).getByRole("textbox") as HTMLTextAreaElement;
   await userEvent.tab();
   expect(textarea).toHaveFocus();
-  expect(getComputedStyle(textarea).boxShadow).not.toBe("none");
+  // `transition: all` animates the outline in, so wait for it to settle
+  await waitFor(() => {
+    const styles = getComputedStyle(textarea);
+    expect(styles.outlineStyle).toBe("solid");
+    expect(styles.outlineWidth).not.toBe("0px");
+  });
   textarea.blur();
 }
