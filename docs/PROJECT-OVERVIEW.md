@@ -299,10 +299,12 @@ src/
 
 ## 🎯 Recent Changes
 
-Full versioned history lives in **[CHANGELOG.md](../CHANGELOG.md)**
+Full versioned history lives in **[CHANGELOG.md](https://github.com/silviacremascoli/core-ui-library/blob/main/CHANGELOG.md)** on GitHub (absolute link, so it also resolves from the deployed Storybook build)
 
 **At a glance:**
 
+- **v0.4.0 (2026-11-30):** Breaking: spacing tokens/utilities renamed to value-based (`--cui-spacing-<px>`, `cui-p-12`, `cui-mt-48`, `cui-px-sm-32`), arbitrary `[Npx]` spacing classes removed, sizing trimmed to value-named classes (`cui-max-w-350`, `cui-w-100`); spacing/sizing utilities now Sass-generated (`utilities/spacing.scss`, `sizing.scss`); fixed Vue Button `iconSize` prop/computed conflict and Input's unregistered `Icon` component
+- **v0.3.4 (2026-11-29):** Select `fullWidth` prop; Select/Textarea styles aligned with Input (per-component tokens, outline-based focus ring, no layout shift on focus); Select arrow now the registry `chevron-down` icon; finer arbitrary sizing steps (10px to 200px, 50px to 1000px)
 - **v0.3.3 (2026-11-28):** Select & Textarea live across React/Vue/Twig (a11y: SSR-safe ids, `aria-label` fallback, `role="alert"` errors, polite char counter; interaction-tested stories); utilities expanded and split into `src/design/utilities/` partials (per-breakpoint spacing/flexbox, arbitrary values `cui-*-[Npx]`, full color-token coverage incl. `cui-fill-*`, borders, sizing, gradients, `cui-text-balance`, `cui-object-cover`, …); Typography `lineHeight`/`textWrap` props + per-variant font-size tokens
 - **v0.3.0 (2026-11-25):** fluid container caps (`min(100%, cap)`), container queries (`queryable` + `@container cui` rules), CSS-Grid rows with gap gutters, new props (`as`, `auto`, `hide`/`hideBelow`/`showBelow`, `alignItems`/`justifyContent`), new global utilities (`cui-block-*`/`cui-hidden-*` per breakpoint, `cui-img-fluid`, `cui-text-muted`, `cui-text-fluid-*`). Breaking: plain `Col` is now full-width; container sizes are fluid caps, not fixed widths
 - **v0.2.0 (2026-11-16):** full FontAwesome Free icon registry (~2,100 icons), documented stories for all live components, Button CSS simplification + test fix
