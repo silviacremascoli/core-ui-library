@@ -9,7 +9,6 @@ export function Textarea({
   ariaDescribedBy,
   placeholder = '',
   size = 'medium',
-  variant = 'default',
   disabled = false,
   error = false,
   errorMessage,
@@ -51,7 +50,6 @@ export function Textarea({
   const classNames = [
     'cui-textarea',
     `cui-textarea--${size}`,
-    variant !== 'default' ? `cui-textarea--${variant}` : '',
     error ? 'cui-textarea--error' : '',
     readOnly ? 'cui-textarea--read-only' : '',
     className

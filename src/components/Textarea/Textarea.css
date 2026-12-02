@@ -77,15 +77,6 @@
   min-height: 120px;
 }
 
-/* ===== VARIANTS ===== */
-.cui-textarea--outlined {
-  border-width: 2px;
-}
-
-.cui-textarea--bordered {
-  border-color: var(--cui-color-border-dark);
-}
-
 /* ===== VALIDATION ===== */
 .cui-textarea--error {
   border-color: var(--cui-color-danger-border, var(--cui-color-danger));

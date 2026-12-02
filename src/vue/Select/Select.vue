@@ -5,36 +5,38 @@
       <span v-if="required" aria-hidden="true">*</span>
     </label>
 
-    <select
-      :id="selectId"
-      :name="name || undefined"
-      :class="classNames"
-      v-model="selected"
-      :disabled="disabled"
-      :required="required"
-      :aria-label="label ? undefined : ariaLabel || undefined"
-      :aria-invalid="error ? true : undefined"
-      :aria-describedby="describedBy || undefined"
-      @change="handleChange"
-      @keydown="handleKeydown"
-      @focus="$emit('focus', $event)"
-      @blur="$emit('blur', $event)"
-      v-bind="$attrs"
-    >
-      <option value="" disabled hidden>
-        {{ placeholder }}
-      </option>
-      <option
-        v-for="option in options"
-        :key="option.value"
-        :value="option.value"
-        :disabled="option.disabled"
+    <div class="cui-select-control">
+      <select
+        :id="selectId"
+        :name="name || undefined"
+        :class="classNames"
+        v-model="selected"
+        :disabled="disabled"
+        :required="required"
+        :aria-label="label ? undefined : ariaLabel || undefined"
+        :aria-invalid="error ? true : undefined"
+        :aria-describedby="describedBy || undefined"
+        @change="handleChange"
+        @keydown="handleKeydown"
+        @focus="$emit('focus', $event)"
+        @blur="$emit('blur', $event)"
+        v-bind="$attrs"
       >
-        {{ option.label }}
-      </option>
-    </select>
+        <option value="" disabled hidden>
+          {{ placeholder }}
+        </option>
+        <option
+          v-for="option in options"
+          :key="option.value"
+          :value="option.value"
+          :disabled="option.disabled"
+        >
+          {{ option.label }}
+        </option>
+      </select>
 
-    <div class="cui-select-arrow" aria-hidden="true" v-html="arrowMarkup"></div>
+      <div class="cui-select-arrow" aria-hidden="true" v-html="arrowMarkup"></div>
+    </div>
 
     <span v-if="error && errorMessage" :id="errorId" class="cui-select-error-message" role="alert">
       {{ errorMessage }}
@@ -44,7 +46,7 @@
 
 <script lang="ts">
 import { defineComponent, computed, useId, PropType } from 'vue';
-import type { SelectOption, SelectSize, SelectVariant } from '../../components/Select/Select.types';
+import type { SelectOption, SelectSize } from '../../components/Select/Select.types';
 import { resolveIconMarkup } from '../../components/Icon/Icon.registry';
 import { handleSelectKeydown } from '../../components/Select/Select.behavior';
 
@@ -61,7 +63,6 @@ export default defineComponent({
     required: { type: Boolean, default: false },
     ariaDescribedBy: { type: String, default: '' },
     size: { type: String as PropType<SelectSize>, default: 'medium' },
-    variant: { type: String as PropType<SelectVariant>, default: 'default' },
     disabled: { type: Boolean, default: false },
     error: { type: Boolean, default: false },
     errorMessage: { type: String, default: '' },
@@ -91,7 +92,6 @@ export default defineComponent({
       return [
         'cui-select',
         `cui-select--${props.size}`,
-        props.variant !== 'default' ? `cui-select--${props.variant}` : '',
         props.error ? 'cui-select--error' : '',
         props.className
       ].filter(Boolean).join(' ');

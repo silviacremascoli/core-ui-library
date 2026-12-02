@@ -29,6 +29,8 @@
   --cui-color-text-inverse: #ffffff;
   --cui-color-background: #fafbf9;
   --cui-color-background-secondary: #f0f3f1;
+  /* Control background shared by Input/Select/Textarea in every theme (sage's white) */
+  --cui-input-background: #ffffff;
   --cui-color-border: #6f7b75;
   --cui-color-border-light: #d5ded9;
   --cui-color-border-dark: #59665f;
@@ -112,7 +114,6 @@
 
   /* Inputs */
   --cui-input-padding: 0.375rem 0.75rem;
-  --cui-input-background: #ffffff;
   --cui-input-border-radius: 0.375rem;
   --cui-input-focus-box-shadow: none;
 
@@ -357,6 +358,8 @@
 
   --cui-color-background: #24263b;
   --cui-color-background-secondary: #1f2235;
+  /* Midnight opts out of the shared white control background: dark controls stay readable on the dark theme */
+  --cui-input-background: var(--cui-color-background);
 
   --cui-color-border: #73809a;
   --cui-color-border-light: #56617d;

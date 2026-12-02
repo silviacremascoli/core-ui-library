@@ -44,7 +44,7 @@
 
 <script lang="ts">
 import { defineComponent, computed, ref, useId, watch, PropType } from 'vue';
-import type { TextareaSize, TextareaVariant } from '../../components/Textarea/Textarea.types';
+import type { TextareaSize } from '../../components/Textarea/Textarea.types';
 
 export default defineComponent({
   name: 'Textarea',
@@ -55,7 +55,6 @@ export default defineComponent({
     ariaDescribedBy: { type: String, default: '' },
     placeholder: { type: String, default: '' },
     size: { type: String as PropType<TextareaSize>, default: 'medium' },
-    variant: { type: String as PropType<TextareaVariant>, default: 'default' },
     disabled: { type: Boolean, default: false },
     error: { type: Boolean, default: false },
     errorMessage: { type: String, default: '' },
@@ -87,7 +86,6 @@ export default defineComponent({
       return [
         'cui-textarea',
         `cui-textarea--${props.size}`,
-        props.variant !== 'default' ? `cui-textarea--${props.variant}` : '',
         props.error ? 'cui-textarea--error' : '',
         props.readOnly ? 'cui-textarea--read-only' : '',
         props.className

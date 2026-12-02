@@ -18,7 +18,7 @@
   <textarea
     id="{{ textareaId }}"
     {% if name is defined %}name="{{ name }}"{% endif %}
-    class="cui-textarea cui-textarea--{{ size|default('medium') }}{% if variant is defined and variant != 'default' %} cui-textarea--{{ variant }}{% endif %}{% if error %} cui-textarea--error{% endif %}{% if readOnly %} cui-textarea--read-only{% endif %}{% if className is defined %} {{ className|raw }}{% endif %}"
+    class="cui-textarea cui-textarea--{{ size|default('medium') }}{% if error %} cui-textarea--error{% endif %}{% if readOnly %} cui-textarea--read-only{% endif %}{% if className is defined %} {{ className|raw }}{% endif %}"
     placeholder="{{ placeholder|default('') }}"
     rows="{{ rows|default(4) }}"
     {% if cols is defined %}cols="{{ cols }}"{% endif %}

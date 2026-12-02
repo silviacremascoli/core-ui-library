@@ -1,4 +1,9 @@
 {% set hasWrapper = iconLeft or iconRight or clearable or fullWidth %}
+{# id is auto-generated when omitted, so the error message can always reference it #}
+{% set inputId = id|default('cui-input-' ~ random(999999999)) %}
+{% set errorId = inputId ~ '-error' %}
+{% set hasError = variant == 'error' and errorMessage is defined and errorMessage is not empty %}
+{% set describedBy = (ariaDescribedBy|default('') ~ (hasError ? ' ' ~ errorId : ''))|trim %}
 {% set inputClasses = 'cui-input' %}
 {% if variant and variant != 'default' %}{% set inputClasses = inputClasses ~ ' cui-input--' ~ variant %}{% endif %}
 {% if size and size != 'medium' %}{% set inputClasses = inputClasses ~ ' cui-input--' ~ size %}{% endif %}
@@ -14,10 +19,11 @@
   <input
     type="{{ type|default('text') }}"
     class="{{ inputClasses }}"
-    {% if id %}id="{{ id }}"{% endif %}
+    id="{{ inputId }}"
     {% if name %}name="{{ name }}"{% endif %}
     {% if label %}aria-label="{{ label }}"{% endif %}
     {% if variant == 'error' %}aria-invalid="true"{% endif %}
+    {% if describedBy is not empty %}aria-describedby="{{ describedBy }}"{% endif %}
     {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
     {% if disabled %}disabled{% endif %}
     {% if readOnly %}readonly{% endif %}
@@ -34,14 +40,19 @@
 <input
   type="{{ type|default('text') }}"
   class="{{ inputClasses }}"
-  {% if id %}id="{{ id }}"{% endif %}
+  id="{{ inputId }}"
   {% if name %}name="{{ name }}"{% endif %}
   {% if label %}aria-label="{{ label }}"{% endif %}
   {% if variant == 'error' %}aria-invalid="true"{% endif %}
+  {% if describedBy is not empty %}aria-describedby="{{ describedBy }}"{% endif %}
   {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
   {% if disabled %}disabled{% endif %}
   {% if readOnly %}readonly{% endif %}
   {% if required %}required{% endif %}
   {% if value %}value="{{ value }}"{% endif %}
 />
+{% endif %}
+
+{% if hasError %}
+<span id="{{ errorId }}" class="cui-input-error-message" role="alert">{{ errorMessage }}</span>
 {% endif %}

@@ -16,7 +16,6 @@ export interface TextareaArgs {
   ariaDescribedBy?: string;
   placeholder?: string;
   size?: 'small' | 'medium' | 'large';
-  variant?: 'default' | 'outlined' | 'bordered';
   disabled?: boolean;
   error?: boolean;
   errorMessage?: string;
@@ -42,7 +41,6 @@ const meta: Meta<TextareaArgs> = {
     ariaDescribedBy: { control: 'text', description: 'Id of a hint element, referenced via aria-describedby (merged with the error message id)' },
     placeholder: { control: 'text', description: 'Placeholder text shown while the textarea is empty' },
     size: { control: 'select', options: ['small', 'medium', 'large'], description: 'Textarea size: small, medium (default), or large' },
-    variant: { control: 'select', options: ['default', 'outlined', 'bordered'], description: 'Visual variant: default, outlined, or bordered' },
     disabled: { control: 'boolean', description: 'Disables the textarea (not focusable, not submitted)' },
     error: { control: 'boolean', description: 'Shows the error state (danger border, focus ring, aria-invalid)' },
     errorMessage: { control: 'text', description: 'Error message announced via role="alert" and referenced by aria-describedby' },
@@ -60,7 +58,6 @@ const meta: Meta<TextareaArgs> = {
     label: 'Textarea Label',
     placeholder: 'Enter your text here...',
     size: 'medium',
-    variant: 'default',
     disabled: false,
     error: false,
     errorMessage: '',
@@ -85,15 +82,13 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Multi-line text input with an associated `<label>`, sizes, variants, and a theme focus ring for keyboard users.',
+        story: 'Multi-line text input with an associated `<label>`, sizes, and a theme focus ring for keyboard users.',
       },
     },
   },
 };
 export const Small: Story = { args: { label: 'Small Textarea', size: 'small' } };
 export const Large: Story = { args: { label: 'Large Textarea', size: 'large' } };
-export const Outlined: Story = { args: { label: 'Outlined Textarea', variant: 'outlined' } };
-export const Bordered: Story = { args: { label: 'Bordered Textarea', variant: 'bordered' } };
 export const WithValue: Story = { args: { label: 'With Value', value: 'This textarea has pre-filled content.' } };
 export const Placeholder: Story = { args: { label: 'With Placeholder', placeholder: 'Type something...' } };
 export const Disabled: Story = { args: { label: 'Disabled Textarea', disabled: true, value: 'Disabled content' } };

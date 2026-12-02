@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/html";
 import { inputTemplate } from "../../../twig/Input";
 import type { InputArgs } from "../../../components/Input/Input.types";
 import { fontAwesomeIconNames } from "../../../components/Icon/Icon.registry";
+import { testInputErrorState } from "./Input.interactions";
 import "../../../components/Input/Input.css";
 
 const meta: Meta<InputArgs> = {
@@ -26,6 +27,10 @@ const meta: Meta<InputArgs> = {
       description: "Validation state variant",
       control: { type: "select" },
       options: ["default", "error", "success"],
+    },
+    errorMessage: {
+      description: "Error message shown with variant \"error\" (role=\"alert\", referenced via aria-describedby)",
+      control: "text",
     },
     shape: {
       description: "Input shape; default follows the active theme",
@@ -66,6 +71,7 @@ const meta: Meta<InputArgs> = {
     type: "text",
     placeholder: "Enter text...",
     variant: "default",
+    errorMessage: "",
     shape: "default",
     size: "medium",
     disabled: false,
@@ -150,12 +156,14 @@ export const ErrorState: Story = {
     type: "email",
     placeholder: "user@example.com",
     variant: "error",
+    errorMessage: "Please enter a valid email address",
     value: "invalid-email",
   },
+  play: ({ canvasElement }) => testInputErrorState(canvasElement),
   parameters: {
     docs: {
       description: {
-        story: 'Validation error state (`variant: "error"`), applying danger border and focus glow with `aria-invalid="true"`. Use to indicate invalid user input that needs correction.',
+        story: 'Validation error state (`variant: "error"`) with an error message: danger border and focus glow, `aria-invalid="true"`, and the message rendered with `role="alert"` and referenced via `aria-describedby` so screen readers announce it. Use to indicate invalid user input that needs correction.',
       },
     },
   },

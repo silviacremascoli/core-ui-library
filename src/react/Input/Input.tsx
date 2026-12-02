@@ -13,6 +13,7 @@ export function Input({
   value,
   defaultValue,
   variant = 'default',
+  errorMessage,
   shape = 'default',
   size = 'medium',
   fullWidth = false,
@@ -32,6 +33,14 @@ export function Input({
 }: InputProps & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>) {
   const hasWrapper = Boolean(iconLeft || iconRight || clearable || fullWidth);
 
+  // useId() is SSR-safe: server and client render the same id, keeping the
+  // error message's aria-describedby reference intact under hydration.
+  const generatedId = React.useId();
+  const inputId = id || `cui-input-${generatedId}`;
+  const errorId = `${inputId}-error`;
+  const hasError = variant === 'error' && Boolean(errorMessage);
+  const describedBy = [ariaDescribedBy, hasError ? errorId : ''].filter(Boolean).join(' ') || undefined;
+
   const inputClassNames = [
     'cui-input',
     variant !== 'default' ? `cui-input--${variant}` : '',
@@ -48,13 +57,13 @@ export function Input({
 
   const inputElement = (
     <input
-      id={id}
+      id={inputId}
       name={name}
       type={type}
       className={inputClassNames}
       aria-label={label}
       aria-invalid={ariaInvalid || variant === 'error' ? true : undefined}
-      aria-describedby={ariaDescribedBy}
+      aria-describedby={describedBy}
       placeholder={placeholder}
       disabled={disabled}
       readOnly={readOnly}
@@ -68,8 +77,19 @@ export function Input({
     />
   );
 
+  const errorMessageElement = hasError ? (
+    <span id={errorId} className="cui-input-error-message" role="alert">
+      {errorMessage}
+    </span>
+  ) : null;
+
   if (!hasWrapper) {
-    return inputElement;
+    return (
+      <>
+        {inputElement}
+        {errorMessageElement}
+      </>
+    );
   }
 
   const wrapperClassNames = [
@@ -81,20 +101,23 @@ export function Input({
     .join(' ');
 
   return (
-    <div className={wrapperClassNames}>
-      {iconLeft && <span className="cui-input--icon-left"><Icon icon={iconLeft} ariaHidden /></span>}
-      {inputElement}
-      {clearable && (
-        <button
-          type="button"
-          className="cui-input__clear-btn"
-          aria-label="Clear search input"
-          onClick={onClear}
-        >
-          &#x2715;
-        </button>
-      )}
-      {!clearable && iconRight && <span className="cui-input--icon-right"><Icon icon={iconRight} ariaHidden /></span>}
-    </div>
+    <>
+      <div className={wrapperClassNames}>
+        {iconLeft && <span className="cui-input--icon-left"><Icon icon={iconLeft} ariaHidden /></span>}
+        {inputElement}
+        {clearable && (
+          <button
+            type="button"
+            className="cui-input__clear-btn"
+            aria-label="Clear search input"
+            onClick={onClear}
+          >
+            &#x2715;
+          </button>
+        )}
+        {!clearable && iconRight && <span className="cui-input--icon-right"><Icon icon={iconRight} ariaHidden /></span>}
+      </div>
+      {errorMessageElement}
+    </>
   );
 }

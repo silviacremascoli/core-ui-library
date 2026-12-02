@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/html';
-import { selectTemplate } from '../../../twig/Select';
+import Select from '../../../twig/Select';
 import '../../../components/Select/Select.css';
 import {
   testSelectAriaLabelFallback,
@@ -22,7 +22,6 @@ export interface SelectArgs {
   name?: string;
   required?: boolean;
   size?: 'small' | 'medium' | 'large';
-  variant?: 'default' | 'outlined' | 'bordered';
   disabled?: boolean;
   error?: boolean;
   errorMessage?: string;
@@ -32,7 +31,7 @@ export interface SelectArgs {
 const meta: Meta<SelectArgs> = {
   title: 'Components/Select',
   tags: ['autodocs'],
-  render: (args) => selectTemplate(args),
+  render: (args) => Select(args),
   argTypes: {
     options: {
       control: 'object',
@@ -47,7 +46,6 @@ const meta: Meta<SelectArgs> = {
     name: { control: 'text', description: 'Name attribute for form submission' },
     required: { control: 'boolean', description: 'Marks the select as required and renders a visual asterisk' },
     size: { control: 'select', options: ['small', 'medium', 'large'], description: 'Select size: small, medium (default), or large' },
-    variant: { control: 'select', options: ['default', 'outlined', 'bordered'], description: 'Visual variant: default, outlined, or bordered' },
     disabled: { control: 'boolean', description: 'Disables the select (not focusable, not submitted)' },
     error: { control: 'boolean', description: 'Shows the error state (danger border, focus ring, aria-invalid)' },
     errorMessage: { control: 'text', description: 'Error message announced via role="alert" and referenced by aria-describedby' },
@@ -65,7 +63,6 @@ const meta: Meta<SelectArgs> = {
     name: 'select-example',
     required: false,
     size: 'medium',
-    variant: 'default',
     disabled: false,
     error: false,
     errorMessage: '',
@@ -86,15 +83,13 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Renders a native `<select>` with a custom arrow, an associated `<label>`, sizes and visual variants. Keyboard accessible by default with a theme focus ring.',
+        story: 'Renders a native `<select>` with a custom arrow, an associated `<label>`, and sizes. Keyboard accessible by default with a theme focus ring.',
       },
     },
   },
 };
 export const Small: Story = { args: { size: 'small', label: 'Small Select' } };
 export const Large: Story = { args: { size: 'large', label: 'Large Select' } };
-export const Outlined: Story = { args: { variant: 'outlined', label: 'Outlined Select' } };
-export const Bordered: Story = { args: { variant: 'bordered', label: 'Bordered Select' } };
 export const Disabled: Story = {
   args: { disabled: true, label: 'Disabled Select' },
   play: ({ canvasElement }) => testSelectDisabled(canvasElement),

@@ -34,6 +34,9 @@ export interface InputProps {
   /** Validation state variant */
   variant?: InputVariant;
 
+  /** Error message shown when variant is 'error' (rendered with role="alert", referenced via aria-describedby) */
+  errorMessage?: string;
+
   /** Input shape: theme default, rounded, or pill */
   shape?: InputShape;
 
@@ -91,6 +94,7 @@ export interface InputArgs {
   id?: string;
   name?: string;
   variant?: InputVariant;
+  errorMessage?: string;
   shape?: InputShape;
   size?: InputSize;
   fullWidth?: boolean;

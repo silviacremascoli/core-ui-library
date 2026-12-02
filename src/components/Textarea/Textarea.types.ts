@@ -2,7 +2,6 @@
 // Used by all framework implementations (React, Vue, Twig)
 
 export type TextareaSize = 'small' | 'medium' | 'large';
-export type TextareaVariant = 'default' | 'outlined' | 'bordered';
 
 export interface TextareaProps {
   /** The textarea value */
@@ -22,9 +21,6 @@ export interface TextareaProps {
   
   /** Textarea size */
   size?: TextareaSize;
-  
-  /** Visual style variant */
-  variant?: TextareaVariant;
   
   /** Whether the textarea is disabled */
   disabled?: boolean;
@@ -79,7 +75,6 @@ export interface TextareaArgs {
   ariaDescribedBy?: string;
   placeholder?: string;
   size?: TextareaSize;
-  variant?: TextareaVariant;
   disabled?: boolean;
   error?: boolean;
   errorMessage?: string;

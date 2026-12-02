@@ -4,10 +4,12 @@
       <slot name="iconLeft"><Icon v-if="iconLeft" :icon="iconLeft" :aria-hidden="true" /></slot>
     </span>
     <input
+      :id="inputId"
       :type="type"
       :class="inputClasses"
       :aria-label="label"
       :aria-invalid="variant === 'error' ? true : undefined"
+      :aria-describedby="describedBy"
       :placeholder="placeholder"
       :disabled="disabled"
       :readonly="readOnly"
@@ -31,10 +33,12 @@
   </div>
   <input
     v-else
+    :id="inputId"
     :type="type"
     :class="inputClasses"
     :aria-label="label"
     :aria-invalid="variant === 'error' ? true : undefined"
+    :aria-describedby="describedBy"
     :placeholder="placeholder"
     :disabled="disabled"
     :readonly="readOnly"
@@ -43,10 +47,11 @@
     @input="onInput"
     v-bind="$attrs"
   />
+  <span v-if="hasError" :id="errorId" class="cui-input-error-message" role="alert">{{ errorMessage }}</span>
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType } from 'vue';
+import { defineComponent, PropType, useId } from 'vue';
 import Icon from '../Icon/Icon.vue';
 import { InputType, InputVariant, InputShape, InputSize } from '../../components/Input/Input.types';
 import type { FontAwesomeIconName } from '../../components/Icon/Icon.types';
@@ -71,6 +76,9 @@ export default defineComponent({
       default: 'default',
       validator: (value: string) => ['default', 'error', 'success'].includes(value)
     },
+    errorMessage: { type: String, default: '' },
+    id: { type: String, default: '' },
+    ariaDescribedBy: { type: String, default: '' },
     shape: {
       type: String as PropType<InputShape>,
       default: 'default',
@@ -87,9 +95,26 @@ export default defineComponent({
     iconRight: { type: String as PropType<FontAwesomeIconName>, default: '' },
     className: { type: String, default: '' }
   },
+  setup() {
+    // useId() is SSR-safe: server and client generate the same id, so the
+    // error message's aria-describedby reference survives hydration.
+    return { generatedId: useId() };
+  },
   computed: {
     hasWrapper(): boolean {
       return Boolean(this.iconLeft || this.iconRight || this.$slots.iconLeft || this.$slots.iconRight || this.clearable || this.fullWidth);
+    },
+    inputId(): string {
+      return this.id || `cui-input-${this.generatedId}`;
+    },
+    errorId(): string {
+      return `${this.inputId}-error`;
+    },
+    hasError(): boolean {
+      return this.variant === 'error' && Boolean(this.errorMessage);
+    },
+    describedBy(): string | undefined {
+      return [this.ariaDescribedBy, this.hasError ? this.errorId : ''].filter(Boolean).join(' ') || undefined;
     },
     inputClasses(): Record<string, boolean> {
       return {

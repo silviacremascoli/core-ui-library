@@ -108,6 +108,14 @@
   outline-color: var(--cui-color-success-border, var(--cui-color-success));
 }
 
+/* ===== ERROR MESSAGE ===== */
+.cui-input-error-message {
+  display: block;
+  margin-top: var(--cui-spacing-4);
+  font-size: var(--cui-font-size-xs);
+  color: var(--cui-color-danger-text, var(--cui-color-danger));
+}
+
 /* ===== ADORNMENTS & ICONS ===== */
 .cui-input--icon-left,
 .cui-input--icon-right {

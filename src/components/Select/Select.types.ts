@@ -2,7 +2,6 @@
 // Used by all framework implementations (React, Vue, Twig)
 
 export type SelectSize = 'small' | 'medium' | 'large';
-export type SelectVariant = 'default' | 'outlined' | 'bordered';
 export type SelectState = 'default' | 'hover' | 'focus' | 'disabled' | 'error';
 
 export interface SelectOption {
@@ -42,9 +41,6 @@ export interface SelectProps {
   /** Select size */
   size?: SelectSize;
   
-  /** Visual style variant */
-  variant?: SelectVariant;
-  
   /** Whether the select is disabled */
   disabled?: boolean;
   
@@ -81,7 +77,6 @@ export interface SelectArgs {
   required?: boolean;
   ariaDescribedBy?: string;
   size?: SelectSize;
-  variant?: SelectVariant;
   disabled?: boolean;
   error?: boolean;
   errorMessage?: string;

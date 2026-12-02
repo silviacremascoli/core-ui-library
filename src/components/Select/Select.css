@@ -8,7 +8,8 @@
 .cui-select-wrapper {
   position: relative;
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   width: auto;
   box-sizing: border-box;
 }
@@ -18,7 +19,16 @@
   width: 100%;
 }
 
-.cui-select-wrapper .cui-select {
+/* Control row: keeps the custom arrow positioned against the <select>
+   itself now that the label sits above the wrapper's main axis */
+.cui-select-control {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.cui-select-control > .cui-select {
+  flex: 1 1 auto;
   width: 100%;
 }
 
@@ -62,7 +72,7 @@
 /* ===== SELECT ARROW (CUSTOM) ===== */
 .cui-select-arrow {
   position: absolute;
-  top: 15%;
+  top: 0;
   bottom: 0;
   right: var(--cui-spacing-12);
   display: flex;
@@ -93,15 +103,6 @@
 .cui-select--large {
   padding: var(--cui-spacing-12) var(--cui-spacing-16);
   font-size: var(--cui-font-size-lg);
-}
-
-/* ===== VARIANTS ===== */
-.cui-select--outlined {
-  border-width: 2px;
-}
-
-.cui-select--bordered {
-  border-color: var(--cui-color-border-dark);
 }
 
 /* ===== VALIDATION ===== */

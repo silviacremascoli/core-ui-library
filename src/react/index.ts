@@ -14,6 +14,6 @@ export { Textarea } from './Textarea';
 export type { ReactTypographyProps } from './Typography';
 export type { IconProps, IconSize, IconColor, IconTarget } from '../components/Icon/Icon.types';
 export type { TypographyProps, TypographyTag, TypographyVariant, TypographyAlign, TypographyWeight, TypographyLineHeight, TypographyTextWrap, TypographyColor } from '../components/Typography/Typography.types';
-export type { SelectProps, SelectOption, SelectSize, SelectVariant } from '../components/Select/Select.types';
-export type { TextareaProps, TextareaSize, TextareaVariant } from '../components/Textarea/Textarea.types';
+export type { SelectProps, SelectOption, SelectSize } from '../components/Select/Select.types';
+export type { TextareaProps, TextareaSize } from '../components/Textarea/Textarea.types';
 

@@ -15,7 +15,6 @@ export function Select({
   required = false,
   ariaDescribedBy,
   size = 'medium',
-  variant = 'default',
   disabled = false,
   error = false,
   errorMessage,
@@ -49,7 +48,6 @@ export function Select({
   const classNames = [
     'cui-select',
     `cui-select--${size}`,
-    variant !== 'default' ? `cui-select--${variant}` : '',
     error ? 'cui-select--error' : '',
     className
   ].filter(Boolean).join(' ');
@@ -63,44 +61,46 @@ export function Select({
         </label>
       )}
 
-      <select
-        id={selectId}
-        name={name}
-        className={classNames}
-        value={value}
-        disabled={disabled}
-        required={required}
-        aria-label={label ? undefined : ariaLabel}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-        onChange={handleChange}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        onKeyDown={(event) => {
-          handleSelectKeydown(event.nativeEvent);
-          onKeyDown?.(event);
-        }}
-        {...props}
-      >
-        <option value="" disabled hidden>
-          {placeholder}
-        </option>
-        {options.map((option: SelectOption) => (
-          <option
-            key={option.value}
-            value={option.value}
-            disabled={option.disabled}
-          >
-            {option.label}
+      <div className="cui-select-control">
+        <select
+          id={selectId}
+          name={name}
+          className={classNames}
+          value={value}
+          disabled={disabled}
+          required={required}
+          aria-label={label ? undefined : ariaLabel}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          onChange={handleChange}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          onKeyDown={(event) => {
+            handleSelectKeydown(event.nativeEvent);
+            onKeyDown?.(event);
+          }}
+          {...props}
+        >
+          <option value="" disabled hidden>
+            {placeholder}
           </option>
-        ))}
-      </select>
+          {options.map((option: SelectOption) => (
+            <option
+              key={option.value}
+              value={option.value}
+              disabled={option.disabled}
+            >
+              {option.label}
+            </option>
+          ))}
+        </select>
 
-      <div
-        className="cui-select-arrow"
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: resolveIconMarkup('chevron-down') ?? '' }}
-      />
+        <div
+          className="cui-select-arrow"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: resolveIconMarkup('chevron-down') ?? '' }}
+        />
+      </div>
 
       {error && errorMessage && (
         <span id={errorId} className="cui-select-error-message" role="alert">
