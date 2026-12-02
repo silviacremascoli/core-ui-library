@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-02
+
+### Added
+
+- **Input:** new `errorMessage` prop — when `variant` is `'error'`, the message renders in a `.cui-input-error-message` element with `role="alert"` and is referenced via `aria-describedby` (same pattern as Select/Textarea); the input now always gets an id (SSR-safe auto-generated when omitted) so the reference is stable
+
+### Changed
+
+- **Theming:** `--cui-input-background` is now `#ffffff` at the base level, so Input, Select and Textarea share the sage theme's white control background in every theme — previously only sage set it and the other themes fell back to their page background (`:root`/default, amber, ocean). Midnight opts out (`--cui-input-background: var(--cui-color-background)`) to keep its dark controls readable on the dark theme
+
+- **Select:** removed the `variant` prop (`outlined`/`bordered`), the `cui-select--outlined`/`cui-select--bordered` classes, and the Outlined/Bordered stories — the select always has a border (aligned with Input), so the variants were redundant; use the `error` prop for the validation state
+- **Textarea:** same cleanup as Select — removed the `variant` prop, the `cui-textarea--outlined`/`cui-textarea--bordered` classes, and the Outlined/Bordered stories; use the `error` prop for the validation state
+
 ## [0.4.0] - 2026-11-30
 
 ### Breaking

@@ -25,16 +25,16 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 | Component | Status | Stories | Documentation |
 |-----------|--------|---------|---------------|
 | **Button** | ✅ Live | 14 stories | ✅ Complete |
-| **Input** | ✅ Live | 9 stories | ✅ Complete |
+| **Input** | ✅ Live | 10 stories | ✅ Complete |
 | **Label** | ✅ Live | 9 stories | ✅ Complete |
 | **Typography** | ✅ Live | 15 stories | ✅ Complete |
 | **Icon** | ✅ Live | 9 stories | ✅ Complete |
 | **Container** | ✅ Live | 9 stories | ✅ Complete |
 | **Grid** (Row + Col) | ✅ Live | 5 stories | ✅ Complete |
-| **Select** | ✅ Live | 10 stories | ✅ Complete |
-| **Textarea** | ✅ Live | 12 stories | ✅ Complete |
+| **Select** | ✅ Live | 8 stories | ✅ Complete |
+| **Textarea** | ✅ Live | 10 stories | ✅ Complete |
 
-**Total: 91 documented story variants**
+**Total: 90 documented story variants**
 
 ### 🚧 In Development
 
@@ -190,7 +190,7 @@ src/
 - **Types:** text, date, time, search, email, password, number, tel, url
 - **Shapes:** default, rounded, pill
 - **Sizes:** small, medium, large
-- **Validation States:** default, error, success
+- **Validation States:** default, error, success; `errorMessage` renders an error message with `role="alert"`, referenced via `aria-describedby`
 - **Features:**
   - Left/right icons
   - Clearable (with embedded clear button)
@@ -218,10 +218,10 @@ src/
 
 ### Select Component
 
-**Status:** ✅ Live with 10 stories
+**Status:** ✅ Live with 8 stories
 
 - **Options:** array of `{ value, label, disabled? }`; placeholder rendered as a disabled, hidden option
-- **Sizes:** small, medium, large — **Variants:** default, outlined, bordered
+- **Sizes:** small, medium, large
 - **Features:**
   - Associated `<label>` (with required asterisk) or `aria-label` fallback (`ariaLabel`)
   - `value` / `modelValue` preselection (Vue: `v-model` supported)
@@ -236,9 +236,9 @@ src/
 
 ### Textarea Component
 
-**Status:** ✅ Live with 12 stories
+**Status:** ✅ Live with 10 stories
 
-- **Sizes:** small, medium, large — **Variants:** default, outlined, bordered
+- **Sizes:** small, medium, large
 - **Features:**
   - Associated `<label>` (with required asterisk) or `aria-label` fallback (`ariaLabel`)
   - `rows`, `cols`, `placeholder`, `disabled`, `readOnly`, `required`, `name`, `id`; SSR-safe auto-generated ids
