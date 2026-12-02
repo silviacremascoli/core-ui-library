@@ -52,4 +52,5 @@ export async function testTextareaKeyboardFocus(canvasElement: HTMLElement) {
   await userEvent.tab();
   expect(textarea).toHaveFocus();
   expect(getComputedStyle(textarea).boxShadow).not.toBe("none");
+  textarea.blur();
 }

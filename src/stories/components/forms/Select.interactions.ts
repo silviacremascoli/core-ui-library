@@ -53,6 +53,7 @@ export async function testSelectKeyboardFocus(canvasElement: HTMLElement) {
   await userEvent.tab();
   expect(select).toHaveFocus();
   expect(getComputedStyle(select).boxShadow).not.toBe("none");
+  select.blur();
 }
 
 /** Disabled story: the select is not focusable and carries disabled. */
