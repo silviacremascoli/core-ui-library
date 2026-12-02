@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Theming:** `--cui-input-background` is now `#ffffff` at the base level, so Input, Select and Textarea share the sage theme's white control background in every theme — previously only sage set it and the other themes fell back to their page background (`:root`/default, amber, ocean). Midnight opts out (`--cui-input-background: var(--cui-color-background)`) to keep its dark controls readable on the dark theme
+- **Theming (midnight):** Input/Select/Textarea now rest with the theme's red accent border (`--cui-input-border-color: var(--cui-color-primary)`, `#ff4a57`); the error state uses a darker red (`--cui-color-danger-border: var(--cui-color-danger-active)`, `#991b2c`) so it stays distinguishable from the resting border
 
 - **Select:** removed the `variant` prop (`outlined`/`bordered`), the `cui-select--outlined`/`cui-select--bordered` classes, and the Outlined/Bordered stories — the select always has a border (aligned with Input), so the variants were redundant; use the `error` prop for the validation state
 - **Textarea:** same cleanup as Select — removed the `variant` prop, the `cui-textarea--outlined`/`cui-textarea--bordered` classes, and the Outlined/Bordered stories; use the `error` prop for the validation state

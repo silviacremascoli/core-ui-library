@@ -360,6 +360,9 @@
   --cui-color-background-secondary: #1f2235;
   /* Midnight opts out of the shared white control background: dark controls stay readable on the dark theme */
   --cui-input-background: var(--cui-color-background);
+  /* Form controls rest with the theme's red accent border; the error state uses a darker red to stay distinguishable */
+  --cui-input-border-color: var(--cui-color-primary);
+  --cui-color-danger-border: var(--cui-color-danger-active);
 
   --cui-color-border: #73809a;
   --cui-color-border-light: #56617d;
