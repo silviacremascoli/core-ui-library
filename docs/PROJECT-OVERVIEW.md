@@ -299,7 +299,7 @@ src/
 
 ## 🎯 Recent Changes
 
-Full versioned history lives in **[CHANGELOG.md](https://github.com/silviacremascoli/core-ui-library/blob/main/CHANGELOG.md)** on GitHub (absolute link, so it also resolves from the deployed Storybook build)
+Full versioned history lives in **[CHANGELOG.md](https://github.com/silviacremascoli/core-ui-library/blob/main/CHANGELOG.md)** on GitHub
 
 **At a glance:**
 
