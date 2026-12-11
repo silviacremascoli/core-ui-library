@@ -207,11 +207,15 @@
   --cui-color-control-mark: #0f172a;
 
   /* Focus ring: teal ring with glow */
-  --cui-focus-ring-color: #2A6B5C;
+  /* Focus ring in the theme's own deep amber (#9a5e00, --cui-color-warning):
+     warm, on-palette and clearly distinct from the terracotta rings of the
+     default and ocean themes (the previous teal #2A6B5C was a leftover from
+     another theme's palette). */
+  --cui-focus-ring-color: var(--cui-color-warning);
   --cui-focus-ring-width: 2px;
   --cui-focus-ring-offset: 2px;
-  --cui-focus-ring-shadow: 0 0 0 3px #2a6b5c;
-  --cui-control-focus-ring-shadow: 0 0 0 3px #2a6b5c;
+  --cui-focus-ring-shadow: 0 0 0 3px #9a5e00;
+  --cui-control-focus-ring-shadow: 0 0 0 3px #9a5e00;
 
   /* Radius */
   --cui-border-radius-md: 10px;

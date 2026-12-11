@@ -54,11 +54,11 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 
 | Theme | Description | Focus Color |
 |-------|-------------|-------------|
-| `default` | Neutral palette, suitable for any project | Primary blue |
-| `sage` | Green-based, organic feel | Terracotta (light) / Ocean-blue (dark) |
-| `amber` | Warm, earthy tones | Amber |
-| `ocean` | Cool, professional | Ocean-blue |
-| `midnight` | Dark mode optimized | Purple |
+| `default` | Neutral palette, suitable for any project | Terracotta (`#a84f36`) |
+| `sage` | Green-based, organic feel | Sage green (`--cui-color-primary-active`, `#5c715e`) |
+| `amber` | Warm, earthy tones | Deep amber (`--cui-color-warning`, `#9a5e00`) |
+| `ocean` | Cool, professional | Terracotta (light mode, `#ba7154`) / Ocean-blue (dark mode, `#56899d`) |
+| `midnight` | Dark mode optimized | Electric coral (`#ff4a57`) |
 
 ### Design Tokens
 
