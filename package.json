@@ -1,6 +1,6 @@
 {
   "name": "@silviacremascoli/core-ui",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "main": "./dist/core-ui.es.js",
@@ -12,7 +12,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "prepare": "npm run build",
+    "prepare": "node scripts/prepare-guard.mjs",
     "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/prepare-declarations.mjs",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
