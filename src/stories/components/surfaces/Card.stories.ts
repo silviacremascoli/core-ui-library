@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/html';
+import type { Decorator, Meta, StoryObj } from '@storybook/html';
 import { cardTemplate } from '../../../twig/Card';
 import { initCardKeyboard } from '../../../components/Card/Card.behavior';
 import '../../../components/Card/Card.css';
@@ -23,7 +23,7 @@ const meta: Meta<CardArgs> = {
     // framework-free consumer does: initCardKeyboard() makes interactive
     // cards operable with Enter/Space, and a small demo click handler makes
     // the activation visible in the canvas.
-    (story: () => string, context: { canvasElement?: HTMLElement }) => {
+    (story: Parameters<Decorator<CardArgs>>[0], context: Parameters<Decorator<CardArgs>>[1]) => {
       requestAnimationFrame(() => {
         const root = context?.canvasElement ?? document;
         // The canvas element persists across re-renders; only register the

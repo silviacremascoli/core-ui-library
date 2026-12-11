@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/html';
+import type { Decorator, Meta, StoryObj } from '@storybook/html';
 import { modalTemplate } from '../../../twig/Modal';
 import { buttonTemplate } from '../../../twig/Button';
 import { initModal } from '../../../components/Modal/Modal.behavior';
@@ -41,13 +41,13 @@ const meta: Meta<ModalArgs> = {
     // freshly rendered overlay gets the same initModal() treatment a
     // framework-free consumer applies (close button, Escape, outside click,
     // focus management, Tab containment).
-    (story: () => string, context: { canvasElement?: HTMLElement; args?: ModalArgs; viewMode?: string }) => {
+    (story: Parameters<Decorator<ModalArgs>>[0], context: Parameters<Decorator<ModalArgs>>[1]) => {
       if (context.viewMode === 'docs') {
         // Docs view: embed the overlay in a fixed-height preview container.
         // No initModal() here — it would scroll-lock the docs page and steal
         // focus for every story at once; the interactive behavior is
         // demonstrated in the story canvas.
-        return `<div style="position: relative; height: 360px; overflow: hidden; border-radius: 12px;">${story()}</div>`;
+        return `<div style="position: relative; height: 360px; overflow: hidden; border-radius: 12px;">${story() as string}</div>`;
       }
       requestAnimationFrame(() => {
         // Reset any scroll lock left behind by a previously rendered story.

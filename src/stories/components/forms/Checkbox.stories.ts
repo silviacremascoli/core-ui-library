@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/html';
+import type { Decorator, Meta, StoryObj } from '@storybook/html';
 import { checkboxTemplate } from '../../../twig/Checkbox';
 import { buttonTemplate } from '../../../twig/Button';
 import '../../../components/Checkbox/Checkbox.css';
@@ -149,7 +149,7 @@ export const Filled: Story = {
   args: { label: 'Filled', variant: 'filled' },
   parameters: {
     docs: {
-      description: { story: 'Visual variants only — the checked state is always announced via the native input, never by color or fill alone.' },
+      description: { story: 'Visual variants only — the `filled` variant tints the whole box with the theme\'s secondary color (golden amber in the amber theme), `outlined` is transparent and `default` uses the control background; the checked state always overrides the fill with the primary color. The checked state is always announced via the native input, never by color or fill alone.' },
     },
   },
 };
@@ -160,7 +160,7 @@ export const Indeterminate: Story = {
   // DOM indeterminate property — exactly what the React/Vue adapters set via
   // an effect and what this story sets after rendering.
   decorators: [
-    (story: () => string, context: { canvasElement?: HTMLElement }) => {
+    (story: Parameters<Decorator>[0], context: Parameters<Decorator>[1]) => {
       requestAnimationFrame(() => {
         const root = context?.canvasElement ?? document;
         const input = root.querySelector<HTMLInputElement>('input[type="checkbox"]');
