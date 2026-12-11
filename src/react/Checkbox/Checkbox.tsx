@@ -18,19 +18,14 @@ export function Checkbox({
   className = '',
   onChange,
   ...props
-}: CheckboxProps & React.InputHTMLAttributes<HTMLInputElement>) {
+}: CheckboxProps & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange'>) {
   const checkboxRef = useRef<HTMLInputElement>(null);
   // useId() is SSR-safe: server and client render the same id (the label
   // association stays intact under hydration), consistent with Input/Select.
   const generatedId = useId();
   const inputId = id || `cui-checkbox-${generatedId}`;
-  // Same error-message pattern as Select/Textarea/Input: the message gets a
-  // stable id derived from the input id so aria-describedby can reference it,
-  // and it is announced through role="alert".
   const errorId = `${inputId}-error`;
   const hasError = Boolean(error && errorMessage);
-  // Merge a consumer-supplied aria-describedby with the error message id,
-  // so passing one does not silently drop the other.
   const { 'aria-describedby': externalDescribedBy, ...rest } =
     props as React.InputHTMLAttributes<HTMLInputElement> & { 'aria-describedby'?: string };
   const describedBy =

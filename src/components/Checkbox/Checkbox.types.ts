@@ -45,7 +45,7 @@ export interface CheckboxProps {
   className?: string;
   
   /** Event handler for change events */
-  onChange?: (checked: boolean, event?: Event) => void;
+  onChange?: (checked: boolean, event?: React.ChangeEvent<HTMLInputElement> | Event) => void;
 }
 
 export interface CheckboxArgs {
