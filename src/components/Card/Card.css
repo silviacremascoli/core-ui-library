@@ -1,0 +1,72 @@
+/* Card Component - Shared Styles */
+/* This CSS is imported by all framework implementations (React, Vue, Twig) */
+/* Uses CSS custom properties defined in global.cui-css */
+
+.cui-card {
+  background-color: var(--cui-color-background);
+  border-radius: var(--cui-border-radius-md);
+  box-sizing: border-box;
+  transition: var(--cui-transition-normal);
+}
+
+/* ===== SIZES (PADDING) ===== */
+.cui-card--small {
+  padding: var(--cui-spacing-8);
+}
+
+.cui-card--medium {
+  padding: var(--cui-spacing-12);
+}
+
+.cui-card--large {
+  padding: var(--cui-spacing-16);
+}
+
+/* ===== PADDING OVERRIDES ===== */
+.cui-card--padding-none { padding: 0; }
+.cui-card--padding-small { padding: var(--cui-spacing-4); }
+.cui-card--padding-medium { padding: var(--cui-spacing-8); }
+.cui-card--padding-large { padding: var(--cui-spacing-24); }
+
+/* ===== VARIANTS ===== */
+.cui-card--default {
+  border: 1px solid var(--cui-color-border);
+}
+
+.cui-card--elevated {
+  box-shadow: var(--cui-shadow-md);
+  border: 1px solid var(--cui-color-border);
+}
+
+.cui-card--elevated:hover {
+  box-shadow: var(--cui-shadow-lg);
+}
+
+/* ===== INTERACTIVE STATE ===== */
+.cui-card--interactive {
+  cursor: pointer;
+}
+
+.cui-card--interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--cui-shadow-md);
+}
+
+.cui-card--interactive:active {
+  transform: translateY(0);
+  box-shadow: var(--cui-shadow-sm);
+}
+
+/* ===== STATES ===== */
+.cui-card:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.cui-card--rounded-sm { border-radius: var(--cui-border-radius-sm); }
+.cui-card--rounded-lg { border-radius: var(--cui-border-radius-lg); }
+.cui-card--rounded-full { border-radius: var(--cui-border-radius-full); }
+
+.cui-card--no-border { border: none; }
+.cui-card--full-width { width: 100%; }

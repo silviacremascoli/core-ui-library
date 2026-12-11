@@ -1,0 +1,16 @@
+{# Card Component - Twig Template #}
+{% if interactive is defined and interactive %}
+  {# An interactive card is a button semantically: it needs role, tabindex
+     and keyboard activation (Enter/Space) via initCardKeyboard(). #}
+  <div
+    class="cui-card cui-card--{{ variant|default('default') }} {% if padding is defined %}cui-card--padding-{{ padding }}{% else %}cui-card--{{ size|default('medium') }}{% endif %} cui-card--interactive{% if className is defined %} {{ className|raw }}{% endif %}"
+    role="button"
+    tabindex="0"
+  >
+    {{ content|raw }}
+  </div>
+{% else %}
+  <div class="cui-card cui-card--{{ variant|default('default') }} {% if padding is defined %}cui-card--padding-{{ padding }}{% else %}cui-card--{{ size|default('medium') }}{% endif %}{% if className is defined %} {{ className|raw }}{% endif %}">
+    {{ content|raw }}
+  </div>
+{% endif %}
