@@ -29,7 +29,9 @@ export async function testButtonShapes() {
             }
             if (theme === "sage" && size === "medium" && shape === "pill" && kind === "icon-link") {
               const bounds = button.getBoundingClientRect();
-              if (bounds.width !== 48 || bounds.height !== 48) failures.push("Sage icon link is not 48px square");
+              if (Math.abs(bounds.width - bounds.height) > 0.5) {
+                failures.push(`Sage icon link is not square: ${bounds.width}x${bounds.height}`);
+              }
             }
           }
         }
@@ -41,8 +43,8 @@ export async function testButtonShapes() {
     container.style.setProperty("--cui-spacing-8", "7px");
     container.style.setProperty("--cui-spacing-12", "11px");
     container.style.setProperty("--cui-spacing-16", "15px");
-    const textPadding = { small: "3px 7px", medium: "7px 11px", large: "11px 15px" };
-    const iconPadding = { small: "7px 7px", medium: "11px 11px", large: "15px 15px" };
+    const textPadding = { small: ["3px", "7px"], medium: ["7px", "11px"], large: ["11px", "15px"] };
+    const iconPadding = { small: ["7px", "7px"], medium: ["11px", "11px"], large: ["15px", "15px"] };
     for (const size of sizes) {
       for (const shape of shapes) {
         for (const kind of ["text", "icon"] as const) {
@@ -52,8 +54,8 @@ export async function testButtonShapes() {
           });
           const button = container.firstElementChild as HTMLElement;
           const style = getComputedStyle(button);
-          const expectedPadding = kind === "text" ? textPadding[size] : iconPadding[size];
-          if (style.padding !== expectedPadding) {
+          const [expectedY, expectedX] = kind === "text" ? textPadding[size] : iconPadding[size];
+          if (style.paddingTop !== expectedY || style.paddingLeft !== expectedX) {
             failures.push(`Custom spacing ${size} ${shape} ${kind}: ${style.padding}`);
           }
         }

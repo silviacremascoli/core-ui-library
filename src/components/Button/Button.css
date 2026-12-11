@@ -66,6 +66,13 @@
   padding: var(--cui-spacing-16) var(--cui-spacing-16);
 }
 
+/* Icon-only buttons are square touch targets: padding is equal on both
+   axes, and aspect-ratio keeps width and height identical even when the
+   button's line-height inflates the content height. */
+.cui-btn--icon-only {
+  aspect-ratio: 1;
+}
+
 /* ===== SHAPES ===== */
 .cui-btn--rounded {
   border-radius: var(--cui-button-rounded-border-radius, 10px);
