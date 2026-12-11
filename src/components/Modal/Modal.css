@@ -1,0 +1,229 @@
+/* Modal/Dialog Component - Shared Styles */
+/* This CSS is imported by all framework implementations (React, Vue, Twig) */
+/* Uses CSS custom properties defined in global.cui-css */
+
+/* ===== MODAL OVERLAY ===== */
+.cui-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--cui-color-overlay);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--cui-transition-normal);
+}
+
+.cui-modal-overlay--visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Static preview mode: renders the overlay inside a positioned, fixed-height
+   container instead of covering the viewport. Use for documentation and
+   design previews where several modals are shown at once (the page must stay
+   scrollable and the overlays must not stack over the content). */
+.cui-modal-overlay--static {
+  position: absolute;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===== MODAL POSITION VARIANTS ===== */
+.cui-modal-overlay--position-top {
+  align-items: flex-start;
+  padding-top: var(--cui-spacing-24);
+}
+
+.cui-modal-overlay--position-bottom {
+  align-items: flex-end;
+  padding-bottom: var(--cui-spacing-24);
+}
+
+.cui-modal-overlay--position-center {
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== MODAL DIALOG ===== */
+.cui-modal {
+  background-color: var(--cui-color-background);
+  border-radius: var(--cui-border-radius-lg);
+  box-shadow: var(--cui-shadow-lg);
+  transform: translateY(-20px);
+  transition: var(--cui-transition-normal);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* The dialog container is programmatically focused on open (tabindex="-1"):
+ * it is never in the tab order, so the browser's focus ring on it carries no
+ * information — suppress it. Keyboard users Tab to the real controls, which
+ * keep their own visible focus rings. */
+.cui-modal:focus {
+  outline: none;
+}
+
+.cui-modal-overlay--visible .cui-modal {
+  transform: translateY(0);
+}
+
+/* ===== SIZES ===== */
+.cui-modal--small {
+  width: 90%;
+  max-width: 400px;
+  padding: var(--cui-spacing-12);
+}
+
+.cui-modal--medium {
+  width: 90%;
+  max-width: 600px;
+  padding: var(--cui-spacing-16);
+}
+
+.cui-modal--large {
+  width: 90%;
+  max-width: 800px;
+  padding: var(--cui-spacing-24);
+}
+
+.cui-modal--full {
+  width: 90%;
+  max-width: 1200px;
+  padding: var(--cui-spacing-24);
+}
+
+/* ===== MODAL HEADER ===== */
+.cui-modal-header {
+  padding-bottom: var(--cui-spacing-12);
+  margin-bottom: var(--cui-spacing-12);
+  border-bottom: 1px solid var(--cui-color-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cui-modal-title {
+  font-size: var(--cui-font-size-xl);
+  font-weight: var(--cui-font-weight-bold);
+  margin: 0;
+  color: var(--cui-color-text);
+}
+
+.cui-modal-close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--cui-font-size-2xl);
+  color: var(--cui-color-text-light);
+  padding: var(--cui-spacing-2);
+  margin-top: calc(-1 * var(--cui-spacing-4));
+  line-height: 1;
+  border-radius: var(--cui-border-radius-sm);
+  transition: var(--cui-transition-fast);
+}
+
+.cui-modal-close-button:hover {
+  color: var(--cui-color-text);
+}
+
+.cui-modal-close-button:focus-visible {
+  outline: 2px solid var(--cui-color-primary-border, var(--cui-color-primary));
+  outline-offset: 2px;
+}
+
+/* ===== MODAL BODY ===== */
+.cui-modal-body {
+  padding: 0;
+  color: var(--cui-color-text);
+}
+
+/* ===== MODAL FOOTER ===== */
+.cui-modal-footer {
+  padding-top: var(--cui-spacing-12);
+  margin-top: var(--cui-spacing-12);
+  border-top: 1px solid var(--cui-color-border-light);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--cui-spacing-8);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(-20px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.cui-modal-overlay--animate {
+  animation: modalFadeIn var(--cui-transition-normal);
+}
+
+.cui-modal-overlay--animate .cui-modal {
+  animation: modalSlideIn var(--cui-transition-normal);
+}
+
+/* ===== RESPONSIVE BEHAVIOR ===== */
+@media (max-width: 576px) {
+  .cui-modal--small,
+  .cui-modal--medium,
+  .cui-modal--large,
+  .cui-modal--full {
+    width: calc(100% - var(--cui-spacing-16));
+    max-height: 80vh;
+    margin: var(--cui-spacing-12);
+  }
+  
+  .cui-modal-overlay--position-top {
+    padding-top: var(--cui-spacing-12);
+  }
+  
+  .cui-modal-overlay--position-bottom {
+    padding-bottom: var(--cui-spacing-12);
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.cui-modal--no-padding {
+  padding: 0;
+}
+
+.cui-modal--rounded-sm {
+  border-radius: var(--cui-border-radius-sm);
+}
+
+.cui-modal--rounded-full {
+  border-radius: var(--cui-border-radius-full);
+}
+
+.cui-modal--bordered {
+  border: 1px solid var(--cui-color-border);
+}
+
+.cui-modal--full-screen {
+  width: 100%;
+  height: 100vh;
+  max-width: none;
+  border-radius: 0;
+  overflow: auto;
+}

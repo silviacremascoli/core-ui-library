@@ -1,0 +1,29 @@
+{# Modal/Dialog Component - Twig Template #}
+{% if isOpen is defined and isOpen %}
+{% set modalTitleId = titleId|default('cui-modal-title-' ~ random(1000000)) %}
+<div class="cui-modal-overlay cui-modal-overlay--visible cui-modal-overlay--position-{{ position|default('center') }}{% if overlayClassName is defined %} {{ overlayClassName|raw }}{% endif %}">
+  <div
+    class="cui-modal cui-modal--{{ size|default('medium') }}{% if className is defined %} {{ className|raw }}{% endif %}"
+    role="dialog"
+    aria-modal="true"
+    tabindex="-1"
+    {% if title is defined and title %}aria-labelledby="{{ modalTitleId }}"{% else %}aria-label="{{ ariaLabel|default('Dialog') }}"{% endif %}
+  >
+    {% if (title is defined and title) or (showCloseButton is defined and showCloseButton) %}
+    <div class="cui-modal-header">
+      {% if title is defined and title %}
+      <h2 id="{{ modalTitleId }}" class="cui-modal-title">{{ title }}</h2>
+      {% endif %}
+      {% if showCloseButton is defined and showCloseButton %}
+      <button type="button" class="cui-modal-close-button" aria-label="Close modal">
+        &times;
+      </button>
+      {% endif %}
+    </div>
+    {% endif %}
+    <div class="cui-modal-body">
+      {{ content|raw }}
+    </div>
+  </div>
+</div>
+{% endif %}
