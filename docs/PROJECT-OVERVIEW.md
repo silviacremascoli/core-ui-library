@@ -95,41 +95,53 @@ src/
 │   └── utilities/           # spacing, form, text, color, border, layout, sizing, effects
 ├── components/              # Framework-agnostic core
 │   ├── Button/              # Button.css + Button.types.ts
+│   ├── Card/                # Card.css + Card.types.ts + Card.behavior.ts
+│   ├── Checkbox/            # Checkbox.css + Checkbox.types.ts
 │   ├── Container/           # Container.css + Container.types.ts
 │   ├── Grid/                # Grid.css + Grid.types.ts (Row + Col)
 │   ├── Icon/                # Icon.css + Icon.types.ts + Icon.registry.ts
 │   ├── Input/               # Input.css + Input.types.ts
 │   ├── Label/               # Label.css + Label.types.ts
-│   ├── Select/              # Select.css + Select.types.ts
+│   ├── Modal/               # Modal.css + Modal.types.ts + Modal.behavior.ts
+│   ├── Select/              # Select.css + Select.types.ts + Select.behavior.ts
 │   ├── Textarea/            # Textarea.css + Textarea.types.ts
 │   └── Typography/          # Typography.css + Typography.types.ts
 ├── react/                  # React adapters
 │   ├── Button/
+│   ├── Card/
+│   ├── Checkbox/
 │   ├── Container/
 │   ├── Grid/
 │   ├── Icon/
 │   ├── Input/
 │   ├── Label/
+│   ├── Modal/
 │   ├── Select/
 │   ├── Textarea/
 │   └── index.ts
 ├── vue/                    # Vue adapters
 │   ├── Button/
+│   ├── Card/
+│   ├── Checkbox/
 │   ├── Container/
 │   ├── Grid/
 │   ├── Icon/
 │   ├── Input/
 │   ├── Label/
+│   ├── Modal/
 │   ├── Select/
 │   ├── Textarea/
 │   └── index.ts
 ├── twig/                   # Twig templates
 │   ├── Button/
+│   ├── Card/
+│   ├── Checkbox/
 │   ├── Container/
 │   ├── Grid/
 │   ├── Icon/
 │   ├── Input/
 │   ├── Label/
+│   ├── Modal/
 │   ├── Select/
 │   ├── Textarea/
 │   └── index.ts
@@ -137,7 +149,10 @@ src/
     ├── controls/
     ├── display/
     ├── forms/
-    └── layout/
+    ├── layout/
+    ├── overlay/
+    ├── surfaces/
+    └── typography/
 ```
 
 ---

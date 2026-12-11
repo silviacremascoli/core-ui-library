@@ -231,19 +231,26 @@ import "core-ui-library/styles";
 src/
 ├── design/
 │   ├── global.css           # CSS custom properties + utility classes
-│   └── themes.css           # Default and named theme definitions
+│   ├── themes.css           # Default and named theme definitions
+│   ├── utilities.css        # @import index for the utility partials (utilities/)
+│   └── utilities/           # spacing, form, text, color, border, layout, sizing, effects
 ├── components/              # Framework-agnostic core: CSS + types
 │   ├── Button/  (Button.css, Button.types.ts)
+│   ├── Card/    (Card.css, Card.types.ts, Card.behavior.ts)
+│   ├── Checkbox/ (Checkbox.css, Checkbox.types.ts)
 │   ├── Container/ (Container.css, Container.types.ts)
 │   ├── Grid/    (Grid.css, Grid.types.ts)
 │   ├── Icon/    (Icon.css, Icon.types.ts, Icon.registry.ts)
 │   ├── Input/   (Input.css, Input.types.ts)
 │   ├── Label/   (Label.css, Label.types.ts)
+│   ├── Modal/   (Modal.css, Modal.types.ts, Modal.behavior.ts)
+│   ├── Select/  (Select.css, Select.types.ts, Select.behavior.ts)
+│   ├── Textarea/ (Textarea.css, Textarea.types.ts)
 │   └── Typography/ (Typography.css, Typography.types.ts)
 ├── react/                  # React adapters + exports
 ├── vue/                    # Vue adapters + exports
 ├── twig/                   # Twig templates + exports
-├── stories/components/     # Storybook stories (controls/, display/, forms/, layout/)
+├── stories/components/     # Storybook stories (controls/, display/, forms/, layout/, overlay/, surfaces/, typography/)
 └── index.ts                # Library entry point (imports global.css)
 ```
 
