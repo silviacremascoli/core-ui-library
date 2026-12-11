@@ -3,6 +3,9 @@
 import '../design/global.css';
 
 export { Button } from './Button';
+export { Card } from './Card';
+export { Checkbox } from './Checkbox';
+export { Modal } from './Modal';
 export { Icon } from './Icon/Icon';
 export { Input } from './Input';
 export { Label } from './Label';
@@ -16,4 +19,7 @@ export type { IconProps, IconSize, IconColor, IconTarget } from '../components/I
 export type { TypographyProps, TypographyTag, TypographyVariant, TypographyAlign, TypographyWeight, TypographyLineHeight, TypographyTextWrap, TypographyColor } from '../components/Typography/Typography.types';
 export type { SelectProps, SelectOption, SelectSize } from '../components/Select/Select.types';
 export type { TextareaProps, TextareaSize } from '../components/Textarea/Textarea.types';
+export type { CardProps, CardSize, CardVariant, CardPadding } from '../components/Card/Card.types';
+export type { CheckboxProps } from '../components/Checkbox/Checkbox.types';
+export type { ModalProps, ModalSize, ModalPosition } from '../components/Modal/Modal.types';
 
