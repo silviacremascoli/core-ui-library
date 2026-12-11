@@ -1,6 +1,6 @@
 import { expect, within } from "storybook/test";
 
-/** ErrorState story: error state is exposed via aria-invalid, the message is
+/** Error story: error state is exposed via aria-invalid, the message is
  *  announced (role=alert) and referenced through aria-describedby. */
 export function testInputErrorState(canvasElement: HTMLElement) {
   const canvas = within(canvasElement);

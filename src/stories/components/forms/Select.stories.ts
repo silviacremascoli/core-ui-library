@@ -105,7 +105,7 @@ export const Required: Story = {
     },
   },
 };
-export const WithError: Story = {
+export const Error: Story = {
   args: { error: true, errorMessage: 'Please select a valid option', label: 'Select with Error' },
   play: ({ canvasElement }) => testSelectErrorState(canvasElement),
   parameters: {
@@ -127,7 +127,7 @@ export const WithoutLabel: Story = {
     },
   },
 };
-export const PreSelected: Story = {
+export const WithValue: Story = {
   args: { value: 'option2', label: 'Pre-selected Option' },
   play: ({ canvasElement }) => testSelectPreselected(canvasElement),
 };

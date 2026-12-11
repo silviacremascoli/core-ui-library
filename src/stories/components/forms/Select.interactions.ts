@@ -17,7 +17,7 @@ export async function testSelectLabelAssociation(canvasElement: HTMLElement) {
   expect(arrow?.getAttribute("aria-hidden")).toBe("true");
 }
 
-/** WithError story: error state is exposed via aria-invalid, the message is
+/** Error story: error state is exposed via aria-invalid, the message is
  *  announced (role=alert) and referenced through aria-describedby. */
 export function testSelectErrorState(canvasElement: HTMLElement) {
   const canvas = within(canvasElement);
@@ -30,7 +30,7 @@ export function testSelectErrorState(canvasElement: HTMLElement) {
   expect(alert.className).toContain("cui-select-error-message");
 }
 
-/** PreSelected story: the value prop preselects the matching option. */
+/** WithValue story: the value prop preselects the matching option. */
 export function testSelectPreselected(canvasElement: HTMLElement) {
   const select = within(canvasElement).getByRole("combobox") as HTMLSelectElement;
   expect(select.value).toBe("option2");

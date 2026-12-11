@@ -97,7 +97,7 @@ export const Required: Story = {
   args: { label: 'Required Textarea', required: true },
   play: ({ canvasElement }) => testTextareaRequired(canvasElement),
 };
-export const WithError: Story = {
+export const Error: Story = {
   args: { label: 'Textarea with Error', error: true, errorMessage: 'This field is required' },
   play: ({ canvasElement }) => testTextareaErrorState(canvasElement),
   parameters: {

@@ -24,7 +24,7 @@ export function testTextareaRequired(canvasElement: HTMLElement) {
   expect(asterisk?.getAttribute("aria-hidden")).toBe("true");
 }
 
-/** WithError story: aria-invalid, role=alert message and aria-describedby. */
+/** Error story: aria-invalid, role=alert message and aria-describedby. */
 export function testTextareaErrorState(canvasElement: HTMLElement) {
   const canvas = within(canvasElement);
   const textarea = canvas.getByRole("textbox") as HTMLTextAreaElement;
