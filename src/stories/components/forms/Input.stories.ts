@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/html";
 import { inputTemplate } from "../../../twig/Input";
+import { labelTemplate } from "../../../twig/Label";
 import type { InputArgs } from "../../../components/Input/Input.types";
 import { fontAwesomeIconNames } from "../../../components/Icon/Icon.registry";
 import { testInputErrorState } from "./Input.interactions";
 import "../../../components/Input/Input.css";
+import "../../../components/Label/Label.css";
 
 const meta: Meta<InputArgs> = {
   title: "Components/Input",
@@ -44,6 +46,11 @@ const meta: Meta<InputArgs> = {
     },
     fullWidth: {
       description: "Expands input to fill parent container width",
+      control: "boolean",
+    },
+    required: {
+      description:
+        "Adds the native `required` attribute (native validation, conveyed to assistive technology). The Input renders no visible label, so pair it with a `Label` that has `required` for the visible asterisk",
       control: "boolean",
     },
     clearable: {
@@ -150,7 +157,7 @@ export const SearchWithClear: Story = {
   },
 };
 
-export const ErrorState: Story = {
+export const Error: Story = {
   args: {
     label: "Email address",
     type: "email",
@@ -169,7 +176,7 @@ export const ErrorState: Story = {
   },
 };
 
-export const SuccessState: Story = {
+export const Success: Story = {
   args: {
     label: "Username",
     type: "text",
@@ -252,6 +259,30 @@ export const Accessibility: Story = {
           "The input is announced to screen readers through its accessible name (WCAG 4.1.2 Name, Role, Value). " +
           "Press Tab to move focus into the field — a visible focus ring appears respecting the active theme's focus color and offset (WCAG 2.4.7 Focus Visible). " +
           "Native `<input>` semantics ensure complete keyboard operability (WCAG 2.1.1 Keyboard).",
+      },
+    },
+  },
+};
+
+export const RequiredWithLabel: Story = {
+  args: {
+    label: "Email",
+    type: "email",
+    placeholder: "you@example.com",
+    required: true,
+    id: "email-required",
+  },
+  render: (args) => `
+    <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+      ${labelTemplate({ content: "Email", htmlFor: "email-required", required: true })}
+      ${inputTemplate({ ...args, fullWidth: false })}
+    </div>
+  `,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The Input renders no visible label by design (its `label` prop is the accessible name), so a required field combines two pieces: the Label component with `required` shows the visible asterisk, and the Input's native `required` attribute conveys the state to assistive technology and enables native validation. Select and Textarea, which render their own visible label, add the asterisk automatically when `required` is set.",
       },
     },
   },

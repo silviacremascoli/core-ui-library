@@ -88,7 +88,7 @@ export const Required: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Label with a required field indicator (asterisk). Automatically sets aria-required="true" on the associated input and visually indicates the field is mandatory.',
+        story: 'Label with a required field indicator: an asterisk span (aria-hidden, so screen readers do not announce a stray "star"). Pass the native `required` attribute on the input itself (all Input/Select/Textarea components support it), which conveys the state to assistive technology and enables native validation. Use this Label with `required` as the visible marker, e.g. paired with an Input: `<Label htmlFor="email" required>Email</Label>` + `<Input id="email" required />`. The asterisk is skipped automatically when the label text already contains one.',
       },
     },
   },

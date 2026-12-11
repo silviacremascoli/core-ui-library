@@ -50,11 +50,11 @@
   cursor: not-allowed;
 }
 
-.cui-label--required::after {
-  content: '*';
-  color: var(--cui-color-danger-text, var(--cui-color-danger));
-  margin-left: var(--cui-spacing-4);
-}
+/* The required asterisk is rendered as an explicit span (so the component can
+   skip it when the content already contains one); the `cui-label--required`
+   class remains as a styling hook for consumers and intentionally carries no
+   rule of its own. Do not add an ::after asterisk for it — it would render a
+   second one next to the span. */
 
 /* ===== VISUALLY HIDDEN ===== */
 .cui-label--visually-hidden {
