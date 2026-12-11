@@ -182,9 +182,9 @@
   --cui-color-primary-hover: #f2765e;
   --cui-color-primary-active: #e26248;
 
-  --cui-color-secondary: #f8fafc;
-  --cui-color-secondary-hover: #f8fafc;
-  --cui-color-secondary-active: #cbd5e1;
+  --cui-color-secondary: #f5dfae;
+  --cui-color-secondary-hover: #e9b949;
+  --cui-color-secondary-active: #dfa93f;
 
   --cui-color-danger: #a82020;
   --cui-color-danger-hover: #8f1b1b;
@@ -198,7 +198,7 @@
   --cui-color-text-inverse: #ffffff;
 
   --cui-color-background: #f4f1ea;
-  --cui-color-background-secondary: #ffffff;
+  --cui-color-background-secondary: #f5dfae;
 
   --cui-color-border: #707c88;
   --cui-color-border-light: #d7dfe5;
@@ -206,11 +206,6 @@
   --cui-color-overlay: rgba(15, 23, 42, 0.48);
   --cui-color-control-mark: #0f172a;
 
-  /* Focus ring: teal ring with glow */
-  /* Focus ring in the theme's own deep amber (#9a5e00, --cui-color-warning):
-     warm, on-palette and clearly distinct from the terracotta rings of the
-     default and ocean themes (the previous teal #2A6B5C was a leftover from
-     another theme's palette). */
   --cui-focus-ring-color: var(--cui-color-warning);
   --cui-focus-ring-width: 2px;
   --cui-focus-ring-offset: 2px;
