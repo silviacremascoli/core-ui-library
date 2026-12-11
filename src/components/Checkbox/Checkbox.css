@@ -1,0 +1,163 @@
+/* Checkbox Component - Shared Styles */
+/* This CSS is imported by all framework implementations (React, Vue, Twig) */
+/* Uses CSS custom properties defined in global.cui-css */
+
+.cui-checkbox-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cui-spacing-8);
+  cursor: pointer;
+}
+
+.cui-checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.cui-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--cui-color-border);
+  border-radius: var(--cui-border-radius-sm);
+  background-color: var(--cui-color-background);
+  transition: var(--cui-transition-normal);
+  cursor: pointer;
+  position: relative;
+}
+
+/* ===== SIZES ===== */
+.cui-checkbox--small {
+  width: 16px;
+  height: 16px;
+}
+
+.cui-checkbox--medium {
+  width: 20px;
+  height: 20px;
+}
+
+.cui-checkbox--large {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== VARIANTS ===== */
+.cui-checkbox--outlined {
+  border: 2px solid var(--cui-color-border);
+  background-color: transparent;
+}
+
+.cui-checkbox--filled {
+  border: 2px solid var(--cui-color-primary-border, var(--cui-color-primary));
+  background-color: var(--cui-color-background);
+}
+
+/* ===== STATES ===== */
+.cui-checkbox-input:checked + .cui-checkbox {
+  background-color: var(--cui-color-primary);
+  border-color: var(--cui-color-primary-border, var(--cui-color-primary));
+}
+
+.cui-checkbox-input:checked + .cui-checkbox::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 9px;
+  border: solid var(--cui-color-control-mark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-top: -2px;
+}
+
+.cui-checkbox-input:focus + .cui-checkbox {
+  outline: var(--cui-focus-ring-width) solid var(--cui-focus-ring-color);
+  outline-offset: var(--cui-focus-ring-offset);
+}
+
+.cui-checkbox-input:disabled + .cui-checkbox {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--cui-color-background-secondary);
+}
+
+.cui-checkbox-input:disabled:checked + .cui-checkbox {
+  background-color: var(--cui-color-secondary);
+  border-color: var(--cui-color-secondary);
+}
+
+.cui-checkbox--error .cui-checkbox {
+  border-color: var(--cui-color-danger-border, var(--cui-color-danger));
+}
+
+.cui-checkbox-input:checked + .cui-checkbox--error {
+  background-color: var(--cui-color-danger);
+  border-color: var(--cui-color-danger-border, var(--cui-color-danger));
+}
+
+.cui-checkbox-input:checked + .cui-checkbox--error::after {
+  border-color: var(--cui-color-danger-control-mark, var(--cui-color-control-mark));
+}
+
+/* ===== INDETERMINATE STATE ===== */
+.cui-checkbox-input:indeterminate + .cui-checkbox {
+  background-color: var(--cui-color-primary);
+  border-color: var(--cui-color-primary-border, var(--cui-color-primary));
+}
+
+.cui-checkbox-input:indeterminate + .cui-checkbox::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 2px;
+  background-color: var(--cui-color-control-mark);
+  border: none;
+  transform: none;
+  margin-top: 0;
+}
+
+/* ===== LABEL STYLES ===== */
+.cui-checkbox-label {
+  font-family: var(--cui-font-family);
+  font-size: var(--cui-font-size-base);
+  color: var(--cui-color-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cui-checkbox-input:disabled + .cui-checkbox + .cui-checkbox-label {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== ERROR MESSAGE ===== */
+/* Same pattern as Select/Textarea/Input: shown under the control, announced
+   via role="alert", linked to the input via aria-describedby. */
+.cui-checkbox-wrapper--has-error {
+  flex-wrap: wrap;
+}
+
+.cui-checkbox-error-message {
+  display: block;
+  width: 100%;
+  margin-top: var(--cui-spacing-4);
+  font-family: var(--cui-font-family);
+  font-size: var(--cui-font-size-xs);
+  color: var(--cui-color-danger-text, var(--cui-color-danger));
+}
+
+/* ===== UTILITY CLASSES ===== */
+.cui-checkbox--block {
+  display: flex;
+  align-items: center;
+}
+
+.cui-checkbox--margin-bottom-xs { margin-bottom: var(--cui-spacing-4); }
+.cui-checkbox--margin-bottom-sm { margin-bottom: var(--cui-spacing-8); }
+.cui-checkbox--margin-bottom-md { margin-bottom: var(--cui-spacing-12); }
+
+.cui-checkbox--rounded-sm { border-radius: var(--cui-border-radius-sm); }
+.cui-checkbox--rounded-md { border-radius: var(--cui-border-radius-md); }
+.cui-checkbox--rounded-full { border-radius: var(--cui-border-radius-full); }

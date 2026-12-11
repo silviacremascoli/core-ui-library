@@ -1,0 +1,34 @@
+{# Checkbox Component - Twig Template #}
+{# Pass a stable `id` (e.g. "accept-terms") so the markup is deterministic
+   across renders; the random fallback exists only for quick previews.
+   Note: indeterminate=true only sets aria-checked="mixed" here. The visual
+   dash is driven by the CSS :indeterminate pseudo-class, which requires the
+   input's DOM `indeterminate` property — set `input.indeterminate = true`
+   in your own script after rendering (the React/Vue adapters do this for you). #}
+{% set inputId = id|default('cui-checkbox-' ~ random(100000)) %}
+{% set isChecked = checked|default(false) %}
+{% set isIndeterminate = indeterminate|default(false) %}
+{# Same error-message pattern as Select/Textarea/Input: the message is linked
+   to the input via aria-describedby and announced through role="alert". #}
+{% set errorId = inputId ~ '-error' %}
+{% set hasError = error and errorMessage is defined and errorMessage is not empty %}
+{% set describedBy = (ariaDescribedBy|default('') ~ (hasError ? ' ' ~ errorId : ''))|trim %}
+
+<label class="cui-checkbox-wrapper{% if hasError %} cui-checkbox-wrapper--has-error{% endif %}{% if error %} cui-checkbox--error{% endif %}{% if disabled %} cui-checkbox--disabled{% endif %}{% if className is defined %} {{ className|raw }}{% endif %}">
+  <input
+    id="{{ inputId }}"
+    type="checkbox"
+    name="{{ name|default('') }}"
+    value="{{ value|default('on') }}"
+    {% if isChecked %}checked{% endif %}
+    {% if disabled %}disabled{% endif %}
+    {% if required %}required{% endif %}
+    class="cui-checkbox-input"
+    aria-invalid="{{ error ? 'true' : 'false' }}"
+    {% if describedBy is not empty %}aria-describedby="{{ describedBy }}"{% endif %}
+    aria-checked="{{ isIndeterminate ? 'mixed' : (isChecked ? 'true' : 'false') }}"
+  />
+  <span class="cui-checkbox cui-checkbox--{{ size|default('medium') }} cui-checkbox--{{ variant|default('default') }}" aria-hidden="true"></span>
+  {% if label is defined %}<span class="cui-checkbox-label">{{ label }}</span>{% endif %}
+  {% if hasError %}<span id="{{ errorId }}" class="cui-checkbox-error-message" role="alert">{{ errorMessage }}</span>{% endif %}
+</label>
