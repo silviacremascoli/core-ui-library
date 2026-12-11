@@ -22,7 +22,7 @@
   justify-content: center;
   border: 2px solid var(--cui-color-border);
   border-radius: var(--cui-border-radius-sm);
-  background-color: var(--cui-color-background);
+  background-color: var(--cui-checkbox-background, var(--cui-input-background));
   transition: var(--cui-transition-normal);
   cursor: pointer;
   position: relative;
@@ -52,7 +52,11 @@
 
 .cui-checkbox--filled {
   border: 2px solid var(--cui-color-primary-border, var(--cui-color-primary));
-  background-color: var(--cui-color-background);
+  background-color: var(--cui-color-secondary);
+}
+
+.cui-theme--midnight .cui-checkbox--filled {
+  background-color: var(--cui-color-secondary-active);
 }
 
 /* ===== STATES ===== */
