@@ -33,11 +33,11 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 | **Grid** (Row + Col) | ✅ Live | 5 stories | ✅ Complete |
 | **Select** | ✅ Live | 8 stories | ✅ Complete |
 | **Textarea** | ✅ Live | 10 stories | ✅ Complete |
-| **Card** | ✅ Live | 7 stories | ✅ Complete |
+| **Card** | ✅ Live | 8 stories | ✅ Complete |
 | **Checkbox** | ✅ Live | 11 stories | ✅ Complete |
 | **Modal** | ✅ Live | 8 stories | ✅ Complete |
 
-**Total: 117 documented story variants**
+**Total: 118 documented story variants**
 
 ### 🚧 In Development
 
@@ -273,9 +273,9 @@ src/
 
 ### Card Component
 
-**Status:** ✅ Live with 7 stories
+**Status:** ✅ Live with 8 stories
 
-- **Variants:** default (bordered), elevated · **Sizes:** small, medium, large · **Padding:** none, small, medium, large
+- **Variants:** default (bordered), elevated (shadow), tinted (borderless, secondary background; lighter blue with white text in the midnight theme, WCAG AA) · **Sizes:** small, medium, large · **Padding:** none, small, medium, large
 - **Features:**
   - Content grouping surface driven by the same design tokens as every component
   - Interactive mode renders `role="button"` with `tabindex="0"` and keyboard activation (Enter/Space) — built into the React and Vue adapters, `initCardKeyboard()` for Twig consumers
@@ -355,7 +355,7 @@ Full versioned history lives in **[CHANGELOG.md](https://github.com/silviacremas
 
 **At a glance:**
 
-- **v0.4.2 (2026-12-10):** Card, Checkbox and Modal live across React/Vue/Twig with full exports; Modal dialog semantics + focus management, Checkbox SSR-safe ids and `errorMessage`, interactive keyboard-operable Cards (Card `bordered`/`outlined` variants removed); stories fully documented with uniform names and working previews; Label required-marker fix; packaging: `dist` committed + guarded `prepare` for direct GitHub installs
+- **v0.4.2 (2026-12-10):** Card, Checkbox and Modal live across React/Vue/Twig with full exports; Modal dialog semantics + focus management, Checkbox SSR-safe ids and `errorMessage`, interactive keyboard-operable Cards (`bordered`/`outlined` variants removed, `tinted` variant added); stories fully documented with uniform names and working previews; Label required-marker fix; packaging: `dist` committed + guarded `prepare` for direct GitHub installs
 - **v0.4.1 (2026-12-02):** Input `errorMessage` prop (`role="alert"` + `aria-describedby` pattern, SSR-safe ids); Select/Textarea keyboard focus test fixes; theming: white control backgrounds across themes, midnight dark controls with red accent
 - **v0.4.0 (2026-11-30):** Breaking: spacing tokens/utilities renamed to value-based (`--cui-spacing-<px>`, `cui-p-12`, `cui-mt-48`, `cui-px-sm-32`), arbitrary `[Npx]` spacing classes removed, sizing trimmed to value-named classes (`cui-max-w-350`, `cui-w-100`); spacing/sizing utilities now Sass-generated (`utilities/spacing.scss`, `sizing.scss`); fixed Vue Button `iconSize` prop/computed conflict and Input's unregistered `Icon` component
 - **v0.3.4 (2026-11-29):** Select `fullWidth` prop; Select/Textarea styles aligned with Input (per-component tokens, outline-based focus ring, no layout shift on focus); Select arrow now the registry `chevron-down` icon; finer arbitrary sizing steps (10px to 200px, 50px to 1000px)
@@ -512,7 +512,7 @@ import "core-ui-library/styles";
 ## 📊 Statistics
 
 - **Components:** 12 live, ~8 in development
-- **Total Stories:** 117+ documented
+- **Total Stories:** 118+ documented
 - **Icon Coverage:** 2,100+ FontAwesome Free icons
 - **Themes:** 5 (default, sage, amber, ocean, midnight)
 - **Frameworks:** 3 (React, Vue, Twig)

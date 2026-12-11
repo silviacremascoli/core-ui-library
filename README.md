@@ -30,7 +30,7 @@ Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Contain
 | **Grid** (`Row` + `Col`) | ✅ | ✅ | ✅ | ✅ | **Live** | CSS-Grid rows with native gap gutters (`--cui-grid-columns` adjustable), 12-col spans at sm–xxl, offsets, order, row-cols, `auto` auto-fit mode, `alignItems`/`justifyContent`, container-aware `hide`/`hideBelow`/`showBelow` on Col |
 | **Select** | ✅ | ✅ | ✅ | ✅ | **Live** | Native `<select>` with custom arrow (aria-hidden), associated `<label>` or `aria-label` fallback, `value` preselection, disabled options, required marker, error state with `role="alert"` + `aria-describedby`, SSR-safe ids, keyboard focus ring |
 | **Textarea** | ✅ | ✅ | ✅ | ✅ | **Live** | Associated `<label>` or `aria-label` fallback, sizes/variants, required/disabled/read-only, error state with `role="alert"` + `aria-describedby`, `maxLength` counter as polite live region, SSR-safe ids, keyboard focus ring |
-| **Card** | ✅ | ✅ | ✅ | ✅ | **Live** | Content grouping with default (bordered) and elevated (shadow) variants, small/medium/large sizes and padding overrides; interactive mode renders `role="button"` with Enter/Space activation and visible focus |
+| **Card** | ✅ | ✅ | ✅ | ✅ | **Live** | Content grouping with default (bordered), elevated (shadow) and tinted (borderless, secondary background) variants, small/medium/large sizes and padding overrides; interactive mode renders `role="button"` with Enter/Space activation and visible focus |
 | **Checkbox** | ✅ | ✅ | ✅ | ✅ | **Live** | Native input with custom box, label association, indeterminate state exposed as `aria-checked="mixed"`, error state with `aria-invalid` and optional `errorMessage` (`role="alert"` + `aria-describedby`), disabled/required, SSR-safe ids |
 | **Modal** | ✅ | ✅ | ✅ | ✅ | **Live** | `role="dialog"` + `aria-modal` with the title associated via `aria-labelledby`, focus moves in on open and is restored on close, Tab containment, Escape/outside-click close (both optional), scroll lock, four sizes and three positions |
 
@@ -261,7 +261,7 @@ touch src/components/Card/Card.types.ts src/components/Card/Card.css
 ```typescript
 // src/components/Card/Card.types.ts
 export type CardSize = 'small' | 'medium' | 'large';
-export type CardVariant = 'default' | 'elevated';
+export type CardVariant = 'default' | 'elevated' | 'tinted';
 
 export interface CardProps {
   size?: CardSize;
@@ -296,6 +296,10 @@ export interface CardArgs {
 .card--elevated {
   box-shadow: var(--cui-shadow-md);
   border: 1px solid var(--cui-color-border-light);
+}
+.card--tinted {
+  background-color: var(--cui-color-background-secondary);
+  border: none;
 }
 ```
 
@@ -396,7 +400,7 @@ import '../../../components/Card/Card.css';
 export interface CardArgs {
   content?: string;
   size?: 'small' | 'medium' | 'large';
-  variant?: 'default' | 'bordered' | 'elevated';
+  variant?: 'default' | 'elevated' | 'tinted';
 }
 
 const meta: Meta<CardArgs> = {
@@ -405,7 +409,7 @@ const meta: Meta<CardArgs> = {
   render: (args) => cardTemplate(args),
   argTypes: {
     size: { control: 'radio', options: ['small', 'medium', 'large'] },
-    variant: { control: 'select', options: ['default', 'bordered', 'elevated'] },
+    variant: { control: 'select', options: ['default', 'elevated', 'tinted'] },
   },
   args: {
     content: 'Card content goes here',

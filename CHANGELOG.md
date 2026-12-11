@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **React/Vue/Twig entry points:** Card, Checkbox and Modal (with their types) are now exported from the `./react`, `./vue` and `./twig` entries and from the combined package root, so they can be consumed like every other live component
 - **Twig behavior:** new `initCardKeyboard()` and `initModal()` functions (in `Card.behavior.ts` / `Modal.behavior.ts`, exported from `@silviacremascoli/core-ui/twig`) provide keyboard activation and dialog focus management for framework-free consumers, following the existing `initSelectKeyboard()` pattern
+- **Card:** new `tinted` variant — borderless, painted with the secondary background color (`--cui-color-background-secondary`), for quiet, self-evident grouping where a border or shadow would add unnecessary weight; available in all three adapters (the variant class is generated from the prop) and documented by a new story. Midnight theme override: the theme's lighter blue background (#353a59, `--cui-color-secondary-active`) with white text (#fefefe, `--cui-color-text`) — WCAG AA-compliant at 10.95:1 — because the secondary background there is darker than the page and the tint would read as a hole
 
 ### Changed
 
