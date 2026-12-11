@@ -4,7 +4,7 @@
 
 Core UI Library is a framework-agnostic component library built on a CSS-first design system architecture. Each component is implemented once in CSS and TypeScript, then exposed across **React**, **Vue**, and **Twig** frameworks.
 
-**Status:** Actively maintained with 9 live components (Button, Input, Label, Typography, Icon, Container, Grid, Select, Textarea) and comprehensive documentation.
+**Status:** Actively maintained with 12 live components (Button, Input, Label, Typography, Icon, Container, Grid, Select, Textarea, Card, Checkbox, Modal) and comprehensive documentation.
 
 ---
 
@@ -25,22 +25,25 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 | Component | Status | Stories | Documentation |
 |-----------|--------|---------|---------------|
 | **Button** | ✅ Live | 14 stories | ✅ Complete |
-| **Input** | ✅ Live | 10 stories | ✅ Complete |
+| **Input** | ✅ Live | 11 stories | ✅ Complete |
 | **Label** | ✅ Live | 9 stories | ✅ Complete |
 | **Typography** | ✅ Live | 15 stories | ✅ Complete |
-| **Icon** | ✅ Live | 9 stories | ✅ Complete |
+| **Icon** | ✅ Live | 10 stories | ✅ Complete |
 | **Container** | ✅ Live | 9 stories | ✅ Complete |
 | **Grid** (Row + Col) | ✅ Live | 5 stories | ✅ Complete |
 | **Select** | ✅ Live | 8 stories | ✅ Complete |
 | **Textarea** | ✅ Live | 10 stories | ✅ Complete |
+| **Card** | ✅ Live | 7 stories | ✅ Complete |
+| **Checkbox** | ✅ Live | 11 stories | ✅ Complete |
+| **Modal** | ✅ Live | 8 stories | ✅ Complete |
 
-**Total: 90 documented story variants**
+**Total: 117 documented story variants**
 
 ### 🚧 In Development
 
-- **Forms:** Form, Checkbox, Radio
+- **Forms:** Radio, Form
+- **Surfaces:** Loader
 - **Media:** Image, Video
-- **Surfaces:** Card, Modal, Loader
 - **Feedback:** Alert, Toast, Progress
 
 ---
@@ -196,6 +199,7 @@ src/
   - Clearable (with embedded clear button)
   - Full width
   - Disabled state
+  - `required` support (native validation); the Input renders no visible label, so pair it with a `Label` that has `required` for the visible asterisk
 
 **Usage:**
 ```tsx
@@ -251,6 +255,54 @@ src/
 <Textarea label="Message" name="message" rows={8} required maxLength={500} />
 ```
 
+### Checkbox Component
+
+**Status:** ✅ Live with 11 stories
+
+- **Sizes:** small, medium, large · **Variants:** default, outlined, filled
+- **Features:**
+  - Native `<input type="checkbox">` with a custom visual box; the label wraps the input, so clicking the label toggles it and screen readers announce the pair
+  - Indeterminate state exposed as `aria-checked="mixed"` (for "select some of many" parent checkboxes)
+  - Error state: danger styling plus `aria-invalid`, with an optional `errorMessage` rendered with `role="alert"` and linked via `aria-describedby` (same pattern as Select/Textarea/Input); disabled, required and form value support
+  - SSR-safe auto-generated ids (`useId()` in React and Vue, stable `id` recommended in Twig)
+
+**Usage:**
+```tsx
+<Checkbox label="Accept terms" required name="terms" />
+```
+
+### Card Component
+
+**Status:** ✅ Live with 7 stories
+
+- **Variants:** default (bordered), elevated · **Sizes:** small, medium, large · **Padding:** none, small, medium, large
+- **Features:**
+  - Content grouping surface driven by the same design tokens as every component
+  - Interactive mode renders `role="button"` with `tabindex="0"` and keyboard activation (Enter/Space) — built into the React and Vue adapters, `initCardKeyboard()` for Twig consumers
+  - Use `interactive` only when the whole card performs one action; keep cards with multiple controls non-interactive
+
+**Usage:**
+```tsx
+<Card variant="elevated" padding="large">Card content</Card>
+```
+
+### Modal Component
+
+**Status:** ✅ Live with 8 stories
+
+- **Sizes:** small, medium, large, full · **Positions:** center, top, bottom
+- **Features:**
+  - Dialog semantics: `role="dialog"`, `aria-modal="true"`, title associated via `aria-labelledby` (SSR-safe id, `aria-label` fallback)
+  - Focus management: focus moves into the dialog on open and is restored to the triggering element on close; Tab is contained inside the dialog
+  - Escape and outside-click closing (both optional); page scroll-locked while open
+  - React/Vue: behavior built in · Twig: `initModal()` after rendering
+
+**Usage:**
+```tsx
+<Modal isOpen={open} title="Confirm" onClose={() => setOpen(false)}>Content</Modal>
+```
+
+
 ### Typography Component
 
 **Status:** ✅ Live with 14 variants
@@ -303,6 +355,8 @@ Full versioned history lives in **[CHANGELOG.md](https://github.com/silviacremas
 
 **At a glance:**
 
+- **v0.4.2 (2026-12-10):** Card, Checkbox and Modal live across React/Vue/Twig with full exports; Modal dialog semantics + focus management, Checkbox SSR-safe ids and `errorMessage`, interactive keyboard-operable Cards (Card `bordered`/`outlined` variants removed); stories fully documented with uniform names and working previews; Label required-marker fix; packaging: `dist` committed + guarded `prepare` for direct GitHub installs
+- **v0.4.1 (2026-12-02):** Input `errorMessage` prop (`role="alert"` + `aria-describedby` pattern, SSR-safe ids); Select/Textarea keyboard focus test fixes; theming: white control backgrounds across themes, midnight dark controls with red accent
 - **v0.4.0 (2026-11-30):** Breaking: spacing tokens/utilities renamed to value-based (`--cui-spacing-<px>`, `cui-p-12`, `cui-mt-48`, `cui-px-sm-32`), arbitrary `[Npx]` spacing classes removed, sizing trimmed to value-named classes (`cui-max-w-350`, `cui-w-100`); spacing/sizing utilities now Sass-generated (`utilities/spacing.scss`, `sizing.scss`); fixed Vue Button `iconSize` prop/computed conflict and Input's unregistered `Icon` component
 - **v0.3.4 (2026-11-29):** Select `fullWidth` prop; Select/Textarea styles aligned with Input (per-component tokens, outline-based focus ring, no layout shift on focus); Select arrow now the registry `chevron-down` icon; finer arbitrary sizing steps (10px to 200px, 50px to 1000px)
 - **v0.3.3 (2026-11-28):** Select & Textarea live across React/Vue/Twig (a11y: SSR-safe ids, `aria-label` fallback, `role="alert"` errors, polite char counter; interaction-tested stories); utilities expanded and split into `src/design/utilities/` partials (per-breakpoint spacing/flexbox, arbitrary values `cui-*-[Npx]`, full color-token coverage incl. `cui-fill-*`, borders, sizing, gradients, `cui-text-balance`, `cui-object-cover`, …); Typography `lineHeight`/`textWrap` props + per-variant font-size tokens
@@ -360,17 +414,18 @@ Use the Storybook toolbar's Theme selector to preview components in each of the 
 
 ### Phase 3b - Forms 🚧 In Progress
 - Form
-- Checkbox, Radio
+- Checkbox ✅ live
+- Radio
 
-### Phase 4 - Media
-- Image
-- Video
 
-### Phase 5 - Surfaces
-- Card
-- Modal
+### Phase 4 - Surfaces 🚧 In Progress
+- Card ✅ live
+- Modal ✅ live
 - Loader
 
+### Phase 5 - Media
+- Image
+- Video
 ### Phase 6 - Feedback
 - Alert, Toast
 - Progress
@@ -456,8 +511,8 @@ import "core-ui-library/styles";
 
 ## 📊 Statistics
 
-- **Components:** 9 live, ~11 in development
-- **Total Stories:** 91+ documented
+- **Components:** 12 live, ~8 in development
+- **Total Stories:** 117+ documented
 - **Icon Coverage:** 2,100+ FontAwesome Free icons
 - **Themes:** 5 (default, sage, amber, ocean, midnight)
 - **Frameworks:** 3 (React, Vue, Twig)

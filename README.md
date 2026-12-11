@@ -17,12 +17,12 @@ At work I built and maintained enterprise design systems (Storybook, Twig, TYPO3
 
 ## Current components
 
-Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, and **Textarea** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices. See the [Roadmap](#roadmap) for what's coming next.
+Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, **Textarea**, **Card**, **Checkbox** and **Modal** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices. See the [Roadmap](#roadmap) for what's coming next.
 
 | Component | React | Vue | Twig | Stories | Status | Highlights |
 | --------- | :-----: | :---: | :----: | :-------: | :------: | :--------- |
 | **Button** | ✅ | ✅ | ✅ | ✅ | **Live** | Pill & default shapes, outline & ghost variants, left/right/icon-only icons, active press effect, theme focus rings, loading & disabled states |
-| **Input**  | ✅ | ✅ | ✅ | ✅ | **Live** | Pill & default shapes, clearable search with embedded clear button, left/right icons, error/success validation, theme focus glow, all input types |
+| **Input**  | ✅ | ✅ | ✅ | ✅ | **Live** | Pill & default shapes, clearable search with embedded clear button, left/right icons, error/success validation, native `required` support (pair with a required `Label` for the visible asterisk), theme focus glow, all input types |
 | **Label**  | ✅ | ✅ | ✅ | ✅ | **Live** | Associated form labels, size/weight/color options, required and disabled states, visually hidden accessibility mode |
 | **Typography** | ✅ | ✅ | ✅ | ✅ | **Live** | Display sizes (display1/display2), semantic headings (h1-h6), body text variants, subtitles, captions, text alignment, weights, colors, truncation, custom fonts |
 | **Icon** | ✅ | ✅ | ✅ | ✅ | **Live** | 2,100+ Font Awesome Free icons (solid, regular, brands), all sizes (xs-2xl), all colors, link support, accessibility features. Regular icons use `-regular` suffix (e.g., `envelope-regular`) |
@@ -30,6 +30,9 @@ Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Contain
 | **Grid** (`Row` + `Col`) | ✅ | ✅ | ✅ | ✅ | **Live** | CSS-Grid rows with native gap gutters (`--cui-grid-columns` adjustable), 12-col spans at sm–xxl, offsets, order, row-cols, `auto` auto-fit mode, `alignItems`/`justifyContent`, container-aware `hide`/`hideBelow`/`showBelow` on Col |
 | **Select** | ✅ | ✅ | ✅ | ✅ | **Live** | Native `<select>` with custom arrow (aria-hidden), associated `<label>` or `aria-label` fallback, `value` preselection, disabled options, required marker, error state with `role="alert"` + `aria-describedby`, SSR-safe ids, keyboard focus ring |
 | **Textarea** | ✅ | ✅ | ✅ | ✅ | **Live** | Associated `<label>` or `aria-label` fallback, sizes/variants, required/disabled/read-only, error state with `role="alert"` + `aria-describedby`, `maxLength` counter as polite live region, SSR-safe ids, keyboard focus ring |
+| **Card** | ✅ | ✅ | ✅ | ✅ | **Live** | Content grouping with default (bordered) and elevated (shadow) variants, small/medium/large sizes and padding overrides; interactive mode renders `role="button"` with Enter/Space activation and visible focus |
+| **Checkbox** | ✅ | ✅ | ✅ | ✅ | **Live** | Native input with custom box, label association, indeterminate state exposed as `aria-checked="mixed"`, error state with `aria-invalid` and optional `errorMessage` (`role="alert"` + `aria-describedby`), disabled/required, SSR-safe ids |
+| **Modal** | ✅ | ✅ | ✅ | ✅ | **Live** | `role="dialog"` + `aria-modal` with the title associated via `aria-labelledby`, focus moves in on open and is restored on close, Tab containment, Escape/outside-click close (both optional), scroll lock, four sizes and three positions |
 
 *Note: The other components shown in the roadmap below are currently in local development and have not been committed to Git yet. They are rolling out in upcoming releases.*
 
@@ -258,7 +261,7 @@ touch src/components/Card/Card.types.ts src/components/Card/Card.css
 ```typescript
 // src/components/Card/Card.types.ts
 export type CardSize = 'small' | 'medium' | 'large';
-export type CardVariant = 'default' | 'bordered' | 'elevated';
+export type CardVariant = 'default' | 'elevated';
 
 export interface CardProps {
   size?: CardSize;
@@ -289,7 +292,7 @@ export interface CardArgs {
 .card--medium { padding: var(--cui-spacing-12); }
 .card--large  { padding: var(--cui-spacing-16); }
 
-.card--bordered { border: 1px solid var(--cui-color-border); }
+.card--default { border: 1px solid var(--cui-color-border); }
 .card--elevated {
   box-shadow: var(--cui-shadow-md);
   border: 1px solid var(--cui-color-border-light);
@@ -415,7 +418,6 @@ export default meta;
 type Story = StoryObj<CardArgs>;
 
 export const Default: Story = { args: { content: 'Default Card' } };
-export const Bordered: Story = { args: { variant: 'bordered', content: 'Bordered Card' } };
 export const Elevated: Story = { args: { variant: 'elevated', content: 'Elevated Card' } };
 ```
 
@@ -424,9 +426,9 @@ export const Elevated: Story = { args: { variant: 'elevated', content: 'Elevated
 - [x] **Phase 1 — Foundation ✅ Complete:** Button, Input, Label, Typography, Icon
 - [x] **Phase 2 — Layout ✅ Complete:** Container, Grid (Row + Col)
 - [x] **Phase 3a — Forms ✅ Select & Textarea live:** Select, Textarea
-- [ ] **Phase 3b — Forms 🚧 In progress:** Form, Checkbox, Radio
-- [ ] **Phase 4 — Media:** Image, Video
-- [ ] **Phase 5 — Surfaces:** Card, Modal, Loader
+- [ ] **Phase 3b — Forms 🚧 In progress:** Checkbox ✅ live · Form and Radio remaining
+- [ ] **Phase 4 — Surfaces 🚧 In progress:** Card ✅ live · Modal ✅ live · Loader remaining
+- [ ] **Phase 5 — Media:** Image, Video
 - [ ] **Phase 6 — Feedback:** Alert, Toast, Progress
 
 - **Ongoing — Integration:** use and expand the library in my own projects (starting with my portfolio site)
