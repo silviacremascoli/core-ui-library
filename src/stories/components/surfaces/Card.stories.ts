@@ -7,7 +7,7 @@ import '../../../components/Typography/Typography.css';
 export interface CardArgs {
   content?: string;
   size?: 'small' | 'medium' | 'large';
-  variant?: 'default' | 'elevated';
+  variant?: 'default' | 'elevated' | 'tinted';
   padding?: 'none' | 'small' | 'medium' | 'large';
   interactive?: boolean;
   className?: string;
@@ -58,7 +58,7 @@ const meta: Meta<CardArgs> = {
   argTypes: {
     content: { control: 'text', description: 'Card content (markup is rendered raw; React/Vue use slots/children instead)' },
     size: { control: 'select', options: ['small', 'medium', 'large'], description: 'Card size: small, medium (default), or large' },
-    variant: { control: 'select', options: ['default', 'elevated'], description: 'Visual variant: default (bordered, quiet grouping) or elevated (shadow, stands out)' },
+    variant: { control: 'select', options: ['default', 'elevated', 'tinted'], description: 'Visual variant: default (bordered, quiet grouping), elevated (shadow, stands out) or tinted (borderless, secondary background)' },
     padding: { control: 'select', options: ['none', 'small', 'medium', 'large'], description: 'Inner padding: none, small, medium (default), or large — overrides the size-based padding' },
     interactive: { control: 'boolean', description: 'Adds hover/focus states, pointer cursor, role="button" and tabindex="0" for clickable cards (keyboard-operable: Enter/Space)' },
     className: { control: 'text', description: 'Additional CSS class name(s), e.g. utility classes like m-md' },
@@ -92,6 +92,14 @@ export const Elevated: Story = {
   parameters: {
     docs: {
       description: { story: 'Shadow elevation for surfaces that must stand out from the page (dialogs, highlights, primary panels).' },
+    },
+  },
+};
+export const Tinted: Story = {
+  args: { variant: 'tinted', content: 'This is a tinted card: borderless, on the secondary background color.' },
+  parameters: {
+    docs: {
+      description: { story: 'The `tinted` variant removes the border and paints the card with the secondary background color (`--cui-color-background-secondary`). Use it for quiet, self-evident grouping — e.g. callouts or sections on a page where a border or shadow would add unnecessary weight. For a borderless card that keeps the page background instead, combine the `cui-card--no-border` utility with your own background. Note: in the midnight theme the tinted card uses the theme\'s lighter blue (#353a59, --cui-color-secondary-active) with white text (#fefefe, --cui-color-text) instead — the default secondary background there is darker than the page, so the tint would read as a hole; the pair meets WCAG AA contrast at 10.95:1. Switch the theme in the toolbar to compare.' },
     },
   },
 };

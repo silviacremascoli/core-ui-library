@@ -42,6 +42,22 @@
   box-shadow: var(--cui-shadow-lg);
 }
 
+/* Borderless surface on the secondary background color: for quiet,
+   self-evident grouping (e.g. sections on tinted pages, callout areas)
+   where a border or shadow would add unnecessary weight. */
+.cui-card--tinted {
+  background-color: var(--cui-color-background-secondary);
+  border: none;
+}
+
+/* Midnight theme override: it uses the theme's lighter
+  blue (--cui-color-secondary-active, #353a59) with the theme's white text
+  (--cui-color-text, #fefefe) — a WCAG AA-compliant pair at 10.95:1. */
+.cui-theme--midnight .cui-card--tinted {
+  background-color: var(--cui-color-secondary-active);
+  color: var(--cui-color-text);
+}
+
 /* ===== INTERACTIVE STATE ===== */
 .cui-card--interactive {
   cursor: pointer;

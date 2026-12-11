@@ -2,7 +2,7 @@
 // Used by all framework implementations (React, Vue, Twig)
 
 export type CardSize = 'small' | 'medium' | 'large';
-export type CardVariant = 'default' | 'elevated';
+export type CardVariant = 'default' | 'elevated' | 'tinted';
 export type CardPadding = 'none' | 'small' | 'medium' | 'large';
 
 export interface CardProps {
