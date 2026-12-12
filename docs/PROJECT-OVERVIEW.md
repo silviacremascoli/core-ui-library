@@ -35,13 +35,14 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 | **Textarea** | ✅ Live | 10 stories | ✅ Complete |
 | **Card** | ✅ Live | 8 stories | ✅ Complete |
 | **Checkbox** | ✅ Live | 11 stories | ✅ Complete |
+| **Radio** (+ RadioGroup) | ✅ Live | 15 stories | ✅ Complete |
 | **Modal** | ✅ Live | 8 stories | ✅ Complete |
 
-**Total: 118 documented story variants**
+**Total: 133 documented story variants**
 
 ### 🚧 In Development
 
-- **Forms:** Radio, Form
+- **Forms:** Form
 - **Surfaces:** Loader
 - **Media:** Image, Video
 - **Feedback:** Alert, Toast, Progress
@@ -103,6 +104,7 @@ src/
 │   ├── Input/               # Input.css + Input.types.ts
 │   ├── Label/               # Label.css + Label.types.ts
 │   ├── Modal/               # Modal.css + Modal.types.ts + Modal.behavior.ts
+│   ├── Radio/               # Radio.css + Radio.types.ts
 │   ├── Select/              # Select.css + Select.types.ts + Select.behavior.ts
 │   ├── Textarea/            # Textarea.css + Textarea.types.ts
 │   └── Typography/          # Typography.css + Typography.types.ts
@@ -116,6 +118,7 @@ src/
 │   ├── Input/
 │   ├── Label/
 │   ├── Modal/
+│   ├── Radio/
 │   ├── Select/
 │   ├── Textarea/
 │   └── index.ts
@@ -129,6 +132,7 @@ src/
 │   ├── Input/
 │   ├── Label/
 │   ├── Modal/
+│   ├── Radio/
 │   ├── Select/
 │   ├── Textarea/
 │   └── index.ts
@@ -142,6 +146,7 @@ src/
 │   ├── Input/
 │   ├── Label/
 │   ├── Modal/
+│   ├── Radio/
 │   ├── Select/
 │   ├── Textarea/
 │   └── index.ts
@@ -274,7 +279,7 @@ src/
 
 **Status:** ✅ Live with 11 stories
 
-- **Sizes:** small, medium, large · **Variants:** default, outlined, filled
+- **Sizes:** small, medium, large · **Variants:** default, accent, filled
 - **Features:**
   - Native `<input type="checkbox">` with a custom visual box; the label wraps the input, so clicking the label toggles it and screen readers announce the pair
   - Indeterminate state exposed as `aria-checked="mixed"` (for "select some of many" parent checkboxes)
@@ -284,6 +289,29 @@ src/
 **Usage:**
 ```tsx
 <Checkbox label="Accept terms" required name="terms" />
+```
+
+### Radio Component (Radio + RadioGroup)
+
+**Status:** ✅ Live with 15 stories
+
+- **Sizes:** small, medium, large · **Variants:** default, accent, filled
+- **Features:**
+  - Native `<input type="radio">` with a custom visual circle; the label wraps the input, so clicking the label selects it and screen readers announce the pair
+  - RadioGroup: `role="radiogroup"` with a visible group label referenced via `aria-labelledby`; shared `name` gives native arrow-key navigation and form submission without JavaScript
+  - Error state: danger styling plus `aria-invalid`, with an optional per-radio or group `errorMessage` rendered with `role="alert"` and linked via `aria-describedby` (same pattern as Checkbox/Select/Textarea/Input); the group message is linked to every option so it is announced once, not per radio
+  - Focus ring on keyboard navigation only (`:focus-visible`, consistent with Checkbox and Button); disabled-checked state shares the Checkbox recipe (primary border and dot, secondary fill) in every theme
+  - SSR-safe auto-generated ids (`useId()` in React and Vue, stable `id` recommended in Twig)
+
+**Usage:**
+```tsx
+<RadioGroup
+  label="Dosage form"
+  name="dosage-form"
+  options={[{ value: 'tablet', label: 'Tablet' }, { value: 'capsule', label: 'Capsule' }]}
+  value="tablet"
+  onChange={(value) => console.log(value)}
+/>
 ```
 
 ### Card Component
@@ -370,7 +398,7 @@ Full versioned history lives in **[CHANGELOG.md](https://github.com/silviacremas
 
 **At a glance:**
 
-- **v0.4.2 (2026-12-10):** Card, Checkbox and Modal live across React/Vue/Twig with full exports; Modal dialog semantics + focus management, Checkbox SSR-safe ids and `errorMessage`, interactive keyboard-operable Cards (`bordered`/`outlined` variants removed, `tinted` variant added); stories fully documented with uniform names and working previews; Label required-marker fix; packaging: `dist` committed + guarded `prepare` for direct GitHub installs
+- **v0.4.2 (2026-12-10):** Card, Checkbox, Radio (+ RadioGroup) and Modal live across React/Vue/Twig with full exports; Modal dialog semantics + focus management, Checkbox SSR-safe ids and `errorMessage`, Radio production-ready with full group semantics (`role="radiogroup"`, native arrow-key navigation, group error messages), interactive keyboard-operable Cards (`bordered`/`outlined` variants removed, `tinted` variant added); Checkbox/Radio `outlined` renamed to `accent` with a visible primary border, keyboard-only focus rings (`:focus-visible`), scaled and optically centered marks, unified disabled-checked recipe; Card radius unified across themes; ocean page background tinted (`#f6fafc`); stories fully documented with uniform names and working previews; Label required-marker fix; packaging: `dist` committed + guarded `prepare` for direct GitHub installs
 - **v0.4.1 (2026-12-02):** Input `errorMessage` prop (`role="alert"` + `aria-describedby` pattern, SSR-safe ids); Select/Textarea keyboard focus test fixes; theming: white control backgrounds across themes, midnight dark controls with red accent
 - **v0.4.0 (2026-11-30):** Breaking: spacing tokens/utilities renamed to value-based (`--cui-spacing-<px>`, `cui-p-12`, `cui-mt-48`, `cui-px-sm-32`), arbitrary `[Npx]` spacing classes removed, sizing trimmed to value-named classes (`cui-max-w-350`, `cui-w-100`); spacing/sizing utilities now Sass-generated (`utilities/spacing.scss`, `sizing.scss`); fixed Vue Button `iconSize` prop/computed conflict and Input's unregistered `Icon` component
 - **v0.3.4 (2026-11-29):** Select `fullWidth` prop; Select/Textarea styles aligned with Input (per-component tokens, outline-based focus ring, no layout shift on focus); Select arrow now the registry `chevron-down` icon; finer arbitrary sizing steps (10px to 200px, 50px to 1000px)
@@ -430,7 +458,7 @@ Use the Storybook toolbar's Theme selector to preview components in each of the 
 ### Phase 3b - Forms 🚧 In Progress
 - Form
 - Checkbox ✅ live
-- Radio
+- Radio ✅ live
 
 
 ### Phase 4 - Surfaces 🚧 In Progress
@@ -527,7 +555,7 @@ import "core-ui-library/styles";
 ## 📊 Statistics
 
 - **Components:** 12 live, ~8 in development
-- **Total Stories:** 118+ documented
+- **Total Stories:** 133+ documented
 - **Icon Coverage:** 2,100+ FontAwesome Free icons
 - **Themes:** 5 (default, sage, amber, ocean, midnight)
 - **Frameworks:** 3 (React, Vue, Twig)

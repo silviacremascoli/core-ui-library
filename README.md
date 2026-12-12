@@ -17,7 +17,7 @@ At work I built and maintained enterprise design systems (Storybook, Twig, TYPO3
 
 ## Current components
 
-Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, **Textarea**, **Card**, **Checkbox** and **Modal** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices. See the [Roadmap](#roadmap) for what's coming next.
+Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, **Textarea**, **Card**, **Checkbox**, **Radio** and **Modal** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices. See the [Roadmap](#roadmap) for what's coming next.
 
 | Component | React | Vue | Twig | Stories | Status | Highlights |
 | --------- | :-----: | :---: | :----: | :-------: | :------: | :--------- |
@@ -31,7 +31,8 @@ Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Contain
 | **Select** | ✅ | ✅ | ✅ | ✅ | **Live** | Native `<select>` with custom arrow (aria-hidden), associated `<label>` or `aria-label` fallback, `value` preselection, disabled options, required marker, error state with `role="alert"` + `aria-describedby`, SSR-safe ids, keyboard focus ring |
 | **Textarea** | ✅ | ✅ | ✅ | ✅ | **Live** | Associated `<label>` or `aria-label` fallback, sizes/variants, required/disabled/read-only, error state with `role="alert"` + `aria-describedby`, `maxLength` counter as polite live region, SSR-safe ids, keyboard focus ring |
 | **Card** | ✅ | ✅ | ✅ | ✅ | **Live** | Content grouping with default (bordered), elevated (shadow) and tinted (borderless, secondary background) variants, small/medium/large sizes and padding overrides; interactive mode renders `role="button"` with Enter/Space activation and visible focus |
-| **Checkbox** | ✅ | ✅ | ✅ | ✅ | **Live** | Native input with custom box, label association, indeterminate state exposed as `aria-checked="mixed"`, error state with `aria-invalid` and optional `errorMessage` (`role="alert"` + `aria-describedby`), disabled/required, SSR-safe ids |
+| **Checkbox** | ✅ | ✅ | ✅ | ✅ | **Live** | Native input with custom box, label association, indeterminate state exposed as `aria-checked="mixed"`, error state with `aria-invalid` and optional `errorMessage` (`role="alert"` + `aria-describedby`), sizes and variants (default, accent, filled), disabled/required, marks scaled with the box size, keyboard-only focus ring, SSR-safe ids |
+| **Radio** (+ RadioGroup) | ✅ | ✅ | ✅ | ✅ | **Live** | Native inputs with custom circle; `RadioGroup` renders `role="radiogroup"` with a visible label via `aria-labelledby` and native arrow-key navigation through the shared `name`, group error `errorMessage` (`role="alert"` + `aria-describedby` on every option), sizes/variants, SSR-safe ids |
 | **Modal** | ✅ | ✅ | ✅ | ✅ | **Live** | `role="dialog"` + `aria-modal` with the title associated via `aria-labelledby`, focus moves in on open and is restored on close, Tab containment, Escape/outside-click close (both optional), scroll lock, four sizes and three positions |
 
 *Note: The other components shown in the roadmap below are currently in local development and have not been committed to Git yet. They are rolling out in upcoming releases.*
@@ -244,6 +245,7 @@ src/
 │   ├── Input/   (Input.css, Input.types.ts)
 │   ├── Label/   (Label.css, Label.types.ts)
 │   ├── Modal/   (Modal.css, Modal.types.ts, Modal.behavior.ts)
+│   ├── Radio/   (Radio.css, Radio.types.ts)
 │   ├── Select/  (Select.css, Select.types.ts, Select.behavior.ts)
 │   ├── Textarea/ (Textarea.css, Textarea.types.ts)
 │   └── Typography/ (Typography.css, Typography.types.ts)
@@ -437,7 +439,7 @@ export const Elevated: Story = { args: { variant: 'elevated', content: 'Elevated
 - [x] **Phase 1 — Foundation ✅ Complete:** Button, Input, Label, Typography, Icon
 - [x] **Phase 2 — Layout ✅ Complete:** Container, Grid (Row + Col)
 - [x] **Phase 3a — Forms ✅ Select & Textarea live:** Select, Textarea
-- [ ] **Phase 3b — Forms 🚧 In progress:** Checkbox ✅ live · Form and Radio remaining
+- [ ] **Phase 3b — Forms 🚧 In progress:** Checkbox ✅ live · Radio ✅ live · Form remaining
 - [ ] **Phase 4 — Surfaces 🚧 In progress:** Card ✅ live · Modal ✅ live · Loader remaining
 - [ ] **Phase 5 — Media:** Image, Video
 - [ ] **Phase 6 — Feedback:** Alert, Toast, Progress
