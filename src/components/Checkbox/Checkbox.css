@@ -30,6 +30,7 @@
 
 /* ===== SIZES ===== */
 .cui-checkbox--small {
+  --cui-checkbox-mark-scale: 0.8;
   width: 16px;
   height: 16px;
 }
@@ -40,13 +41,14 @@
 }
 
 .cui-checkbox--large {
+  --cui-checkbox-mark-scale: 1.2;
   width: 24px;
   height: 24px;
 }
 
 /* ===== VARIANTS ===== */
-.cui-checkbox--outlined {
-  border: 2px solid var(--cui-color-border);
+.cui-checkbox--accent {
+  border: 2px solid var(--cui-color-primary-border, var(--cui-color-primary));
   background-color: transparent;
 }
 
@@ -72,11 +74,14 @@
   height: 9px;
   border: solid var(--cui-color-control-mark);
   border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-  margin-top: -2px;
+  transform: rotate(45deg) scale(var(--cui-checkbox-mark-scale, 1));
+  /* The L-shape's visual mass sits bottom-right of its 5x9 box, so the mark
+     is nudged up and left to center the perceived glyph in the checkbox. */
+  margin-top: -3px;
+  margin-left: -1px;
 }
 
-.cui-checkbox-input:focus + .cui-checkbox {
+.cui-checkbox-input:focus-visible + .cui-checkbox {
   outline: var(--cui-focus-ring-width) solid var(--cui-focus-ring-color);
   outline-offset: var(--cui-focus-ring-offset);
 }
@@ -89,7 +94,15 @@
 
 .cui-checkbox-input:disabled:checked + .cui-checkbox {
   background-color: var(--cui-color-secondary);
-  border-color: var(--cui-color-secondary);
+  border-color: var(--cui-color-primary-border, var(--cui-color-primary));
+}
+
+.cui-checkbox-input:disabled:checked + .cui-checkbox::after {
+  border-color: var(--cui-color-primary-border, var(--cui-color-primary));
+}
+
+.cui-theme--midnight .cui-checkbox-input:disabled:checked + .cui-checkbox {
+  background-color: var(--cui-color-secondary-active);
 }
 
 .cui-checkbox--error .cui-checkbox {
@@ -118,7 +131,7 @@
   height: 2px;
   background-color: var(--cui-color-control-mark);
   border: none;
-  transform: none;
+  transform: scale(var(--cui-checkbox-mark-scale, 1));
   margin-top: 0;
 }
 

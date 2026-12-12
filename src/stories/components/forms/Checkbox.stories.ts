@@ -11,7 +11,7 @@ export interface CheckboxArgs {
   error?: boolean;
   errorMessage?: string;
   size?: 'small' | 'medium' | 'large';
-  variant?: 'default' | 'outlined' | 'filled';
+  variant?: 'default' | 'accent' | 'filled';
   id?: string;
   name?: string;
   value?: string;
@@ -31,7 +31,7 @@ const meta: Meta<CheckboxArgs> = {
     error: { control: 'boolean', description: 'Shows the error state (danger styling and aria-invalid="true")' },
     errorMessage: { control: 'text', description: 'Error message shown when `error` is true — rendered with role="alert" and linked to the input via aria-describedby, like Select/Textarea/Input' },
     size: { control: 'select', options: ['small', 'medium', 'large'], description: 'Checkbox size: small, medium (default), or large' },
-    variant: { control: 'select', options: ['default', 'outlined', 'filled'], description: 'Visual variant: default, outlined, or filled' },
+    variant: { control: 'select', options: ['default', 'accent', 'filled'], description: 'Visual variant: default (neutral border, control background), accent (primary border, transparent) or filled (primary border, theme secondary tint)' },
     id: { control: 'text', description: 'Input id; auto-generated (SSR-safe) when omitted — pass a stable value for deterministic markup in Twig' },
     name: { control: 'text', description: 'Name attribute for form submission (group checkboxes share a name)' },
     value: { control: 'text', description: 'Form value for submission' },
@@ -129,10 +129,10 @@ export const Large: Story = {
     },
   },
 };
-export const Outlined: Story = {
-  args: { label: 'Outlined', variant: 'outlined', className: '' },
-  // The preview background equals --cui-color-background, on which the
-  // transparent outlined box is indistinguishable from the default (solid)
+export const Accent: Story = {
+  args: { label: 'Accent', variant: 'accent', className: '' },
+  // The preview background equals --cui-color-background, on which a
+  // transparent box would be hard to judge against the default (solid)
   // box — so the story renders it on a tinted surface, its intended context.
   render: (args) =>
     `<div style="display: inline-block; padding: 16px; background-color: var(--cui-color-background-secondary);">${checkboxTemplate(args)}</div>`,
@@ -140,7 +140,7 @@ export const Outlined: Story = {
     docs: {
       description: {
         story:
-          'The outlined variant has a transparent box, shown here on a tinted surface (`--cui-color-background-secondary`): the surface color shows through the box, whereas the default variant would paint it solid. Use it on colored or tinted surfaces where a solid box would visually interrupt the area; on the plain page background it is indistinguishable from the default variant, because both resolve to the same background color.',
+          'The accent variant has a transparent box with the theme\'s primary border color, so it is distinct from the default variant (neutral border, control background fill) on any surface. Shown here on a tinted surface (`--cui-color-background-secondary`): the surface color shows through the box, whereas the default variant would paint it solid. Use it when the box should feel lighter while staying clearly visible, e.g. on colored or tinted surfaces.',
       },
     },
   },
@@ -149,7 +149,7 @@ export const Filled: Story = {
   args: { label: 'Filled', variant: 'filled' },
   parameters: {
     docs: {
-      description: { story: 'Visual variants only — the `filled` variant tints the whole box with the theme\'s secondary color (golden amber in the amber theme), `outlined` is transparent and `default` uses the control background; the checked state always overrides the fill with the primary color. The checked state is always announced via the native input, never by color or fill alone.' },
+      description: { story: 'Visual variants only — the `filled` variant tints the whole box with the theme\'s secondary color (golden amber in the amber theme), `accent` (primary border) is transparent and `default` uses the control background; the checked state always overrides the fill with the primary color. The checked state is always announced via the native input, never by color or fill alone.' },
     },
   },
 };

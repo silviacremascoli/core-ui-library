@@ -2,7 +2,7 @@
 // Used by all framework implementations (React, Vue, Twig)
 
 export type CheckboxSize = 'small' | 'medium' | 'large';
-export type CheckboxVariant = 'default' | 'outlined' | 'filled';
+export type CheckboxVariant = 'default' | 'accent' | 'filled';
 
 export interface CheckboxProps {
   /** Checkbox label text */
