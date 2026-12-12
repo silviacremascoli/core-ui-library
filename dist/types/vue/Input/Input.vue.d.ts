@@ -187,8 +187,8 @@ declare const __VLS_export: import("vue").DefineComponent<import("vue").ExtractP
     readOnly: boolean;
     required: boolean;
     errorMessage: string;
-    clearable: boolean;
     ariaDescribedBy: string;
+    clearable: boolean;
 }, {}, {
     Icon: import("vue").DefineComponent<import("vue").ExtractPropTypes<{
         icon: {

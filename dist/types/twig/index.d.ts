@@ -10,9 +10,11 @@ export { default as Select, selectTemplate, initSelectKeyboard } from "./Select/
 export { default as Textarea, textareaTemplate } from "./Textarea/index.js";
 export { default as Card, cardTemplate, initCardKeyboard } from "./Card/index.js";
 export { default as Checkbox, checkboxTemplate } from "./Checkbox/index.js";
+export { default as Radio, RadioGroup, radioTemplate, radioGroupTemplate } from "./Radio/index.js";
 export { default as Modal, modalTemplate, initModal } from "./Modal/index.js";
 export type { CardArgs } from "../components/Card/Card.types.js";
 export type { CheckboxArgs } from "../components/Checkbox/Checkbox.types.js";
+export type { RadioArgs, RadioGroupArgs, RadioOption } from "../components/Radio/Radio.types.js";
 export type { ModalArgs } from "../components/Modal/Modal.types.js";
 export type { RowArgs, ColArgs } from "../components/Grid/Grid.types.js";
 export type { IconArgs } from "../components/Icon/Icon.types.js";

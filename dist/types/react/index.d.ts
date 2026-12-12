@@ -2,6 +2,7 @@
 export { Button } from "./Button/index.js";
 export { Card } from "./Card/index.js";
 export { Checkbox } from "./Checkbox/index.js";
+export { Radio, RadioGroup } from "./Radio/index.js";
 export { Modal } from "./Modal/index.js";
 export { Icon } from "./Icon/Icon.js";
 export { Input } from "./Input/index.js";
@@ -18,4 +19,5 @@ export type { SelectProps, SelectOption, SelectSize } from "../components/Select
 export type { TextareaProps, TextareaSize } from "../components/Textarea/Textarea.types.js";
 export type { CardProps, CardSize, CardVariant, CardPadding } from "../components/Card/Card.types.js";
 export type { CheckboxProps } from "../components/Checkbox/Checkbox.types.js";
+export type { RadioProps, RadioArgs, RadioOption, RadioGroupProps, RadioGroupArgs } from "../components/Radio/Radio.types.js";
 export type { ModalProps, ModalSize, ModalPosition } from "../components/Modal/Modal.types.js";
