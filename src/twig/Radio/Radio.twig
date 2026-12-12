@@ -1,0 +1,23 @@
+{# Radio Component - Twig Template #}
+{% set inputId = id|default('cui-radio-' ~ random(100000)) %}
+{% set hasError = error and errorMessage is defined and errorMessage is not empty %}
+{% set errorId = inputId ~ '-error' %}
+{% set describedBy = (ariaDescribedBy|default('') ~ (hasError ? ' ' ~ errorId : ''))|trim %}
+
+<label class="cui-radio-wrapper{% if hasError %} cui-radio-wrapper--has-error{% endif %}{% if error %} cui-radio--error{% endif %}{% if disabled %} cui-radio--disabled{% endif %}{% if className is defined %} {{ className|raw }}{% endif %}">
+  <input
+    id="{{ inputId }}"
+    type="radio"
+    name="{{ name|default('') }}"
+    value="{{ value|default('on') }}"
+    {% if checked %}checked{% endif %}
+    {% if disabled %}disabled{% endif %}
+    {% if required %}required{% endif %}
+    class="cui-radio-input"
+    aria-invalid="{{ error ? 'true' : 'false' }}"
+    {% if describedBy is not empty %}aria-describedby="{{ describedBy }}"{% endif %}
+  />
+  <span class="cui-radio cui-radio--{{ size|default('medium') }} cui-radio--{{ variant|default('default') }}" aria-hidden="true"></span>
+  {% if label is defined %}<span class="cui-radio-label">{{ label }}</span>{% endif %}
+  {% if hasError %}<span id="{{ errorId }}" class="cui-radio-error-message" role="alert">{{ errorMessage }}</span>{% endif %}
+</label>

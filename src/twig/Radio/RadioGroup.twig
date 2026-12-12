@@ -1,0 +1,25 @@
+{# Radio Group Component - Twig Template #}
+{% set orientation = orientation|default('vertical') %}
+{% set hasGroupError = error and errorMessage is defined and errorMessage is not empty %}
+{% set groupLabelId = name|default('group') ~ '-label' %}
+{% set groupErrorId = name|default('group') ~ '-error' %}
+
+<div class="cui-radio-group cui-radio-group--{{ orientation }}{% if hasGroupError %} cui-radio-group--has-error{% endif %}{% if error %} cui-radio-group--error{% endif %}{% if disabled %} cui-radio-group--disabled{% endif %}{% if className is defined %} {{ className|raw }}{% endif %}" role="radiogroup"{% if label is defined %} aria-labelledby="{{ groupLabelId }}"{% endif %}>
+  {% if label is defined %}<span id="{{ groupLabelId }}" class="cui-radio-group__label">{{ label }}</span>{% endif %}
+  {% for option in options|default([]) %}
+    {% include 'Radio.twig' with {
+      label: option.label,
+      checked: value|default('') == option.value,
+      disabled: disabled or option.disabled|default(false),
+      error: error,
+      size: size|default('medium'),
+      variant: variant|default('default'),
+      name: name|default(''),
+      value: option.value,
+      required: required|default(false),
+      ariaDescribedBy: hasGroupError ? groupErrorId : '',
+      className: ''
+    } only %}
+  {% endfor %}
+  {% if hasGroupError %}<span id="{{ groupErrorId }}" class="cui-radio-group__error-message" role="alert">{{ errorMessage }}</span>{% endif %}
+</div>

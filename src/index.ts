@@ -14,6 +14,7 @@ export type * from './components/Select/Select.types';
 export type * from './components/Textarea/Textarea.types';
 export type * from './components/Card/Card.types';
 export type * from './components/Checkbox/Checkbox.types';
+export type * from './components/Radio/Radio.types';
 export type * from './components/Modal/Modal.types';
 
 // Preserve framework-qualified names at the combined package root.
