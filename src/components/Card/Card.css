@@ -4,7 +4,7 @@
 
 .cui-card {
   background-color: var(--cui-color-background);
-  border-radius: var(--cui-border-radius-md);
+  border-radius: var(--cui-card-border-radius, 8px);
   box-sizing: border-box;
   transition: var(--cui-transition-normal);
 }
@@ -74,8 +74,8 @@
 }
 
 /* ===== UTILITY CLASSES ===== */
-.cui-card--rounded-sm { border-radius: var(--cui-border-radius-sm); }
-.cui-card--rounded-lg { border-radius: var(--cui-border-radius-lg); }
+.cui-card--rounded-sm { border-radius: var(--cui-card-border-radius-sm, 4px); }
+.cui-card--rounded-lg { border-radius: var(--cui-card-border-radius-lg, 10px); }
 .cui-card--rounded-full { border-radius: var(--cui-border-radius-full); }
 
 .cui-card--no-border { border: none; }
