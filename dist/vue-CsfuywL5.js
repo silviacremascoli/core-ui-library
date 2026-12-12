@@ -1,7 +1,7 @@
 import { n as e, t } from "./Select.behavior-D9mtSxm0.js";
-import { Fragment as n, computed as r, createBlock as i, createCommentVNode as a, createElementBlock as o, createElementVNode as s, createTextVNode as c, defineComponent as l, mergeProps as u, normalizeClass as d, openBlock as f, ref as p, renderList as m, renderSlot as h, resolveComponent as g, resolveDynamicComponent as _, toDisplayString as v, useId as y, vModelSelect as ee, watch as te, withCtx as b, withDirectives as ne } from "vue";
+import { Fragment as n, Transition as r, computed as i, createBlock as a, createCommentVNode as o, createElementBlock as s, createElementVNode as c, createTextVNode as l, createVNode as u, defineComponent as d, mergeProps as f, nextTick as p, normalizeClass as m, onUnmounted as h, openBlock as g, ref as _, renderList as v, renderSlot as y, resolveComponent as b, resolveDynamicComponent as x, toDisplayString as S, useId as C, vModelSelect as ee, watch as w, withCtx as T, withDirectives as te } from "vue";
 //#region src/vue/Icon/Icon.vue?vue&type=script&lang.ts
-var re = l({
+var ne = d({
 	name: "Icon",
 	props: {
 		icon: {
@@ -56,23 +56,23 @@ var re = l({
 	},
 	setup(t) {
 		return {
-			classNames: r(() => [
+			classNames: i(() => [
 				"cui-icon",
 				`cui-icon--${t.size}`,
 				t.color ? `cui-icon--color-${t.color}` : "",
 				t.asLink ? "cui-icon--link" : "",
 				t.className
 			].filter(Boolean).join(" ")),
-			iconMarkup: r(() => e(t.icon))
+			iconMarkup: i(() => e(t.icon))
 		};
 	}
-}), x = (e, t) => {
+}), E = (e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
-}, ie = ["innerHTML"];
-function ae(e, t, n, r, s, c) {
-	return f(), i(_(e.asLink ? "a" : "span"), u({
+}, re = ["innerHTML"];
+function ie(e, t, n, r, i, c) {
+	return g(), a(x(e.asLink ? "a" : "span"), f({
 		class: e.classNames,
 		href: e.asLink ? e.href : void 0,
 		target: e.asLink ? e.target : void 0,
@@ -85,10 +85,10 @@ function ae(e, t, n, r, s, c) {
 		...e.aria,
 		...e.$attrs
 	}), {
-		default: b(() => [e.iconMarkup ? (f(), o("span", {
+		default: T(() => [e.iconMarkup ? (g(), s("span", {
 			key: 0,
 			innerHTML: e.iconMarkup
-		}, null, 8, ie)) : a("", !0)]),
+		}, null, 8, re)) : o("", !0)]),
 		_: 1
 	}, 16, [
 		"class",
@@ -101,13 +101,13 @@ function ae(e, t, n, r, s, c) {
 		"onClick"
 	]);
 }
-var S = /*#__PURE__*/ x(re, [["render", ae]]), oe = {
+var D = /*#__PURE__*/ E(ne, [["render", ie]]), ae = {
 	small: "xs",
 	medium: "sm",
 	large: "md"
-}, C = l({
+}, oe = d({
 	name: "Button",
-	components: { Icon: S },
+	components: { Icon: D },
 	inheritAttrs: !1,
 	emits: ["click"],
 	props: {
@@ -218,7 +218,7 @@ var S = /*#__PURE__*/ x(re, [["render", ae]]), oe = {
 			return this.unavailable ? -1 : typeof e == "string" || typeof e == "number" ? e : void 0;
 		},
 		resolvedIconSize() {
-			return this.iconSize || oe[this.size] || "md";
+			return this.iconSize || ae[this.size] || "md";
 		},
 		buttonClasses() {
 			return {
@@ -238,33 +238,33 @@ var S = /*#__PURE__*/ x(re, [["render", ae]]), oe = {
 	methods: { onClick(e) {
 		!this.disabled && !this.loading && this.$emit("click", e);
 	} }
-}), w = [
+}), O = [
 	"href",
 	"aria-label",
 	"aria-busy",
 	"aria-disabled",
 	"tabindex"
-], T = {
-	key: 1,
-	class: "cui-btn--icon"
-}, E = { key: 2 }, D = {
-	key: 4,
-	class: "cui-btn--icon"
-}, O = [
-	"type",
-	"disabled",
-	"aria-label",
-	"aria-busy"
 ], k = {
 	key: 1,
 	class: "cui-btn--icon"
 }, A = { key: 2 }, j = {
 	key: 4,
 	class: "cui-btn--icon"
+}, M = [
+	"type",
+	"disabled",
+	"aria-label",
+	"aria-busy"
+], N = {
+	key: 1,
+	class: "cui-btn--icon"
+}, P = { key: 2 }, F = {
+	key: 4,
+	class: "cui-btn--icon"
 };
-function M(e, t, n, r, s, l) {
-	let d = g("Icon");
-	return e.href === void 0 ? (f(), o("button", u({ key: 1 }, e.$attrs, {
+function I(e, t, n, r, i, c) {
+	let u = b("Icon");
+	return e.href === void 0 ? (g(), s("button", f({ key: 1 }, e.$attrs, {
 		type: e.type,
 		class: e.buttonClasses,
 		disabled: e.unavailable,
@@ -272,24 +272,24 @@ function M(e, t, n, r, s, l) {
 		"aria-busy": e.busyState,
 		onClick: t[1] ||= (...t) => e.onClick && e.onClick(...t)
 	}), [
-		e.iconLeft && !e.$slots.iconLeft ? (f(), i(d, {
+		e.iconLeft && !e.$slots.iconLeft ? (g(), a(u, {
 			key: 0,
 			icon: e.iconLeft,
 			size: e.resolvedIconSize,
 			ariaHidden: "",
 			class: "cui-btn--icon"
-		}, null, 8, ["icon", "size"])) : a("", !0),
-		e.$slots.iconLeft ? (f(), o("span", k, [h(e.$slots, "iconLeft")])) : a("", !0),
-		e.iconOnly ? a("", !0) : (f(), o("span", A, [h(e.$slots, "default", {}, () => [c(v(e.label), 1)])])),
-		e.iconRight && !e.$slots.iconRight ? (f(), i(d, {
+		}, null, 8, ["icon", "size"])) : o("", !0),
+		e.$slots.iconLeft ? (g(), s("span", N, [y(e.$slots, "iconLeft")])) : o("", !0),
+		e.iconOnly ? o("", !0) : (g(), s("span", P, [y(e.$slots, "default", {}, () => [l(S(e.label), 1)])])),
+		e.iconRight && !e.$slots.iconRight ? (g(), a(u, {
 			key: 3,
 			icon: e.iconRight,
 			size: e.resolvedIconSize,
 			ariaHidden: "",
 			class: "cui-btn--icon"
-		}, null, 8, ["icon", "size"])) : a("", !0),
-		e.$slots.iconRight ? (f(), o("span", j, [h(e.$slots, "iconRight")])) : a("", !0)
-	], 16, O)) : (f(), o("a", u({ key: 0 }, e.$attrs, {
+		}, null, 8, ["icon", "size"])) : o("", !0),
+		e.$slots.iconRight ? (g(), s("span", F, [y(e.$slots, "iconRight")])) : o("", !0)
+	], 16, M)) : (g(), s("a", f({ key: 0 }, e.$attrs, {
 		href: e.unavailable ? void 0 : e.href,
 		class: e.buttonClasses,
 		"aria-label": e.accessibleLabel,
@@ -298,30 +298,30 @@ function M(e, t, n, r, s, l) {
 		tabindex: e.linkTabindex,
 		onClick: t[0] ||= (...t) => e.onClick && e.onClick(...t)
 	}), [
-		e.iconLeft && !e.$slots.iconLeft ? (f(), i(d, {
+		e.iconLeft && !e.$slots.iconLeft ? (g(), a(u, {
 			key: 0,
 			icon: e.iconLeft,
 			size: e.resolvedIconSize,
 			ariaHidden: "",
 			class: "cui-btn--icon"
-		}, null, 8, ["icon", "size"])) : a("", !0),
-		e.$slots.iconLeft ? (f(), o("span", T, [h(e.$slots, "iconLeft")])) : a("", !0),
-		e.iconOnly ? a("", !0) : (f(), o("span", E, [h(e.$slots, "default", {}, () => [c(v(e.label), 1)])])),
-		e.iconRight && !e.$slots.iconRight ? (f(), i(d, {
+		}, null, 8, ["icon", "size"])) : o("", !0),
+		e.$slots.iconLeft ? (g(), s("span", k, [y(e.$slots, "iconLeft")])) : o("", !0),
+		e.iconOnly ? o("", !0) : (g(), s("span", A, [y(e.$slots, "default", {}, () => [l(S(e.label), 1)])])),
+		e.iconRight && !e.$slots.iconRight ? (g(), a(u, {
 			key: 3,
 			icon: e.iconRight,
 			size: e.resolvedIconSize,
 			ariaHidden: "",
 			class: "cui-btn--icon"
-		}, null, 8, ["icon", "size"])) : a("", !0),
-		e.$slots.iconRight ? (f(), o("span", D, [h(e.$slots, "iconRight")])) : a("", !0)
-	], 16, w));
+		}, null, 8, ["icon", "size"])) : o("", !0),
+		e.$slots.iconRight ? (g(), s("span", j, [y(e.$slots, "iconRight")])) : o("", !0)
+	], 16, O));
 }
 //#endregion
 //#region src/vue/Button/index.ts
-var N = /* @__PURE__ */ x(C, [["render", M]]), P = l({
+var L = /* @__PURE__ */ E(oe, [["render", I]]), R = d({
 	name: "Input",
-	components: { Icon: S },
+	components: { Icon: D },
 	props: {
 		label: {
 			type: String,
@@ -423,7 +423,7 @@ var N = /* @__PURE__ */ x(C, [["render", M]]), P = l({
 		}
 	},
 	setup() {
-		return { generatedId: y() };
+		return { generatedId: C() };
 	},
 	computed: {
 		hasWrapper() {
@@ -470,10 +470,10 @@ var N = /* @__PURE__ */ x(C, [["render", M]]), P = l({
 			this.$emit("clear"), this.$emit("input", "");
 		}
 	}
-}), F = {
+}), z = {
 	key: 0,
 	class: "cui-input--icon-left"
-}, I = [
+}, B = [
 	"id",
 	"type",
 	"aria-label",
@@ -484,10 +484,10 @@ var N = /* @__PURE__ */ x(C, [["render", M]]), P = l({
 	"readonly",
 	"required",
 	"value"
-], L = {
+], V = {
 	key: 2,
 	class: "cui-input--icon-right"
-}, R = [
+}, H = [
 	"id",
 	"type",
 	"aria-label",
@@ -498,19 +498,19 @@ var N = /* @__PURE__ */ x(C, [["render", M]]), P = l({
 	"readonly",
 	"required",
 	"value"
-], z = ["id"];
-function B(e, t, r, c, l, p) {
-	let m = g("Icon");
-	return f(), o(n, null, [e.hasWrapper ? (f(), o("div", {
+], U = ["id"];
+function W(e, t, r, i, l, u) {
+	let d = b("Icon");
+	return g(), s(n, null, [e.hasWrapper ? (g(), s("div", {
 		key: 0,
-		class: d(e.wrapperClasses)
+		class: m(e.wrapperClasses)
 	}, [
-		e.$slots.iconLeft || e.iconLeft ? (f(), o("span", F, [h(e.$slots, "iconLeft", {}, () => [e.iconLeft ? (f(), i(m, {
+		e.$slots.iconLeft || e.iconLeft ? (g(), s("span", z, [y(e.$slots, "iconLeft", {}, () => [e.iconLeft ? (g(), a(d, {
 			key: 0,
 			icon: e.iconLeft,
 			"aria-hidden": !0
-		}, null, 8, ["icon"])) : a("", !0)])])) : a("", !0),
-		s("input", u({
+		}, null, 8, ["icon"])) : o("", !0)])])) : o("", !0),
+		c("input", f({
 			id: e.inputId,
 			type: e.type,
 			class: e.inputClasses,
@@ -523,19 +523,19 @@ function B(e, t, r, c, l, p) {
 			required: e.required,
 			value: e.value,
 			onInput: t[0] ||= (...t) => e.onInput && e.onInput(...t)
-		}, e.$attrs), null, 16, I),
-		e.clearable ? (f(), o("button", {
+		}, e.$attrs), null, 16, B),
+		e.clearable ? (g(), s("button", {
 			key: 1,
 			type: "button",
 			class: "cui-input__clear-btn",
 			"aria-label": "Clear search input",
 			onClick: t[1] ||= (...t) => e.onClear && e.onClear(...t)
-		}, " ✕ ")) : e.$slots.iconRight || e.iconRight ? (f(), o("span", L, [h(e.$slots, "iconRight", {}, () => [e.iconRight ? (f(), i(m, {
+		}, " ✕ ")) : e.$slots.iconRight || e.iconRight ? (g(), s("span", V, [y(e.$slots, "iconRight", {}, () => [e.iconRight ? (g(), a(d, {
 			key: 0,
 			icon: e.iconRight,
 			"aria-hidden": !0
-		}, null, 8, ["icon"])) : a("", !0)])])) : a("", !0)
-	], 2)) : (f(), o("input", u({
+		}, null, 8, ["icon"])) : o("", !0)])])) : o("", !0)
+	], 2)) : (g(), s("input", f({
 		key: 1,
 		id: e.inputId,
 		type: e.type,
@@ -549,16 +549,16 @@ function B(e, t, r, c, l, p) {
 		required: e.required,
 		value: e.value,
 		onInput: t[2] ||= (...t) => e.onInput && e.onInput(...t)
-	}, e.$attrs), null, 16, R)), e.hasError ? (f(), o("span", {
+	}, e.$attrs), null, 16, H)), e.hasError ? (g(), s("span", {
 		key: 2,
 		id: e.errorId,
 		class: "cui-input-error-message",
 		role: "alert"
-	}, v(e.errorMessage), 9, z)) : a("", !0)], 64);
+	}, S(e.errorMessage), 9, U)) : o("", !0)], 64);
 }
 //#endregion
 //#region src/vue/Input/index.ts
-var V = /* @__PURE__ */ x(P, [["render", B]]), H = l({
+var G = /* @__PURE__ */ E(R, [["render", W]]), K = d({
 	name: "Label",
 	props: {
 		content: {
@@ -599,7 +599,7 @@ var V = /* @__PURE__ */ x(P, [["render", B]]), H = l({
 		}
 	},
 	setup(e) {
-		return { classNames: r(() => [
+		return { classNames: i(() => [
 			"cui-label",
 			`cui-label--${e.size}`,
 			e.weight ? `cui-label--weight-${e.weight}` : "",
@@ -610,19 +610,19 @@ var V = /* @__PURE__ */ x(P, [["render", B]]), H = l({
 			e.className
 		].filter(Boolean).join(" ")) };
 	}
-}), U = ["for"], W = {
+}), q = ["for"], se = {
 	key: 0,
 	"aria-hidden": "true"
 };
-function G(e, t, n, r, i, s) {
-	return f(), o("label", u({
+function ce(e, t, n, r, i, a) {
+	return g(), s("label", f({
 		for: e.htmlFor,
 		class: e.classNames
-	}, e.$attrs), [h(e.$slots, "default", {}, () => [c(v(e.content), 1)]), e.required && !e.content.includes("*") ? (f(), o("span", W, "*")) : a("", !0)], 16, U);
+	}, e.$attrs), [y(e.$slots, "default", {}, () => [l(S(e.content), 1)]), e.required && !e.content.includes("*") ? (g(), s("span", se, "*")) : o("", !0)], 16, q);
 }
 //#endregion
 //#region src/vue/Label/index.ts
-var K = /* @__PURE__ */ x(H, [["render", G]]), q = l({
+var le = /* @__PURE__ */ E(K, [["render", ce]]), ue = d({
 	name: "Typography",
 	props: {
 		content: {
@@ -675,12 +675,12 @@ var K = /* @__PURE__ */ x(H, [["render", G]]), q = l({
 		}
 	},
 	setup(e) {
-		let t = r(() => e.variant || se(e.tag) || "body1"), n = r(() => e.tag || ce(t.value)), i = r(() => {
+		let t = i(() => e.variant || de(e.tag) || "body1"), n = i(() => e.tag || fe(t.value)), r = i(() => {
 			if (e.fontFamily) return e.fontFamily === "text" ? { fontFamily: "var(--cui-font-family)" } : e.fontFamily === "heading" ? { fontFamily: "var(--cui-font-family-heading, var(--cui-font-family))" } : { fontFamily: e.fontFamily };
 		});
 		return {
 			computedTag: n,
-			classNames: r(() => [
+			classNames: i(() => [
 				"cui-typography",
 				`cui-typography--${t.value}`,
 				e.align ? `cui-typography--align-${e.align}` : "",
@@ -692,11 +692,11 @@ var K = /* @__PURE__ */ x(H, [["render", G]]), q = l({
 				e.noWrap ? "cui-typography--no-wrap" : "",
 				e.className
 			].filter(Boolean).join(" ")),
-			fontFamilyStyle: i
+			fontFamilyStyle: r
 		};
 	}
 });
-function se(e) {
+function de(e) {
 	switch (e) {
 		case "h1": return "h1";
 		case "h2": return "h2";
@@ -707,7 +707,7 @@ function se(e) {
 		default: return "";
 	}
 }
-function ce(e) {
+function fe(e) {
 	switch (e) {
 		case "display1":
 		case "display2":
@@ -726,18 +726,18 @@ function ce(e) {
 }
 //#endregion
 //#region src/vue/Typography/Typography.vue
-function le(e, t, n, r, a, o) {
-	return f(), i(_(e.computedTag), u({
+function pe(e, t, n, r, i, o) {
+	return g(), a(x(e.computedTag), f({
 		class: e.classNames,
 		style: e.fontFamilyStyle
 	}, e.$attrs), {
-		default: b(() => [h(e.$slots, "default", {}, () => [c(v(e.content), 1)])]),
+		default: T(() => [y(e.$slots, "default", {}, () => [l(S(e.content), 1)])]),
 		_: 3
 	}, 16, ["class", "style"]);
 }
 //#endregion
 //#region src/vue/Typography/index.ts
-var ue = /* @__PURE__ */ x(q, [["render", le]]), de = l({
+var me = /* @__PURE__ */ E(ue, [["render", pe]]), he = d({
 	name: "Container",
 	props: {
 		content: {
@@ -774,7 +774,7 @@ var ue = /* @__PURE__ */ x(q, [["render", le]]), de = l({
 		}
 	},
 	setup(e) {
-		return { classNames: r(() => [
+		return { classNames: i(() => [
 			"cui-container",
 			`cui-container--${e.size}`,
 			e.align === "center" ? "" : `cui-container--align-${e.align}`,
@@ -787,15 +787,15 @@ var ue = /* @__PURE__ */ x(q, [["render", le]]), de = l({
 });
 //#endregion
 //#region src/vue/Container/Container.vue
-function fe(e, t, n, r, a, o) {
-	return f(), i(_(e.as), u({ class: e.classNames }, e.$attrs), {
-		default: b(() => [h(e.$slots, "default", {}, () => [c(v(e.content), 1)])]),
+function ge(e, t, n, r, i, o) {
+	return g(), a(x(e.as), f({ class: e.classNames }, e.$attrs), {
+		default: T(() => [y(e.$slots, "default", {}, () => [l(S(e.content), 1)])]),
 		_: 3
 	}, 16, ["class"]);
 }
 //#endregion
 //#region src/vue/Container/index.ts
-var pe = /* @__PURE__ */ x(de, [["render", fe]]), me = l({
+var _e = /* @__PURE__ */ E(he, [["render", ge]]), ve = d({
 	name: "Row",
 	props: {
 		cols: {
@@ -916,7 +916,7 @@ var pe = /* @__PURE__ */ x(de, [["render", fe]]), me = l({
 		}
 	},
 	setup(e) {
-		return { classNames: r(() => {
+		return { classNames: i(() => {
 			let t = ["cui-row"];
 			return e.cols && t.push(`cui-row--cols-${e.cols}`), e.colsSm && t.push(`cui-row--cols-sm-${e.colsSm}`), e.colsMd && t.push(`cui-row--cols-md-${e.colsMd}`), e.colsLg && t.push(`cui-row--cols-lg-${e.colsLg}`), e.colsXl && t.push(`cui-row--cols-xl-${e.colsXl}`), e.colsXxl && t.push(`cui-row--cols-xxl-${e.colsXxl}`), e.g && t.push(`cui-row--g-${e.g}`), e.gSm && t.push(`cui-row--g-sm-${e.gSm}`), e.gMd && t.push(`cui-row--g-md-${e.gMd}`), e.gLg && t.push(`cui-row--g-lg-${e.gLg}`), e.gXl && t.push(`cui-row--g-xl-${e.gXl}`), e.gXxl && t.push(`cui-row--g-xxl-${e.gXxl}`), e.gx && t.push(`cui-row--gx-${e.gx}`), e.gxSm && t.push(`cui-row--gx-sm-${e.gxSm}`), e.gxMd && t.push(`cui-row--gx-md-${e.gxMd}`), e.gxLg && t.push(`cui-row--gx-lg-${e.gxLg}`), e.gxXl && t.push(`cui-row--gx-xl-${e.gxXl}`), e.gxXxl && t.push(`cui-row--gx-xxl-${e.gxXxl}`), e.gy && t.push(`cui-row--gy-${e.gy}`), e.gySm && t.push(`cui-row--gy-sm-${e.gySm}`), e.gyMd && t.push(`cui-row--gy-md-${e.gyMd}`), e.gyLg && t.push(`cui-row--gy-lg-${e.gyLg}`), e.gyXl && t.push(`cui-row--gy-xl-${e.gyXl}`), e.gyXxl && t.push(`cui-row--gy-xxl-${e.gyXxl}`), e.alignItems && t.push(`cui-row--align-items-${e.alignItems}`), e.justifyContent && t.push(`cui-row--justify-content-${e.justifyContent}`), e.auto && t.push("cui-row--auto"), e.className && t.push(e.className), t.join(" ");
 		}) };
@@ -924,13 +924,13 @@ var pe = /* @__PURE__ */ x(de, [["render", fe]]), me = l({
 });
 //#endregion
 //#region src/vue/Grid/Row.vue
-function he(e, t, n, r, a, o) {
-	return f(), i(_(e.as), u({ class: e.classNames }, e.$attrs), {
-		default: b(() => [h(e.$slots, "default")]),
+function ye(e, t, n, r, i, o) {
+	return g(), a(x(e.as), f({ class: e.classNames }, e.$attrs), {
+		default: T(() => [y(e.$slots, "default")]),
 		_: 3
 	}, 16, ["class"]);
 }
-var ge = /*#__PURE__*/ x(me, [["render", he]]);
+var be = /*#__PURE__*/ E(ve, [["render", ye]]);
 //#endregion
 //#region src/vue/Grid/Col.vue?vue&type=script&lang.ts
 function J(e) {
@@ -948,7 +948,7 @@ function Z(e, t) {
 function Q(e, t) {
 	return t == null ? "" : `cui-col--order-${e ? e + "-" : ""}${t}`;
 }
-var _e = l({
+var xe = d({
 	name: "Col",
 	props: {
 		span: {
@@ -1057,7 +1057,7 @@ var _e = l({
 		}
 	},
 	setup(e) {
-		return { classNames: r(() => {
+		return { classNames: i(() => {
 			let t = ["cui-col"], n = X("cui-col", e.span);
 			n && t.push(n);
 			let r = X("cui-col-sm", e.sm);
@@ -1099,13 +1099,13 @@ var _e = l({
 });
 //#endregion
 //#region src/vue/Grid/Col.vue
-function ve(e, t, n, r, a, o) {
-	return f(), i(_(e.as), u({ class: e.classNames }, e.$attrs), {
-		default: b(() => [h(e.$slots, "default")]),
+function Se(e, t, n, r, i, o) {
+	return g(), a(x(e.as), f({ class: e.classNames }, e.$attrs), {
+		default: T(() => [y(e.$slots, "default")]),
 		_: 3
 	}, 16, ["class"]);
 }
-var ye = /*#__PURE__*/ x(_e, [["render", ve]]), be = l({
+var Ce = /*#__PURE__*/ E(xe, [["render", Se]]), we = d({
 	name: "Select",
 	props: {
 		options: {
@@ -1175,37 +1175,37 @@ var ye = /*#__PURE__*/ x(_e, [["render", ve]]), be = l({
 		"focus",
 		"blur"
 	],
-	setup(n, { emit: i }) {
-		let a = y(), o = r(() => n.id || `cui-select-${a}`), s = r(() => `${o.value}-error`);
+	setup(n, { emit: r }) {
+		let a = C(), o = i(() => n.id || `cui-select-${a}`), s = i(() => `${o.value}-error`);
 		return {
 			selectId: o,
 			errorId: s,
-			selected: r({
+			selected: i({
 				get: () => n.modelValue,
-				set: (e) => i("update:modelValue", e)
+				set: (e) => r("update:modelValue", e)
 			}),
-			describedBy: r(() => [n.ariaDescribedBy, n.error && n.errorMessage ? s.value : ""].filter(Boolean).join(" ") || void 0),
-			classNames: r(() => [
+			describedBy: i(() => [n.ariaDescribedBy, n.error && n.errorMessage ? s.value : ""].filter(Boolean).join(" ") || void 0),
+			classNames: i(() => [
 				"cui-select",
 				`cui-select--${n.size}`,
 				n.error ? "cui-select--error" : "",
 				n.className
 			].filter(Boolean).join(" ")),
-			wrapperClass: r(() => ["cui-select-wrapper", n.fullWidth ? "cui-select-wrapper--full-width" : ""].filter(Boolean).join(" ")),
+			wrapperClass: i(() => ["cui-select-wrapper", n.fullWidth ? "cui-select-wrapper--full-width" : ""].filter(Boolean).join(" ")),
 			arrowMarkup: e("chevron-down") ?? "",
 			handleChange: (e) => {
 				let t = e.target;
-				i("change", t.value, e);
+				r("change", t.value, e);
 			},
 			handleKeydown: (e) => {
 				t(e);
 			}
 		};
 	}
-}), xe = ["for"], Se = {
+}), Te = ["for"], Ee = {
 	key: 0,
 	"aria-hidden": "true"
-}, Ce = { class: "cui-select-control" }, we = [
+}, De = { class: "cui-select-control" }, Oe = [
 	"id",
 	"name",
 	"disabled",
@@ -1213,19 +1213,19 @@ var ye = /*#__PURE__*/ x(_e, [["render", ve]]), be = l({
 	"aria-label",
 	"aria-invalid",
 	"aria-describedby"
-], Te = {
+], ke = {
 	value: "",
 	disabled: "",
 	hidden: ""
-}, Ee = ["value", "disabled"], De = ["innerHTML"], $ = ["id"];
-function Oe(e, t, r, i, l, p) {
-	return f(), o("div", { class: d(e.wrapperClass) }, [
-		e.label ? (f(), o("label", {
+}, Ae = ["value", "disabled"], je = ["innerHTML"], Me = ["id"];
+function Ne(e, t, r, i, a, u) {
+	return g(), s("div", { class: m(e.wrapperClass) }, [
+		e.label ? (g(), s("label", {
 			key: 0,
 			for: e.selectId,
 			class: "cui-select-label"
-		}, [c(v(e.label) + " ", 1), e.required ? (f(), o("span", Se, "*")) : a("", !0)], 8, xe)) : a("", !0),
-		s("div", Ce, [ne(s("select", u({
+		}, [l(S(e.label) + " ", 1), e.required ? (g(), s("span", Ee, "*")) : o("", !0)], 8, Te)) : o("", !0),
+		c("div", De, [te(c("select", f({
 			id: e.selectId,
 			name: e.name || void 0,
 			class: e.classNames,
@@ -1239,26 +1239,26 @@ function Oe(e, t, r, i, l, p) {
 			onKeydown: t[2] ||= (...t) => e.handleKeydown && e.handleKeydown(...t),
 			onFocus: t[3] ||= (t) => e.$emit("focus", t),
 			onBlur: t[4] ||= (t) => e.$emit("blur", t)
-		}, e.$attrs), [s("option", Te, v(e.placeholder), 1), (f(!0), o(n, null, m(e.options, (e) => (f(), o("option", {
+		}, e.$attrs), [c("option", ke, S(e.placeholder), 1), (g(!0), s(n, null, v(e.options, (e) => (g(), s("option", {
 			key: e.value,
 			value: e.value,
 			disabled: e.disabled
-		}, v(e.label), 9, Ee))), 128))], 16, we), [[ee, e.selected]]), s("div", {
+		}, S(e.label), 9, Ae))), 128))], 16, Oe), [[ee, e.selected]]), c("div", {
 			class: "cui-select-arrow",
 			"aria-hidden": "true",
 			innerHTML: e.arrowMarkup
-		}, null, 8, De)]),
-		e.error && e.errorMessage ? (f(), o("span", {
+		}, null, 8, je)]),
+		e.error && e.errorMessage ? (g(), s("span", {
 			key: 1,
 			id: e.errorId,
 			class: "cui-select-error-message",
 			role: "alert"
-		}, v(e.errorMessage), 9, $)) : a("", !0)
+		}, S(e.errorMessage), 9, Me)) : o("", !0)
 	], 2);
 }
 //#endregion
 //#region src/vue/Select/index.ts
-var ke = /* @__PURE__ */ x(be, [["render", Oe]]), Ae = l({
+var Pe = /* @__PURE__ */ E(we, [["render", Ne]]), Fe = d({
 	name: "Textarea",
 	props: {
 		modelValue: {
@@ -1341,17 +1341,17 @@ var ke = /* @__PURE__ */ x(be, [["render", Oe]]), Ae = l({
 		"blur"
 	],
 	setup(e, { emit: t }) {
-		let n = y(), i = r(() => e.id || `cui-textarea-${n}`), a = p(e.modelValue.length), o = r(() => [e.ariaDescribedBy, e.error && e.errorMessage ? `${i.value}-error` : ""].filter(Boolean).join(" ") || void 0), s = r(() => [
+		let n = C(), r = i(() => e.id || `cui-textarea-${n}`), a = _(e.modelValue.length), o = i(() => [e.ariaDescribedBy, e.error && e.errorMessage ? `${r.value}-error` : ""].filter(Boolean).join(" ") || void 0), s = i(() => [
 			"cui-textarea",
 			`cui-textarea--${e.size}`,
 			e.error ? "cui-textarea--error" : "",
 			e.readOnly ? "cui-textarea--read-only" : "",
 			e.className
 		].filter(Boolean).join(" "));
-		return te(() => e.modelValue, (e) => {
+		return w(() => e.modelValue, (e) => {
 			a.value = e.length;
 		}), {
-			textareaId: i,
+			textareaId: r,
 			describedBy: o,
 			classNames: s,
 			characterCount: a,
@@ -1361,10 +1361,10 @@ var ke = /* @__PURE__ */ x(be, [["render", Oe]]), Ae = l({
 			}
 		};
 	}
-}), je = { class: "cui-textarea-wrapper" }, Me = ["for"], Ne = {
+}), Ie = { class: "cui-textarea-wrapper" }, Le = ["for"], Re = {
 	key: 0,
 	"aria-hidden": "true"
-}, Pe = [
+}, ze = [
 	"id",
 	"name",
 	"value",
@@ -1379,15 +1379,15 @@ var ke = /* @__PURE__ */ x(be, [["render", Oe]]), Ae = l({
 	"aria-label",
 	"aria-invalid",
 	"aria-describedby"
-], Fe = ["id"];
-function Ie(e, t, n, r, i, l) {
-	return f(), o("div", je, [
-		e.label ? (f(), o("label", {
+], Be = ["id"];
+function Ve(e, t, n, r, i, a) {
+	return g(), s("div", Ie, [
+		e.label ? (g(), s("label", {
 			key: 0,
 			for: e.textareaId,
 			class: "cui-textarea-label"
-		}, [c(v(e.label) + " ", 1), e.required ? (f(), o("span", Ne, "*")) : a("", !0)], 8, Me)) : a("", !0),
-		s("textarea", u({
+		}, [l(S(e.label) + " ", 1), e.required ? (g(), s("span", Re, "*")) : o("", !0)], 8, Le)) : o("", !0),
+		c("textarea", f({
 			id: e.textareaId,
 			name: e.name || void 0,
 			class: e.classNames,
@@ -1406,23 +1406,338 @@ function Ie(e, t, n, r, i, l) {
 			onInput: t[0] ||= (...t) => e.handleInput && e.handleInput(...t),
 			onFocus: t[1] ||= (t) => e.$emit("focus", t),
 			onBlur: t[2] ||= (t) => e.$emit("blur", t)
-		}, e.$attrs), null, 16, Pe),
-		e.error && e.errorMessage ? (f(), o("span", {
+		}, e.$attrs), null, 16, ze),
+		e.error && e.errorMessage ? (g(), s("span", {
 			key: 1,
 			id: e.textareaId + "-error",
 			class: "cui-textarea-error-message",
 			role: "alert"
-		}, v(e.errorMessage), 9, Fe)) : a("", !0),
-		e.maxLength ? (f(), o("div", {
+		}, S(e.errorMessage), 9, Be)) : o("", !0),
+		e.maxLength ? (g(), s("div", {
 			key: 2,
-			class: d(["cui-textarea-counter", { "cui-textarea-counter--error": e.characterCount > e.maxLength }]),
+			class: m(["cui-textarea-counter", { "cui-textarea-counter--error": e.characterCount > e.maxLength }]),
 			role: "status",
 			"aria-live": "polite"
-		}, v(e.characterCount) + "/" + v(e.maxLength), 3)) : a("", !0)
+		}, S(e.characterCount) + "/" + S(e.maxLength), 3)) : o("", !0)
 	]);
 }
 //#endregion
 //#region src/vue/Textarea/index.ts
-var Le = /* @__PURE__ */ x(Ae, [["render", Ie]]);
+var He = /* @__PURE__ */ E(Fe, [["render", Ve]]), Ue = d({
+	name: "Card",
+	props: {
+		content: {
+			type: String,
+			default: ""
+		},
+		size: {
+			type: String,
+			default: "medium"
+		},
+		variant: {
+			type: String,
+			default: "default"
+		},
+		padding: {
+			type: String,
+			default: ""
+		},
+		interactive: {
+			type: Boolean,
+			default: !1
+		},
+		className: {
+			type: String,
+			default: ""
+		},
+		onClick: {
+			type: Function,
+			default: void 0
+		}
+	},
+	setup(e) {
+		return {
+			classNames: i(() => [
+				"cui-card",
+				`cui-card--${e.variant}`,
+				e.padding ? `cui-card--padding-${e.padding}` : `cui-card--${e.size}`,
+				e.interactive ? "cui-card--interactive" : "",
+				e.className
+			].filter(Boolean).join(" ")),
+			handleKeyDown: (t) => {
+				e.interactive && e.onClick && (t.key === "Enter" || t.key === " ") && (t.preventDefault(), e.onClick(t));
+			}
+		};
+	}
+}), We = ["role", "tabindex"];
+function Ge(e, t, n, r, i, a) {
+	return g(), s("div", f({
+		class: e.classNames,
+		onClick: t[0] ||= (...t) => e.onClick && e.onClick(...t),
+		onKeydown: t[1] ||= (...t) => e.handleKeyDown && e.handleKeyDown(...t),
+		role: e.interactive ? "button" : void 0,
+		tabindex: e.interactive ? 0 : void 0
+	}, e.$attrs), [y(e.$slots, "default", {}, () => [l(S(e.content), 1)])], 16, We);
+}
 //#endregion
-export { pe as a, V as c, ge as i, N as l, ke as n, ue as o, ye as r, K as s, Le as t, S as u };
+//#region src/vue/Card/index.ts
+var Ke = /* @__PURE__ */ E(Ue, [["render", Ge]]), qe = d({
+	name: "Checkbox",
+	props: {
+		label: {
+			type: String,
+			default: ""
+		},
+		modelValue: {
+			type: Boolean,
+			default: !1
+		},
+		disabled: {
+			type: Boolean,
+			default: !1
+		},
+		error: {
+			type: Boolean,
+			default: !1
+		},
+		errorMessage: {
+			type: String,
+			default: ""
+		},
+		size: {
+			type: String,
+			default: "medium"
+		},
+		variant: {
+			type: String,
+			default: "default"
+		},
+		id: {
+			type: String,
+			default: ""
+		},
+		name: {
+			type: String,
+			default: ""
+		},
+		value: {
+			type: String,
+			default: ""
+		},
+		required: {
+			type: Boolean,
+			default: !1
+		},
+		indeterminate: {
+			type: Boolean,
+			default: !1
+		},
+		className: {
+			type: String,
+			default: ""
+		}
+	},
+	emits: ["update:modelValue", "change"],
+	setup(e, { emit: t, attrs: n }) {
+		let r = _(null), a = C(), o = i(() => e.id || `cui-checkbox-${a}`), s = i(() => `${o.value}-error`), c = i(() => !!(e.error && e.errorMessage)), l = i(() => [n["aria-describedby"] ?? "", c.value ? s.value : ""].filter(Boolean).join(" ") || void 0);
+		return w(() => e.indeterminate, (e) => {
+			r.value && (r.value.indeterminate = e);
+		}, { immediate: !0 }), {
+			checkboxRef: r,
+			inputId: o,
+			errorId: s,
+			hasError: c,
+			describedBy: l,
+			wrapperClasses: i(() => [
+				"cui-checkbox-wrapper",
+				c.value ? "cui-checkbox-wrapper--has-error" : "",
+				e.error ? "cui-checkbox--error" : "",
+				e.disabled ? "cui-checkbox--disabled" : "",
+				e.className
+			].filter(Boolean).join(" ")),
+			handleChange: (n) => {
+				n.target;
+				let r = !e.modelValue || e.indeterminate;
+				t("update:modelValue", r), t("change", r, n);
+			}
+		};
+	}
+}), Je = [
+	"id",
+	"name",
+	"value",
+	"checked",
+	"disabled",
+	"required",
+	"aria-invalid",
+	"aria-checked",
+	"aria-describedby"
+], $ = {
+	key: 0,
+	class: "cui-checkbox-label"
+}, Ye = ["id"];
+function Xe(e, t, n, r, i, a) {
+	return g(), s("label", { class: m(e.wrapperClasses) }, [
+		c("input", f({
+			ref: "checkboxRef",
+			id: e.inputId,
+			type: "checkbox",
+			name: e.name,
+			value: e.value,
+			checked: e.modelValue,
+			disabled: e.disabled,
+			required: e.required,
+			onChange: t[0] ||= (...t) => e.handleChange && e.handleChange(...t),
+			class: "cui-checkbox-input",
+			"aria-invalid": e.error,
+			"aria-checked": e.indeterminate ? "mixed" : e.modelValue
+		}, e.$attrs, { "aria-describedby": e.describedBy }), null, 16, Je),
+		c("span", {
+			class: m(`cui-checkbox cui-checkbox--${e.size} cui-checkbox--${e.variant}`),
+			"aria-hidden": "true"
+		}, null, 2),
+		e.label ? (g(), s("span", $, S(e.label), 1)) : o("", !0),
+		e.hasError ? (g(), s("span", {
+			key: 1,
+			id: e.errorId,
+			class: "cui-checkbox-error-message",
+			role: "alert"
+		}, S(e.errorMessage), 9, Ye)) : o("", !0)
+	], 2);
+}
+//#endregion
+//#region src/vue/Checkbox/index.ts
+var Ze = /* @__PURE__ */ E(qe, [["render", Xe]]), Qe = "button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", $e = d({
+	name: "Modal",
+	props: {
+		content: {
+			type: String,
+			default: ""
+		},
+		isOpen: {
+			type: Boolean,
+			default: !1
+		},
+		title: {
+			type: String,
+			default: ""
+		},
+		size: {
+			type: String,
+			default: "medium"
+		},
+		position: {
+			type: String,
+			default: "center"
+		},
+		closeOnOutsideClick: {
+			type: Boolean,
+			default: !0
+		},
+		closeOnEscape: {
+			type: Boolean,
+			default: !0
+		},
+		showCloseButton: {
+			type: Boolean,
+			default: !0
+		},
+		className: {
+			type: String,
+			default: ""
+		},
+		overlayClassName: {
+			type: String,
+			default: ""
+		}
+	},
+	emits: ["close", "open"],
+	setup(e, { emit: t }) {
+		let n = _(null), r = _(null), a = `cui-modal-title-${C()}`, o = i(() => [
+			"cui-modal-overlay",
+			"cui-modal-overlay--visible",
+			`cui-modal-overlay--position-${e.position}`,
+			e.overlayClassName
+		].filter(Boolean).join(" ")), s = i(() => [
+			"cui-modal",
+			`cui-modal--${e.size}`,
+			e.className
+		].filter(Boolean).join(" ")), c = () => t("close");
+		return w(() => e.isOpen, (e) => {
+			e ? (r.value = document.activeElement, document.body.style.overflow = "hidden", p(() => {
+				n.value?.focus();
+			})) : (document.body.style.overflow = "", r.value?.focus(), r.value = null);
+		}, { immediate: !0 }), h(() => {
+			document.body.style.overflow = "", r.value?.focus();
+		}), {
+			modalRef: n,
+			titleId: a,
+			overlayClasses: o,
+			modalClasses: s,
+			handleOutsideClick: (t) => {
+				e.closeOnOutsideClick && e.isOpen && n.value && !n.value.contains(t.target) && c();
+			},
+			handleKeyDown: (t) => {
+				if (e.closeOnEscape && e.isOpen && t.key === "Escape") {
+					t.preventDefault(), c();
+					return;
+				}
+				if (t.key !== "Tab") return;
+				let r = Array.from(n.value?.querySelectorAll(Qe) ?? []);
+				if (r.length === 0) {
+					t.preventDefault(), n.value?.focus();
+					return;
+				}
+				let i = r[0], a = r[r.length - 1];
+				t.shiftKey && document.activeElement === i ? (t.preventDefault(), a.focus()) : !t.shiftKey && document.activeElement === a && (t.preventDefault(), i.focus());
+			},
+			onModalOpen: () => {
+				t("open");
+			},
+			onClose: c
+		};
+	}
+}), et = ["aria-labelledby", "aria-label"], tt = {
+	key: 0,
+	class: "cui-modal-header"
+}, nt = ["id"], rt = { class: "cui-modal-body" };
+function it(e, t, n, i, d, f) {
+	return g(), a(r, {
+		name: "cui-modal-fade",
+		onAfterEnter: e.onModalOpen
+	}, {
+		default: T(() => [e.isOpen ? (g(), s("div", {
+			key: 0,
+			class: m(e.overlayClasses),
+			onMousedown: t[2] ||= (...t) => e.handleOutsideClick && e.handleOutsideClick(...t)
+		}, [u(r, { name: "cui-modal-slide" }, {
+			default: T(() => [c("div", {
+				class: m(e.modalClasses),
+				ref: "modalRef",
+				role: "dialog",
+				"aria-modal": "true",
+				"aria-labelledby": e.title ? e.titleId : void 0,
+				"aria-label": e.title ? void 0 : "Dialog",
+				tabindex: "-1",
+				onKeydown: t[1] ||= (...t) => e.handleKeyDown && e.handleKeyDown(...t)
+			}, [e.title || e.showCloseButton ? (g(), s("div", tt, [e.title ? (g(), s("h2", {
+				key: 0,
+				id: e.titleId,
+				class: "cui-modal-title"
+			}, S(e.title), 9, nt)) : o("", !0), e.showCloseButton ? (g(), s("button", {
+				key: 1,
+				type: "button",
+				class: "cui-modal-close-button",
+				onClick: t[0] ||= (...t) => e.onClose && e.onClose(...t),
+				"aria-label": "Close modal"
+			}, " × ")) : o("", !0)])) : o("", !0), c("div", rt, [y(e.$slots, "default", {}, () => [l(S(e.content), 1)])])], 42, et)]),
+			_: 3
+		})], 34)) : o("", !0)]),
+		_: 3
+	}, 8, ["onAfterEnter"]);
+}
+//#endregion
+//#region src/vue/Modal/index.ts
+var at = /* @__PURE__ */ E($e, [["render", it]]);
+//#endregion
+export { Pe as a, _e as c, G as d, L as f, He as i, me as l, Ze as n, Ce as o, D as p, Ke as r, be as s, at as t, le as u };

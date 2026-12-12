@@ -4074,13 +4074,13 @@ var fe = I(ce, de, le, ue), pe = "drupal_escape", me = {
 	needs_environment: !0,
 	needs_template: !0,
 	is_safe: ["html"]
-}, he = [{
+}, B = [{
 	name: "strategy",
 	defaultValue: "html"
 }, {
 	name: "charset",
 	defaultValue: null
-}], B = P.default.filters.escape, ge = I(pe, B, me, he), _e = /* @__PURE__ */ e((/* @__PURE__ */ n(((e, t) => {
+}], V = P.default.filters.escape, he = I(pe, V, me, B), ge = /* @__PURE__ */ e((/* @__PURE__ */ n(((e, t) => {
 	t.exports = function(e, t) {
 		let n, r, i = [
 			"Sun",
@@ -4237,7 +4237,7 @@ var fe = I(ce, de, le, ue), pe = "drupal_escape", me = {
 			return n = t === void 0 ? /* @__PURE__ */ new Date() : t instanceof Date ? new Date(t) : /* @__PURE__ */ new Date(t * 1e3), e.replace(a, o);
 		}(e, t);
 	};
-})))(), 1), V = "format_date", H = {}, ve = [
+})))(), 1), H = "format_date", _e = {}, ve = [
 	{
 		name: "type",
 		defaultValue: "medium"
@@ -4256,7 +4256,7 @@ var fe = I(ce, de, le, ue), pe = "drupal_escape", me = {
 	}
 ];
 function ye(e, t, n = "medium", r = "", i = null, a = null) {
-	return n !== "custom" && (r = e.dateFormats[n]), r ||= e.dateFormats.fallback, (0, _e.default)(r, t);
+	return n !== "custom" && (r = e.dateFormats[n]), r ||= e.dateFormats.fallback, (0, ge.default)(r, t);
 }
 function be(e, t) {
 	e.dateFormats = {
@@ -4282,7 +4282,7 @@ function xe(e, t) {
 	let n = t[0], r = t[1], i = t[2], a = t[3];
 	return ye(z, e, n, r, i, a);
 }
-var Se = I(V, xe, H, ve), Ce = "placeholder", we = {
+var Se = I(H, xe, _e, ve), Ce = "placeholder", we = {
 	is_safe: ["html"],
 	needs_environment: !0,
 	needs_template: !0
@@ -4293,7 +4293,7 @@ function Ee(e) {
 //#endregion
 //#region node_modules/drupal-twig-extensions/lib/filters/placeholder/twig.js
 function De(e) {
-	return Ee(B(e, ["html"]));
+	return Ee(V(e, ["html"]));
 }
 var Oe = I(Ce, De, we, Te), ke = "render", U = {}, Ae = [];
 function je(e) {
@@ -4374,10 +4374,10 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 			n[++t] = e;
 		}), n;
 	}
-	var pe = Array.prototype, me = Function.prototype, he = Object.prototype, B = R["__core-js_shared__"], ge = function() {
-		var e = /[^.]+$/.exec(B && B.keys && B.keys.IE_PROTO || "");
+	var pe = Array.prototype, me = Function.prototype, B = Object.prototype, V = R["__core-js_shared__"], he = function() {
+		var e = /[^.]+$/.exec(V && V.keys && V.keys.IE_PROTO || "");
 		return e ? "Symbol(src)_1." + e : "";
-	}(), _e = me.toString, V = he.hasOwnProperty, H = he.toString, ve = RegExp("^" + _e.call(V).replace(j, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"), ye = te ? R.Buffer : void 0, be = R.Symbol, xe = R.Uint8Array, Se = de(Object.getPrototypeOf, Object), Ce = Object.create, we = he.propertyIsEnumerable, Te = pe.splice, Ee = Object.getOwnPropertySymbols, De = ye ? ye.isBuffer : void 0, Oe = de(Object.keys, Object), ke = Z(R, "DataView"), U = Z(R, "Map"), Ae = Z(R, "Promise"), je = Z(R, "Set"), Me = Z(R, "WeakMap"), W = Z(Object, "create"), Ne = $(ke), Pe = $(U), Fe = $(Ae), Ie = $(je), Le = $(Me), Re = be ? be.prototype : void 0, ze = Re ? Re.valueOf : void 0;
+	}(), ge = me.toString, H = B.hasOwnProperty, _e = B.toString, ve = RegExp("^" + ge.call(H).replace(j, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"), ye = te ? R.Buffer : void 0, be = R.Symbol, xe = R.Uint8Array, Se = de(Object.getPrototypeOf, Object), Ce = Object.create, we = B.propertyIsEnumerable, Te = pe.splice, Ee = Object.getOwnPropertySymbols, De = ye ? ye.isBuffer : void 0, Oe = de(Object.keys, Object), ke = Z(R, "DataView"), U = Z(R, "Map"), Ae = Z(R, "Promise"), je = Z(R, "Set"), Me = Z(R, "WeakMap"), W = Z(Object, "create"), Ne = $(ke), Pe = $(U), Fe = $(Ae), Ie = $(je), Le = $(Me), Re = be ? be.prototype : void 0, ze = Re ? Re.valueOf : void 0;
 	function G(e) {
 		var t = -1, n = e ? e.length : 0;
 		for (this.clear(); ++t < n;) {
@@ -4397,11 +4397,11 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 			var r = t[e];
 			return r === n ? void 0 : r;
 		}
-		return V.call(t, e) ? t[e] : void 0;
+		return H.call(t, e) ? t[e] : void 0;
 	}
 	function Ue(e) {
 		var t = this.__data__;
-		return W ? t[e] !== void 0 : V.call(t, e);
+		return W ? t[e] !== void 0 : H.call(t, e);
 	}
 	function We(e, t) {
 		var r = this.__data__;
@@ -4488,12 +4488,12 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 	J.prototype.clear = tt, J.prototype.delete = nt, J.prototype.get = rt, J.prototype.has = it, J.prototype.set = at;
 	function ot(e, t) {
 		var n = Rt(e) || Lt(e) ? se(e.length, String) : [], r = n.length, i = !!r;
-		for (var a in e) (t || V.call(e, a)) && (!i || a != "length" && !jt(a, r)) && n.push(a);
+		for (var a in e) (t || H.call(e, a)) && (!i || a != "length" && !jt(a, r)) && n.push(a);
 		return n;
 	}
 	function st(e, t, n) {
 		var r = e[t];
-		(!(V.call(e, t) && It(r, n)) || n === void 0 && !(t in e)) && (e[t] = n);
+		(!(H.call(e, t) && It(r, n)) || n === void 0 && !(t in e)) && (e[t] = n);
 	}
 	function Y(e, t) {
 		for (var n = e.length; n--;) if (It(e[n][0], t)) return n;
@@ -4536,7 +4536,7 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 		return Rt(e) ? r : ae(r, n(e));
 	}
 	function ft(e) {
-		return H.call(e);
+		return _e.call(e);
 	}
 	function pt(e) {
 		return !Wt(e) || Nt(e) ? !1 : (Ht(e) || le(e) ? ve : N).test($(e));
@@ -4544,7 +4544,7 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 	function mt(e) {
 		if (!Pt(e)) return Oe(e);
 		var t = [];
-		for (var n in Object(e)) V.call(e, n) && n != "constructor" && t.push(n);
+		for (var n in Object(e)) H.call(e, n) && n != "constructor" && t.push(n);
 		return t;
 	}
 	function ht(e, t) {
@@ -4606,7 +4606,7 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 	}
 	var Dt = Ee ? de(Ee, Object) : qt, Q = ft;
 	(ke && Q(new ke(/* @__PURE__ */ new ArrayBuffer(1))) != x || U && Q(new U()) != d || Ae && Q(Ae.resolve()) != m || je && Q(new je()) != g || Me && Q(new Me()) != y) && (Q = function(e) {
-		var t = H.call(e), n = t == p ? e.constructor : void 0, r = n ? $(n) : void 0;
+		var t = _e.call(e), n = t == p ? e.constructor : void 0, r = n ? $(n) : void 0;
 		if (r) switch (r) {
 			case Ne: return x;
 			case Pe: return d;
@@ -4618,7 +4618,7 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 	});
 	function Ot(e) {
 		var t = e.length, n = e.constructor(t);
-		return t && typeof e[0] == "string" && V.call(e, "index") && (n.index = e.index, n.input = e.input), n;
+		return t && typeof e[0] == "string" && H.call(e, "index") && (n.index = e.index, n.input = e.input), n;
 	}
 	function kt(e) {
 		return typeof e.constructor == "function" && !Pt(e) ? ut(Se(e)) : {};
@@ -4655,16 +4655,16 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 		return t == "string" || t == "number" || t == "symbol" || t == "boolean" ? e !== "__proto__" : e === null;
 	}
 	function Nt(e) {
-		return !!ge && ge in e;
+		return !!he && he in e;
 	}
 	function Pt(e) {
 		var t = e && e.constructor;
-		return e === (typeof t == "function" && t.prototype || he);
+		return e === (typeof t == "function" && t.prototype || B);
 	}
 	function $(e) {
 		if (e != null) {
 			try {
-				return _e.call(e);
+				return ge.call(e);
 			} catch {}
 			try {
 				return e + "";
@@ -4679,7 +4679,7 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 		return e === t || e !== e && t !== t;
 	}
 	function Lt(e) {
-		return Bt(e) && V.call(e, "callee") && (!we.call(e, "callee") || H.call(e) == i);
+		return Bt(e) && H.call(e, "callee") && (!we.call(e, "callee") || _e.call(e) == i);
 	}
 	var Rt = Array.isArray;
 	function zt(e) {
@@ -4690,7 +4690,7 @@ var Me = I(ke, je, U, Ae), W = "safe_join", Ne = {
 	}
 	var Vt = De || Jt;
 	function Ht(e) {
-		var t = Wt(e) ? H.call(e) : "";
+		var t = Wt(e) ? _e.call(e) : "";
 		return t == l || t == u;
 	}
 	function Ut(e) {
@@ -4735,7 +4735,7 @@ function He(e, t) {
 var Ue = I(G, He, Be), We = [
 	se,
 	fe,
-	ge,
+	he,
 	Se,
 	Oe,
 	Me,
@@ -22804,5 +22804,2970 @@ var sn = (e) => e, cn = (e = {}) => {
 function ln(e) {
 	return cn(e);
 }
+X(P.default), P.default.cache(!1);
+var un = (e) => e, dn = (e = {}) => {
+	let t = (0, P.twig)({
+		id: "/Users/silviacremascoli/Development/Repositories/core-ui-library/src/twig/Card/Card.twig",
+		data: [
+			{
+				type: "raw",
+				value: "\n",
+				position: {
+					start: 36,
+					end: 37
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [
+						{
+							type: "Twig.expression.type.variable",
+							value: "interactive",
+							match: ["interactive"]
+						},
+						{
+							type: "Twig.expression.type.test",
+							filter: "defined"
+						},
+						{
+							type: "Twig.expression.type.variable",
+							value: "interactive",
+							match: ["interactive"]
+						},
+						{
+							type: "Twig.expression.type.operator.binary",
+							value: "and",
+							precidence: 13,
+							associativity: "leftToRight",
+							operator: "and"
+						}
+					],
+					position: {
+						start: 37,
+						end: 84
+					},
+					output: [
+						{
+							type: "raw",
+							value: "  ",
+							position: {
+								start: 85,
+								end: 87
+							}
+						},
+						{
+							type: "raw",
+							value: "\n  <div\n    class=\"cui-card cui-card--",
+							position: {
+								start: 229,
+								end: 267
+							}
+						},
+						{
+							type: "output",
+							position: {
+								start: 267,
+								end: 299
+							},
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "variant",
+								match: ["variant"],
+								position: {
+									start: 267,
+									end: 299
+								}
+							}, {
+								type: "Twig.expression.type.filter",
+								value: "default",
+								match: ["|default", "default"],
+								position: {
+									start: 267,
+									end: 299
+								},
+								params: [
+									{
+										type: "Twig.expression.type.parameter.start",
+										value: "(",
+										match: ["("],
+										position: {
+											start: 267,
+											end: 299
+										}
+									},
+									{
+										type: "Twig.expression.type.string",
+										value: "default",
+										position: {
+											start: 267,
+											end: 299
+										}
+									},
+									{
+										type: "Twig.expression.type.parameter.end",
+										value: ")",
+										match: [")"],
+										position: {
+											start: 267,
+											end: 299
+										},
+										expression: !1
+									}
+								]
+							}]
+						},
+						{
+							type: "raw",
+							value: " ",
+							position: {
+								start: 299,
+								end: 300
+							}
+						},
+						{
+							type: "logic",
+							token: {
+								type: "Twig.logic.type.if",
+								stack: [{
+									type: "Twig.expression.type.variable",
+									value: "padding",
+									match: ["padding"]
+								}, {
+									type: "Twig.expression.type.test",
+									filter: "defined"
+								}],
+								position: {
+									start: 300,
+									end: 327
+								},
+								output: [{
+									type: "raw",
+									value: "cui-card--padding-",
+									position: {
+										start: 327,
+										end: 345
+									}
+								}, {
+									type: "output",
+									position: {
+										start: 345,
+										end: 358
+									},
+									stack: [{
+										type: "Twig.expression.type.variable",
+										value: "padding",
+										match: ["padding"],
+										position: {
+											start: 345,
+											end: 358
+										}
+									}]
+								}]
+							},
+							position: {
+								open: {
+									start: 300,
+									end: 327
+								},
+								close: {
+									start: 358,
+									end: 368
+								}
+							}
+						},
+						{
+							type: "logic",
+							token: {
+								type: "Twig.logic.type.else",
+								match: ["else"],
+								position: {
+									start: 358,
+									end: 368
+								},
+								output: [{
+									type: "raw",
+									value: "cui-card--",
+									position: {
+										start: 368,
+										end: 378
+									}
+								}, {
+									type: "output",
+									position: {
+										start: 378,
+										end: 406
+									},
+									stack: [{
+										type: "Twig.expression.type.variable",
+										value: "size",
+										match: ["size"],
+										position: {
+											start: 378,
+											end: 406
+										}
+									}, {
+										type: "Twig.expression.type.filter",
+										value: "default",
+										match: ["|default", "default"],
+										position: {
+											start: 378,
+											end: 406
+										},
+										params: [
+											{
+												type: "Twig.expression.type.parameter.start",
+												value: "(",
+												match: ["("],
+												position: {
+													start: 378,
+													end: 406
+												}
+											},
+											{
+												type: "Twig.expression.type.string",
+												value: "medium",
+												position: {
+													start: 378,
+													end: 406
+												}
+											},
+											{
+												type: "Twig.expression.type.parameter.end",
+												value: ")",
+												match: [")"],
+												position: {
+													start: 378,
+													end: 406
+												},
+												expression: !1
+											}
+										]
+									}]
+								}]
+							},
+							position: {
+								open: {
+									start: 358,
+									end: 368
+								},
+								close: {
+									start: 406,
+									end: 417
+								}
+							}
+						},
+						{
+							type: "raw",
+							value: " cui-card--interactive",
+							position: {
+								start: 417,
+								end: 439
+							}
+						},
+						{
+							type: "logic",
+							token: {
+								type: "Twig.logic.type.if",
+								stack: [{
+									type: "Twig.expression.type.variable",
+									value: "className",
+									match: ["className"]
+								}, {
+									type: "Twig.expression.type.test",
+									filter: "defined"
+								}],
+								position: {
+									start: 439,
+									end: 468
+								},
+								output: [{
+									type: "raw",
+									value: " ",
+									position: {
+										start: 468,
+										end: 469
+									}
+								}, {
+									type: "output",
+									position: {
+										start: 469,
+										end: 488
+									},
+									stack: [{
+										type: "Twig.expression.type.variable",
+										value: "className",
+										match: ["className"],
+										position: {
+											start: 469,
+											end: 488
+										}
+									}, {
+										type: "Twig.expression.type.filter",
+										value: "raw",
+										match: ["|raw", "raw"],
+										position: {
+											start: 469,
+											end: 488
+										}
+									}]
+								}]
+							},
+							position: {
+								open: {
+									start: 439,
+									end: 468
+								},
+								close: {
+									start: 488,
+									end: 499
+								}
+							}
+						},
+						{
+							type: "raw",
+							value: "\"\n    role=\"button\"\n    tabindex=\"0\"\n  >\n    ",
+							position: {
+								start: 499,
+								end: 544
+							}
+						},
+						{
+							type: "output",
+							position: {
+								start: 544,
+								end: 561
+							},
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "content",
+								match: ["content"],
+								position: {
+									start: 544,
+									end: 561
+								}
+							}, {
+								type: "Twig.expression.type.filter",
+								value: "raw",
+								match: ["|raw", "raw"],
+								position: {
+									start: 544,
+									end: 561
+								}
+							}]
+						},
+						{
+							type: "raw",
+							value: "\n  </div>\n",
+							position: {
+								start: 561,
+								end: 571
+							}
+						}
+					]
+				},
+				position: {
+					open: {
+						start: 37,
+						end: 84
+					},
+					close: {
+						start: 571,
+						end: 581
+					}
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.else",
+					match: ["else"],
+					position: {
+						start: 571,
+						end: 581
+					},
+					output: [
+						{
+							type: "raw",
+							value: "  <div class=\"cui-card cui-card--",
+							position: {
+								start: 582,
+								end: 615
+							}
+						},
+						{
+							type: "output",
+							position: {
+								start: 615,
+								end: 647
+							},
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "variant",
+								match: ["variant"],
+								position: {
+									start: 615,
+									end: 647
+								}
+							}, {
+								type: "Twig.expression.type.filter",
+								value: "default",
+								match: ["|default", "default"],
+								position: {
+									start: 615,
+									end: 647
+								},
+								params: [
+									{
+										type: "Twig.expression.type.parameter.start",
+										value: "(",
+										match: ["("],
+										position: {
+											start: 615,
+											end: 647
+										}
+									},
+									{
+										type: "Twig.expression.type.string",
+										value: "default",
+										position: {
+											start: 615,
+											end: 647
+										}
+									},
+									{
+										type: "Twig.expression.type.parameter.end",
+										value: ")",
+										match: [")"],
+										position: {
+											start: 615,
+											end: 647
+										},
+										expression: !1
+									}
+								]
+							}]
+						},
+						{
+							type: "raw",
+							value: " ",
+							position: {
+								start: 647,
+								end: 648
+							}
+						},
+						{
+							type: "logic",
+							token: {
+								type: "Twig.logic.type.if",
+								stack: [{
+									type: "Twig.expression.type.variable",
+									value: "padding",
+									match: ["padding"]
+								}, {
+									type: "Twig.expression.type.test",
+									filter: "defined"
+								}],
+								position: {
+									start: 648,
+									end: 675
+								},
+								output: [{
+									type: "raw",
+									value: "cui-card--padding-",
+									position: {
+										start: 675,
+										end: 693
+									}
+								}, {
+									type: "output",
+									position: {
+										start: 693,
+										end: 706
+									},
+									stack: [{
+										type: "Twig.expression.type.variable",
+										value: "padding",
+										match: ["padding"],
+										position: {
+											start: 693,
+											end: 706
+										}
+									}]
+								}]
+							},
+							position: {
+								open: {
+									start: 648,
+									end: 675
+								},
+								close: {
+									start: 706,
+									end: 716
+								}
+							}
+						},
+						{
+							type: "logic",
+							token: {
+								type: "Twig.logic.type.else",
+								match: ["else"],
+								position: {
+									start: 706,
+									end: 716
+								},
+								output: [{
+									type: "raw",
+									value: "cui-card--",
+									position: {
+										start: 716,
+										end: 726
+									}
+								}, {
+									type: "output",
+									position: {
+										start: 726,
+										end: 754
+									},
+									stack: [{
+										type: "Twig.expression.type.variable",
+										value: "size",
+										match: ["size"],
+										position: {
+											start: 726,
+											end: 754
+										}
+									}, {
+										type: "Twig.expression.type.filter",
+										value: "default",
+										match: ["|default", "default"],
+										position: {
+											start: 726,
+											end: 754
+										},
+										params: [
+											{
+												type: "Twig.expression.type.parameter.start",
+												value: "(",
+												match: ["("],
+												position: {
+													start: 726,
+													end: 754
+												}
+											},
+											{
+												type: "Twig.expression.type.string",
+												value: "medium",
+												position: {
+													start: 726,
+													end: 754
+												}
+											},
+											{
+												type: "Twig.expression.type.parameter.end",
+												value: ")",
+												match: [")"],
+												position: {
+													start: 726,
+													end: 754
+												},
+												expression: !1
+											}
+										]
+									}]
+								}]
+							},
+							position: {
+								open: {
+									start: 706,
+									end: 716
+								},
+								close: {
+									start: 754,
+									end: 765
+								}
+							}
+						},
+						{
+							type: "logic",
+							token: {
+								type: "Twig.logic.type.if",
+								stack: [{
+									type: "Twig.expression.type.variable",
+									value: "className",
+									match: ["className"]
+								}, {
+									type: "Twig.expression.type.test",
+									filter: "defined"
+								}],
+								position: {
+									start: 765,
+									end: 794
+								},
+								output: [{
+									type: "raw",
+									value: " ",
+									position: {
+										start: 794,
+										end: 795
+									}
+								}, {
+									type: "output",
+									position: {
+										start: 795,
+										end: 814
+									},
+									stack: [{
+										type: "Twig.expression.type.variable",
+										value: "className",
+										match: ["className"],
+										position: {
+											start: 795,
+											end: 814
+										}
+									}, {
+										type: "Twig.expression.type.filter",
+										value: "raw",
+										match: ["|raw", "raw"],
+										position: {
+											start: 795,
+											end: 814
+										}
+									}]
+								}]
+							},
+							position: {
+								open: {
+									start: 765,
+									end: 794
+								},
+								close: {
+									start: 814,
+									end: 825
+								}
+							}
+						},
+						{
+							type: "raw",
+							value: "\">\n    ",
+							position: {
+								start: 825,
+								end: 832
+							}
+						},
+						{
+							type: "output",
+							position: {
+								start: 832,
+								end: 849
+							},
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "content",
+								match: ["content"],
+								position: {
+									start: 832,
+									end: 849
+								}
+							}, {
+								type: "Twig.expression.type.filter",
+								value: "raw",
+								match: ["|raw", "raw"],
+								position: {
+									start: 832,
+									end: 849
+								}
+							}]
+						},
+						{
+							type: "raw",
+							value: "\n  </div>\n",
+							position: {
+								start: 849,
+								end: 859
+							}
+						}
+					]
+				},
+				position: {
+					open: {
+						start: 571,
+						end: 581
+					},
+					close: {
+						start: 859,
+						end: 870
+					}
+				}
+			}
+		],
+		precompiled: !0
+	});
+	t.options.allowInlineIncludes = !0;
+	try {
+		let n = e.defaultAttributes ? e.defaultAttributes : [];
+		return Array.isArray(n) || (n = Object.entries(n)), un(t.render({
+			attributes: new F(n),
+			...e
+		}));
+	} catch (e) {
+		return un("An error occurred whilst rendering /Users/silviacremascoli/Development/Repositories/core-ui-library/src/twig/Card/Card.twig: " + e.toString());
+	}
+};
 //#endregion
-export { Nt as _, rn as a, Yt as c, Gt as d, Ht as f, Pt as g, Lt as h, on as i, Jt as l, Rt as m, cn as n, tn as o, Vt as p, an as r, en as s, ln as t, Kt as u, At as v, kt as y };
+//#region src/components/Card/Card.behavior.ts
+function fn(e) {
+	if (e.key !== "Enter" && e.key !== " ") return;
+	let t = e.target;
+	t && t.classList.contains("cui-card--interactive") && t.getAttribute("role") === "button" && (e.preventDefault(), t.click());
+}
+function pn(e = document) {
+	e.addEventListener("keydown", (e) => {
+		fn(e);
+	});
+}
+//#endregion
+//#region src/twig/Card/index.ts
+function mn(e) {
+	return dn(e);
+}
+X(P.default), P.default.cache(!1);
+var hn = (e) => e, gn = (e = {}) => {
+	let t = (0, P.twig)({
+		id: "/Users/silviacremascoli/Development/Repositories/core-ui-library/src/twig/Checkbox/Checkbox.twig",
+		data: [
+			{
+				type: "raw",
+				value: "\n",
+				position: {
+					start: 40,
+					end: 41
+				}
+			},
+			{
+				type: "raw",
+				value: "\n",
+				position: {
+					start: 497,
+					end: 498
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.set",
+					key: "inputId",
+					expression: [{
+						type: "Twig.expression.type.variable",
+						value: "id",
+						match: ["id"]
+					}, {
+						type: "Twig.expression.type.filter",
+						value: "default",
+						match: ["|default", "default"],
+						params: [
+							{
+								type: "Twig.expression.type.parameter.start",
+								value: "(",
+								match: ["("]
+							},
+							{
+								type: "Twig.expression.type.string",
+								value: "cui-checkbox-"
+							},
+							{
+								type: "Twig.expression.type._function",
+								fn: "random",
+								params: [
+									{
+										type: "Twig.expression.type.parameter.start",
+										value: "(",
+										match: ["("]
+									},
+									{
+										type: "Twig.expression.type.number",
+										value: 1e5,
+										match: ["100000", null]
+									},
+									{
+										type: "Twig.expression.type.parameter.end",
+										value: ")",
+										match: [")"],
+										expression: !1
+									}
+								]
+							},
+							{
+								type: "Twig.expression.type.operator.binary",
+								value: "~",
+								precidence: 6,
+								associativity: "leftToRight",
+								operator: "~"
+							},
+							{
+								type: "Twig.expression.type.parameter.end",
+								value: ")",
+								match: [")"],
+								expression: !1
+							}
+						]
+					}],
+					position: {
+						start: 498,
+						end: 562
+					}
+				},
+				position: {
+					start: 498,
+					end: 562
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.set",
+					key: "isChecked",
+					expression: [{
+						type: "Twig.expression.type.variable",
+						value: "checked",
+						match: ["checked"]
+					}, {
+						type: "Twig.expression.type.filter",
+						value: "default",
+						match: ["|default", "default"],
+						params: [
+							{
+								type: "Twig.expression.type.parameter.start",
+								value: "(",
+								match: ["("]
+							},
+							{
+								type: "Twig.expression.type.bool",
+								value: !1
+							},
+							{
+								type: "Twig.expression.type.parameter.end",
+								value: ")",
+								match: [")"],
+								expression: !1
+							}
+						]
+					}],
+					position: {
+						start: 563,
+						end: 607
+					}
+				},
+				position: {
+					start: 563,
+					end: 607
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.set",
+					key: "isIndeterminate",
+					expression: [{
+						type: "Twig.expression.type.variable",
+						value: "indeterminate",
+						match: ["indeterminate"]
+					}, {
+						type: "Twig.expression.type.filter",
+						value: "default",
+						match: ["|default", "default"],
+						params: [
+							{
+								type: "Twig.expression.type.parameter.start",
+								value: "(",
+								match: ["("]
+							},
+							{
+								type: "Twig.expression.type.bool",
+								value: !1
+							},
+							{
+								type: "Twig.expression.type.parameter.end",
+								value: ")",
+								match: [")"],
+								expression: !1
+							}
+						]
+					}],
+					position: {
+						start: 608,
+						end: 664
+					}
+				},
+				position: {
+					start: 608,
+					end: 664
+				}
+			},
+			{
+				type: "raw",
+				value: "\n",
+				position: {
+					start: 818,
+					end: 819
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.set",
+					key: "errorId",
+					expression: [
+						{
+							type: "Twig.expression.type.variable",
+							value: "inputId",
+							match: ["inputId"]
+						},
+						{
+							type: "Twig.expression.type.string",
+							value: "-error"
+						},
+						{
+							type: "Twig.expression.type.operator.binary",
+							value: "~",
+							precidence: 6,
+							associativity: "leftToRight",
+							operator: "~"
+						}
+					],
+					position: {
+						start: 819,
+						end: 857
+					}
+				},
+				position: {
+					start: 819,
+					end: 857
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.set",
+					key: "hasError",
+					expression: [
+						{
+							type: "Twig.expression.type.variable",
+							value: "error",
+							match: ["error"]
+						},
+						{
+							type: "Twig.expression.type.variable",
+							value: "errorMessage",
+							match: ["errorMessage"]
+						},
+						{
+							type: "Twig.expression.type.test",
+							filter: "defined"
+						},
+						{
+							type: "Twig.expression.type.operator.binary",
+							value: "and",
+							precidence: 13,
+							associativity: "leftToRight",
+							operator: "and"
+						},
+						{
+							type: "Twig.expression.type.variable",
+							value: "errorMessage",
+							match: ["errorMessage"]
+						},
+						{
+							type: "Twig.expression.type.test",
+							filter: "empty",
+							modifier: "not"
+						},
+						{
+							type: "Twig.expression.type.operator.binary",
+							value: "and",
+							precidence: 13,
+							associativity: "leftToRight",
+							operator: "and"
+						}
+					],
+					position: {
+						start: 858,
+						end: 942
+					}
+				},
+				position: {
+					start: 858,
+					end: 942
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.set",
+					key: "describedBy",
+					expression: [{
+						type: "Twig.expression.type.subexpression.end",
+						value: ")",
+						match: [")"],
+						expression: !0,
+						params: [
+							{
+								type: "Twig.expression.type.variable",
+								value: "ariaDescribedBy",
+								match: ["ariaDescribedBy"]
+							},
+							{
+								type: "Twig.expression.type.filter",
+								value: "default",
+								match: ["|default", "default"],
+								params: [
+									{
+										type: "Twig.expression.type.parameter.start",
+										value: "(",
+										match: ["("]
+									},
+									{
+										type: "Twig.expression.type.string",
+										value: ""
+									},
+									{
+										type: "Twig.expression.type.parameter.end",
+										value: ")",
+										match: [")"],
+										expression: !1
+									}
+								]
+							},
+							{
+								type: "Twig.expression.type.subexpression.end",
+								value: ")",
+								match: [")"],
+								expression: !0,
+								params: [
+									{
+										type: "Twig.expression.type.variable",
+										value: "hasError",
+										match: ["hasError"]
+									},
+									{
+										type: "Twig.expression.type.string",
+										value: " "
+									},
+									{
+										type: "Twig.expression.type.variable",
+										value: "errorId",
+										match: ["errorId"]
+									},
+									{
+										type: "Twig.expression.type.operator.binary",
+										value: "~",
+										precidence: 6,
+										associativity: "leftToRight",
+										operator: "~"
+									},
+									{
+										type: "Twig.expression.type.string",
+										value: ""
+									},
+									{
+										type: "Twig.expression.type.operator.binary",
+										value: "?",
+										precidence: 16,
+										associativity: "rightToLeft",
+										operator: "?"
+									}
+								]
+							},
+							{
+								type: "Twig.expression.type.operator.binary",
+								value: "~",
+								precidence: 6,
+								associativity: "leftToRight",
+								operator: "~"
+							}
+						]
+					}, {
+						type: "Twig.expression.type.filter",
+						value: "trim",
+						match: ["|trim", "trim"]
+					}],
+					position: {
+						start: 943,
+						end: 1035
+					}
+				},
+				position: {
+					start: 943,
+					end: 1035
+				}
+			},
+			{
+				type: "raw",
+				value: "\n<label class=\"cui-checkbox-wrapper",
+				position: {
+					start: 1036,
+					end: 1071
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "hasError",
+						match: ["hasError"]
+					}],
+					position: {
+						start: 1071,
+						end: 1088
+					},
+					output: [{
+						type: "raw",
+						value: " cui-checkbox-wrapper--has-error",
+						position: {
+							start: 1088,
+							end: 1120
+						}
+					}]
+				},
+				position: {
+					open: {
+						start: 1071,
+						end: 1088
+					},
+					close: {
+						start: 1120,
+						end: 1131
+					}
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "error",
+						match: ["error"]
+					}],
+					position: {
+						start: 1131,
+						end: 1145
+					},
+					output: [{
+						type: "raw",
+						value: " cui-checkbox--error",
+						position: {
+							start: 1145,
+							end: 1165
+						}
+					}]
+				},
+				position: {
+					open: {
+						start: 1131,
+						end: 1145
+					},
+					close: {
+						start: 1165,
+						end: 1176
+					}
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "disabled",
+						match: ["disabled"]
+					}],
+					position: {
+						start: 1176,
+						end: 1193
+					},
+					output: [{
+						type: "raw",
+						value: " cui-checkbox--disabled",
+						position: {
+							start: 1193,
+							end: 1216
+						}
+					}]
+				},
+				position: {
+					open: {
+						start: 1176,
+						end: 1193
+					},
+					close: {
+						start: 1216,
+						end: 1227
+					}
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "className",
+						match: ["className"]
+					}, {
+						type: "Twig.expression.type.test",
+						filter: "defined"
+					}],
+					position: {
+						start: 1227,
+						end: 1256
+					},
+					output: [{
+						type: "raw",
+						value: " ",
+						position: {
+							start: 1256,
+							end: 1257
+						}
+					}, {
+						type: "output",
+						position: {
+							start: 1257,
+							end: 1276
+						},
+						stack: [{
+							type: "Twig.expression.type.variable",
+							value: "className",
+							match: ["className"],
+							position: {
+								start: 1257,
+								end: 1276
+							}
+						}, {
+							type: "Twig.expression.type.filter",
+							value: "raw",
+							match: ["|raw", "raw"],
+							position: {
+								start: 1257,
+								end: 1276
+							}
+						}]
+					}]
+				},
+				position: {
+					open: {
+						start: 1227,
+						end: 1256
+					},
+					close: {
+						start: 1276,
+						end: 1287
+					}
+				}
+			},
+			{
+				type: "raw",
+				value: "\">\n  <input\n    id=\"",
+				position: {
+					start: 1287,
+					end: 1307
+				}
+			},
+			{
+				type: "output",
+				position: {
+					start: 1307,
+					end: 1320
+				},
+				stack: [{
+					type: "Twig.expression.type.variable",
+					value: "inputId",
+					match: ["inputId"],
+					position: {
+						start: 1307,
+						end: 1320
+					}
+				}]
+			},
+			{
+				type: "raw",
+				value: "\"\n    type=\"checkbox\"\n    name=\"",
+				position: {
+					start: 1320,
+					end: 1352
+				}
+			},
+			{
+				type: "output",
+				position: {
+					start: 1352,
+					end: 1374
+				},
+				stack: [{
+					type: "Twig.expression.type.variable",
+					value: "name",
+					match: ["name"],
+					position: {
+						start: 1352,
+						end: 1374
+					}
+				}, {
+					type: "Twig.expression.type.filter",
+					value: "default",
+					match: ["|default", "default"],
+					position: {
+						start: 1352,
+						end: 1374
+					},
+					params: [
+						{
+							type: "Twig.expression.type.parameter.start",
+							value: "(",
+							match: ["("],
+							position: {
+								start: 1352,
+								end: 1374
+							}
+						},
+						{
+							type: "Twig.expression.type.string",
+							value: "",
+							position: {
+								start: 1352,
+								end: 1374
+							}
+						},
+						{
+							type: "Twig.expression.type.parameter.end",
+							value: ")",
+							match: [")"],
+							position: {
+								start: 1352,
+								end: 1374
+							},
+							expression: !1
+						}
+					]
+				}]
+			},
+			{
+				type: "raw",
+				value: "\"\n    value=\"",
+				position: {
+					start: 1374,
+					end: 1387
+				}
+			},
+			{
+				type: "output",
+				position: {
+					start: 1387,
+					end: 1412
+				},
+				stack: [{
+					type: "Twig.expression.type.variable",
+					value: "value",
+					match: ["value"],
+					position: {
+						start: 1387,
+						end: 1412
+					}
+				}, {
+					type: "Twig.expression.type.filter",
+					value: "default",
+					match: ["|default", "default"],
+					position: {
+						start: 1387,
+						end: 1412
+					},
+					params: [
+						{
+							type: "Twig.expression.type.parameter.start",
+							value: "(",
+							match: ["("],
+							position: {
+								start: 1387,
+								end: 1412
+							}
+						},
+						{
+							type: "Twig.expression.type.string",
+							value: "on",
+							position: {
+								start: 1387,
+								end: 1412
+							}
+						},
+						{
+							type: "Twig.expression.type.parameter.end",
+							value: ")",
+							match: [")"],
+							position: {
+								start: 1387,
+								end: 1412
+							},
+							expression: !1
+						}
+					]
+				}]
+			},
+			{
+				type: "raw",
+				value: "\"\n    ",
+				position: {
+					start: 1412,
+					end: 1418
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "isChecked",
+						match: ["isChecked"]
+					}],
+					position: {
+						start: 1418,
+						end: 1436
+					},
+					output: [{
+						type: "raw",
+						value: "checked",
+						position: {
+							start: 1436,
+							end: 1443
+						}
+					}]
+				},
+				position: {
+					open: {
+						start: 1418,
+						end: 1436
+					},
+					close: {
+						start: 1443,
+						end: 1454
+					}
+				}
+			},
+			{
+				type: "raw",
+				value: "    ",
+				position: {
+					start: 1455,
+					end: 1459
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "disabled",
+						match: ["disabled"]
+					}],
+					position: {
+						start: 1459,
+						end: 1476
+					},
+					output: [{
+						type: "raw",
+						value: "disabled",
+						position: {
+							start: 1476,
+							end: 1484
+						}
+					}]
+				},
+				position: {
+					open: {
+						start: 1459,
+						end: 1476
+					},
+					close: {
+						start: 1484,
+						end: 1495
+					}
+				}
+			},
+			{
+				type: "raw",
+				value: "    ",
+				position: {
+					start: 1496,
+					end: 1500
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "required",
+						match: ["required"]
+					}],
+					position: {
+						start: 1500,
+						end: 1517
+					},
+					output: [{
+						type: "raw",
+						value: "required",
+						position: {
+							start: 1517,
+							end: 1525
+						}
+					}]
+				},
+				position: {
+					open: {
+						start: 1500,
+						end: 1517
+					},
+					close: {
+						start: 1525,
+						end: 1536
+					}
+				}
+			},
+			{
+				type: "raw",
+				value: "    class=\"cui-checkbox-input\"\n    aria-invalid=\"",
+				position: {
+					start: 1537,
+					end: 1586
+				}
+			},
+			{
+				type: "output",
+				position: {
+					start: 1586,
+					end: 1616
+				},
+				stack: [
+					{
+						type: "Twig.expression.type.variable",
+						value: "error",
+						match: ["error"],
+						position: {
+							start: 1586,
+							end: 1616
+						}
+					},
+					{
+						type: "Twig.expression.type.string",
+						value: "true",
+						position: {
+							start: 1586,
+							end: 1616
+						}
+					},
+					{
+						type: "Twig.expression.type.string",
+						value: "false",
+						position: {
+							start: 1586,
+							end: 1616
+						}
+					},
+					{
+						type: "Twig.expression.type.operator.binary",
+						value: "?",
+						position: {
+							start: 1586,
+							end: 1616
+						},
+						precidence: 16,
+						associativity: "rightToLeft",
+						operator: "?"
+					}
+				]
+			},
+			{
+				type: "raw",
+				value: "\"\n    ",
+				position: {
+					start: 1616,
+					end: 1622
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "describedBy",
+						match: ["describedBy"]
+					}, {
+						type: "Twig.expression.type.test",
+						filter: "empty",
+						modifier: "not"
+					}],
+					position: {
+						start: 1622,
+						end: 1655
+					},
+					output: [
+						{
+							type: "raw",
+							value: "aria-describedby=\"",
+							position: {
+								start: 1655,
+								end: 1673
+							}
+						},
+						{
+							type: "output",
+							position: {
+								start: 1673,
+								end: 1690
+							},
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "describedBy",
+								match: ["describedBy"],
+								position: {
+									start: 1673,
+									end: 1690
+								}
+							}]
+						},
+						{
+							type: "raw",
+							value: "\"",
+							position: {
+								start: 1690,
+								end: 1691
+							}
+						}
+					]
+				},
+				position: {
+					open: {
+						start: 1622,
+						end: 1655
+					},
+					close: {
+						start: 1691,
+						end: 1702
+					}
+				}
+			},
+			{
+				type: "raw",
+				value: "    aria-checked=\"",
+				position: {
+					start: 1703,
+					end: 1721
+				}
+			},
+			{
+				type: "output",
+				position: {
+					start: 1721,
+					end: 1785
+				},
+				stack: [
+					{
+						type: "Twig.expression.type.variable",
+						value: "isIndeterminate",
+						match: ["isIndeterminate"],
+						position: {
+							start: 1721,
+							end: 1785
+						}
+					},
+					{
+						type: "Twig.expression.type.string",
+						value: "mixed",
+						position: {
+							start: 1721,
+							end: 1785
+						}
+					},
+					{
+						type: "Twig.expression.type.subexpression.end",
+						value: ")",
+						match: [")"],
+						position: {
+							start: 1721,
+							end: 1785
+						},
+						expression: !0,
+						params: [
+							{
+								type: "Twig.expression.type.variable",
+								value: "isChecked",
+								match: ["isChecked"],
+								position: {
+									start: 1721,
+									end: 1785
+								}
+							},
+							{
+								type: "Twig.expression.type.string",
+								value: "true",
+								position: {
+									start: 1721,
+									end: 1785
+								}
+							},
+							{
+								type: "Twig.expression.type.string",
+								value: "false",
+								position: {
+									start: 1721,
+									end: 1785
+								}
+							},
+							{
+								type: "Twig.expression.type.operator.binary",
+								value: "?",
+								position: {
+									start: 1721,
+									end: 1785
+								},
+								precidence: 16,
+								associativity: "rightToLeft",
+								operator: "?"
+							}
+						]
+					},
+					{
+						type: "Twig.expression.type.operator.binary",
+						value: "?",
+						position: {
+							start: 1721,
+							end: 1785
+						},
+						precidence: 16,
+						associativity: "rightToLeft",
+						operator: "?"
+					}
+				]
+			},
+			{
+				type: "raw",
+				value: "\"\n  />\n  <span class=\"cui-checkbox cui-checkbox--",
+				position: {
+					start: 1785,
+					end: 1834
+				}
+			},
+			{
+				type: "output",
+				position: {
+					start: 1834,
+					end: 1862
+				},
+				stack: [{
+					type: "Twig.expression.type.variable",
+					value: "size",
+					match: ["size"],
+					position: {
+						start: 1834,
+						end: 1862
+					}
+				}, {
+					type: "Twig.expression.type.filter",
+					value: "default",
+					match: ["|default", "default"],
+					position: {
+						start: 1834,
+						end: 1862
+					},
+					params: [
+						{
+							type: "Twig.expression.type.parameter.start",
+							value: "(",
+							match: ["("],
+							position: {
+								start: 1834,
+								end: 1862
+							}
+						},
+						{
+							type: "Twig.expression.type.string",
+							value: "medium",
+							position: {
+								start: 1834,
+								end: 1862
+							}
+						},
+						{
+							type: "Twig.expression.type.parameter.end",
+							value: ")",
+							match: [")"],
+							position: {
+								start: 1834,
+								end: 1862
+							},
+							expression: !1
+						}
+					]
+				}]
+			},
+			{
+				type: "raw",
+				value: " cui-checkbox--",
+				position: {
+					start: 1862,
+					end: 1877
+				}
+			},
+			{
+				type: "output",
+				position: {
+					start: 1877,
+					end: 1909
+				},
+				stack: [{
+					type: "Twig.expression.type.variable",
+					value: "variant",
+					match: ["variant"],
+					position: {
+						start: 1877,
+						end: 1909
+					}
+				}, {
+					type: "Twig.expression.type.filter",
+					value: "default",
+					match: ["|default", "default"],
+					position: {
+						start: 1877,
+						end: 1909
+					},
+					params: [
+						{
+							type: "Twig.expression.type.parameter.start",
+							value: "(",
+							match: ["("],
+							position: {
+								start: 1877,
+								end: 1909
+							}
+						},
+						{
+							type: "Twig.expression.type.string",
+							value: "default",
+							position: {
+								start: 1877,
+								end: 1909
+							}
+						},
+						{
+							type: "Twig.expression.type.parameter.end",
+							value: ")",
+							match: [")"],
+							position: {
+								start: 1877,
+								end: 1909
+							},
+							expression: !1
+						}
+					]
+				}]
+			},
+			{
+				type: "raw",
+				value: "\" aria-hidden=\"true\"></span>\n  ",
+				position: {
+					start: 1909,
+					end: 1940
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "label",
+						match: ["label"]
+					}, {
+						type: "Twig.expression.type.test",
+						filter: "defined"
+					}],
+					position: {
+						start: 1940,
+						end: 1965
+					},
+					output: [
+						{
+							type: "raw",
+							value: "<span class=\"cui-checkbox-label\">",
+							position: {
+								start: 1965,
+								end: 1998
+							}
+						},
+						{
+							type: "output",
+							position: {
+								start: 1998,
+								end: 2009
+							},
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "label",
+								match: ["label"],
+								position: {
+									start: 1998,
+									end: 2009
+								}
+							}]
+						},
+						{
+							type: "raw",
+							value: "</span>",
+							position: {
+								start: 2009,
+								end: 2016
+							}
+						}
+					]
+				},
+				position: {
+					open: {
+						start: 1940,
+						end: 1965
+					},
+					close: {
+						start: 2016,
+						end: 2027
+					}
+				}
+			},
+			{
+				type: "raw",
+				value: "  ",
+				position: {
+					start: 2028,
+					end: 2030
+				}
+			},
+			{
+				type: "logic",
+				token: {
+					type: "Twig.logic.type.if",
+					stack: [{
+						type: "Twig.expression.type.variable",
+						value: "hasError",
+						match: ["hasError"]
+					}],
+					position: {
+						start: 2030,
+						end: 2047
+					},
+					output: [
+						{
+							type: "raw",
+							value: "<span id=\"",
+							position: {
+								start: 2047,
+								end: 2057
+							}
+						},
+						{
+							type: "output",
+							position: {
+								start: 2057,
+								end: 2070
+							},
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "errorId",
+								match: ["errorId"],
+								position: {
+									start: 2057,
+									end: 2070
+								}
+							}]
+						},
+						{
+							type: "raw",
+							value: "\" class=\"cui-checkbox-error-message\" role=\"alert\">",
+							position: {
+								start: 2070,
+								end: 2120
+							}
+						},
+						{
+							type: "output",
+							position: {
+								start: 2120,
+								end: 2138
+							},
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "errorMessage",
+								match: ["errorMessage"],
+								position: {
+									start: 2120,
+									end: 2138
+								}
+							}]
+						},
+						{
+							type: "raw",
+							value: "</span>",
+							position: {
+								start: 2138,
+								end: 2145
+							}
+						}
+					]
+				},
+				position: {
+					open: {
+						start: 2030,
+						end: 2047
+					},
+					close: {
+						start: 2145,
+						end: 2156
+					}
+				}
+			},
+			{
+				type: "raw",
+				value: "</label>",
+				position: {
+					start: 2157,
+					end: 2157
+				}
+			}
+		],
+		precompiled: !0
+	});
+	t.options.allowInlineIncludes = !0;
+	try {
+		let n = e.defaultAttributes ? e.defaultAttributes : [];
+		return Array.isArray(n) || (n = Object.entries(n)), hn(t.render({
+			attributes: new F(n),
+			...e
+		}));
+	} catch (e) {
+		return hn("An error occurred whilst rendering /Users/silviacremascoli/Development/Repositories/core-ui-library/src/twig/Checkbox/Checkbox.twig: " + e.toString());
+	}
+};
+//#endregion
+//#region src/twig/Checkbox/index.ts
+function _n(e) {
+	return gn(e);
+}
+X(P.default), P.default.cache(!1);
+var vn = (e) => e, yn = (e = {}) => {
+	let t = (0, P.twig)({
+		id: "/Users/silviacremascoli/Development/Repositories/core-ui-library/src/twig/Modal/Modal.twig",
+		data: [{
+			type: "raw",
+			value: "\n",
+			position: {
+				start: 44,
+				end: 45
+			}
+		}, {
+			type: "logic",
+			token: {
+				type: "Twig.logic.type.if",
+				stack: [
+					{
+						type: "Twig.expression.type.variable",
+						value: "isOpen",
+						match: ["isOpen"]
+					},
+					{
+						type: "Twig.expression.type.test",
+						filter: "defined"
+					},
+					{
+						type: "Twig.expression.type.variable",
+						value: "isOpen",
+						match: ["isOpen"]
+					},
+					{
+						type: "Twig.expression.type.operator.binary",
+						value: "and",
+						precidence: 13,
+						associativity: "leftToRight",
+						operator: "and"
+					}
+				],
+				position: {
+					start: 45,
+					end: 82
+				},
+				output: [
+					{
+						type: "logic",
+						token: {
+							type: "Twig.logic.type.set",
+							key: "modalTitleId",
+							expression: [{
+								type: "Twig.expression.type.variable",
+								value: "titleId",
+								match: ["titleId"]
+							}, {
+								type: "Twig.expression.type.filter",
+								value: "default",
+								match: ["|default", "default"],
+								params: [
+									{
+										type: "Twig.expression.type.parameter.start",
+										value: "(",
+										match: ["("]
+									},
+									{
+										type: "Twig.expression.type.string",
+										value: "cui-modal-title-"
+									},
+									{
+										type: "Twig.expression.type._function",
+										fn: "random",
+										params: [
+											{
+												type: "Twig.expression.type.parameter.start",
+												value: "(",
+												match: ["("]
+											},
+											{
+												type: "Twig.expression.type.number",
+												value: 1e6,
+												match: ["1000000", null]
+											},
+											{
+												type: "Twig.expression.type.parameter.end",
+												value: ")",
+												match: [")"],
+												expression: !1
+											}
+										]
+									},
+									{
+										type: "Twig.expression.type.operator.binary",
+										value: "~",
+										precidence: 6,
+										associativity: "leftToRight",
+										operator: "~"
+									},
+									{
+										type: "Twig.expression.type.parameter.end",
+										value: ")",
+										match: [")"],
+										expression: !1
+									}
+								]
+							}],
+							position: {
+								start: 83,
+								end: 161
+							}
+						},
+						position: {
+							start: 83,
+							end: 161
+						}
+					},
+					{
+						type: "raw",
+						value: "<div class=\"cui-modal-overlay cui-modal-overlay--visible cui-modal-overlay--position-",
+						position: {
+							start: 162,
+							end: 247
+						}
+					},
+					{
+						type: "output",
+						position: {
+							start: 247,
+							end: 279
+						},
+						stack: [{
+							type: "Twig.expression.type.variable",
+							value: "position",
+							match: ["position"],
+							position: {
+								start: 247,
+								end: 279
+							}
+						}, {
+							type: "Twig.expression.type.filter",
+							value: "default",
+							match: ["|default", "default"],
+							position: {
+								start: 247,
+								end: 279
+							},
+							params: [
+								{
+									type: "Twig.expression.type.parameter.start",
+									value: "(",
+									match: ["("],
+									position: {
+										start: 247,
+										end: 279
+									}
+								},
+								{
+									type: "Twig.expression.type.string",
+									value: "center",
+									position: {
+										start: 247,
+										end: 279
+									}
+								},
+								{
+									type: "Twig.expression.type.parameter.end",
+									value: ")",
+									match: [")"],
+									position: {
+										start: 247,
+										end: 279
+									},
+									expression: !1
+								}
+							]
+						}]
+					},
+					{
+						type: "logic",
+						token: {
+							type: "Twig.logic.type.if",
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "overlayClassName",
+								match: ["overlayClassName"]
+							}, {
+								type: "Twig.expression.type.test",
+								filter: "defined"
+							}],
+							position: {
+								start: 279,
+								end: 315
+							},
+							output: [{
+								type: "raw",
+								value: " ",
+								position: {
+									start: 315,
+									end: 316
+								}
+							}, {
+								type: "output",
+								position: {
+									start: 316,
+									end: 342
+								},
+								stack: [{
+									type: "Twig.expression.type.variable",
+									value: "overlayClassName",
+									match: ["overlayClassName"],
+									position: {
+										start: 316,
+										end: 342
+									}
+								}, {
+									type: "Twig.expression.type.filter",
+									value: "raw",
+									match: ["|raw", "raw"],
+									position: {
+										start: 316,
+										end: 342
+									}
+								}]
+							}]
+						},
+						position: {
+							open: {
+								start: 279,
+								end: 315
+							},
+							close: {
+								start: 342,
+								end: 353
+							}
+						}
+					},
+					{
+						type: "raw",
+						value: "\">\n  <div\n    class=\"cui-modal cui-modal--",
+						position: {
+							start: 353,
+							end: 395
+						}
+					},
+					{
+						type: "output",
+						position: {
+							start: 395,
+							end: 423
+						},
+						stack: [{
+							type: "Twig.expression.type.variable",
+							value: "size",
+							match: ["size"],
+							position: {
+								start: 395,
+								end: 423
+							}
+						}, {
+							type: "Twig.expression.type.filter",
+							value: "default",
+							match: ["|default", "default"],
+							position: {
+								start: 395,
+								end: 423
+							},
+							params: [
+								{
+									type: "Twig.expression.type.parameter.start",
+									value: "(",
+									match: ["("],
+									position: {
+										start: 395,
+										end: 423
+									}
+								},
+								{
+									type: "Twig.expression.type.string",
+									value: "medium",
+									position: {
+										start: 395,
+										end: 423
+									}
+								},
+								{
+									type: "Twig.expression.type.parameter.end",
+									value: ")",
+									match: [")"],
+									position: {
+										start: 395,
+										end: 423
+									},
+									expression: !1
+								}
+							]
+						}]
+					},
+					{
+						type: "logic",
+						token: {
+							type: "Twig.logic.type.if",
+							stack: [{
+								type: "Twig.expression.type.variable",
+								value: "className",
+								match: ["className"]
+							}, {
+								type: "Twig.expression.type.test",
+								filter: "defined"
+							}],
+							position: {
+								start: 423,
+								end: 452
+							},
+							output: [{
+								type: "raw",
+								value: " ",
+								position: {
+									start: 452,
+									end: 453
+								}
+							}, {
+								type: "output",
+								position: {
+									start: 453,
+									end: 472
+								},
+								stack: [{
+									type: "Twig.expression.type.variable",
+									value: "className",
+									match: ["className"],
+									position: {
+										start: 453,
+										end: 472
+									}
+								}, {
+									type: "Twig.expression.type.filter",
+									value: "raw",
+									match: ["|raw", "raw"],
+									position: {
+										start: 453,
+										end: 472
+									}
+								}]
+							}]
+						},
+						position: {
+							open: {
+								start: 423,
+								end: 452
+							},
+							close: {
+								start: 472,
+								end: 483
+							}
+						}
+					},
+					{
+						type: "raw",
+						value: "\"\n    role=\"dialog\"\n    aria-modal=\"true\"\n    tabindex=\"-1\"\n    ",
+						position: {
+							start: 483,
+							end: 547
+						}
+					},
+					{
+						type: "logic",
+						token: {
+							type: "Twig.logic.type.if",
+							stack: [
+								{
+									type: "Twig.expression.type.variable",
+									value: "title",
+									match: ["title"]
+								},
+								{
+									type: "Twig.expression.type.test",
+									filter: "defined"
+								},
+								{
+									type: "Twig.expression.type.variable",
+									value: "title",
+									match: ["title"]
+								},
+								{
+									type: "Twig.expression.type.operator.binary",
+									value: "and",
+									precidence: 13,
+									associativity: "leftToRight",
+									operator: "and"
+								}
+							],
+							position: {
+								start: 547,
+								end: 582
+							},
+							output: [
+								{
+									type: "raw",
+									value: "aria-labelledby=\"",
+									position: {
+										start: 582,
+										end: 599
+									}
+								},
+								{
+									type: "output",
+									position: {
+										start: 599,
+										end: 617
+									},
+									stack: [{
+										type: "Twig.expression.type.variable",
+										value: "modalTitleId",
+										match: ["modalTitleId"],
+										position: {
+											start: 599,
+											end: 617
+										}
+									}]
+								},
+								{
+									type: "raw",
+									value: "\"",
+									position: {
+										start: 617,
+										end: 618
+									}
+								}
+							]
+						},
+						position: {
+							open: {
+								start: 547,
+								end: 582
+							},
+							close: {
+								start: 618,
+								end: 628
+							}
+						}
+					},
+					{
+						type: "logic",
+						token: {
+							type: "Twig.logic.type.else",
+							match: ["else"],
+							position: {
+								start: 618,
+								end: 628
+							},
+							output: [
+								{
+									type: "raw",
+									value: "aria-label=\"",
+									position: {
+										start: 628,
+										end: 640
+									}
+								},
+								{
+									type: "output",
+									position: {
+										start: 640,
+										end: 673
+									},
+									stack: [{
+										type: "Twig.expression.type.variable",
+										value: "ariaLabel",
+										match: ["ariaLabel"],
+										position: {
+											start: 640,
+											end: 673
+										}
+									}, {
+										type: "Twig.expression.type.filter",
+										value: "default",
+										match: ["|default", "default"],
+										position: {
+											start: 640,
+											end: 673
+										},
+										params: [
+											{
+												type: "Twig.expression.type.parameter.start",
+												value: "(",
+												match: ["("],
+												position: {
+													start: 640,
+													end: 673
+												}
+											},
+											{
+												type: "Twig.expression.type.string",
+												value: "Dialog",
+												position: {
+													start: 640,
+													end: 673
+												}
+											},
+											{
+												type: "Twig.expression.type.parameter.end",
+												value: ")",
+												match: [")"],
+												position: {
+													start: 640,
+													end: 673
+												},
+												expression: !1
+											}
+										]
+									}]
+								},
+								{
+									type: "raw",
+									value: "\"",
+									position: {
+										start: 673,
+										end: 674
+									}
+								}
+							]
+						},
+						position: {
+							open: {
+								start: 618,
+								end: 628
+							},
+							close: {
+								start: 674,
+								end: 685
+							}
+						}
+					},
+					{
+						type: "raw",
+						value: "  >\n    ",
+						position: {
+							start: 686,
+							end: 694
+						}
+					},
+					{
+						type: "logic",
+						token: {
+							type: "Twig.logic.type.if",
+							stack: [
+								{
+									type: "Twig.expression.type.subexpression.end",
+									value: ")",
+									match: [")"],
+									expression: !0,
+									params: [
+										{
+											type: "Twig.expression.type.variable",
+											value: "title",
+											match: ["title"]
+										},
+										{
+											type: "Twig.expression.type.test",
+											filter: "defined"
+										},
+										{
+											type: "Twig.expression.type.variable",
+											value: "title",
+											match: ["title"]
+										},
+										{
+											type: "Twig.expression.type.operator.binary",
+											value: "and",
+											precidence: 13,
+											associativity: "leftToRight",
+											operator: "and"
+										}
+									]
+								},
+								{
+									type: "Twig.expression.type.subexpression.end",
+									value: ")",
+									match: [")"],
+									expression: !0,
+									params: [
+										{
+											type: "Twig.expression.type.variable",
+											value: "showCloseButton",
+											match: ["showCloseButton"]
+										},
+										{
+											type: "Twig.expression.type.test",
+											filter: "defined"
+										},
+										{
+											type: "Twig.expression.type.variable",
+											value: "showCloseButton",
+											match: ["showCloseButton"]
+										},
+										{
+											type: "Twig.expression.type.operator.binary",
+											value: "and",
+											precidence: 13,
+											associativity: "leftToRight",
+											operator: "and"
+										}
+									]
+								},
+								{
+									type: "Twig.expression.type.operator.binary",
+									value: "or",
+									precidence: 14,
+									associativity: "leftToRight",
+									operator: "or"
+								}
+							],
+							position: {
+								start: 694,
+								end: 783
+							},
+							output: [
+								{
+									type: "raw",
+									value: "    <div class=\"cui-modal-header\">\n      ",
+									position: {
+										start: 784,
+										end: 825
+									}
+								},
+								{
+									type: "logic",
+									token: {
+										type: "Twig.logic.type.if",
+										stack: [
+											{
+												type: "Twig.expression.type.variable",
+												value: "title",
+												match: ["title"]
+											},
+											{
+												type: "Twig.expression.type.test",
+												filter: "defined"
+											},
+											{
+												type: "Twig.expression.type.variable",
+												value: "title",
+												match: ["title"]
+											},
+											{
+												type: "Twig.expression.type.operator.binary",
+												value: "and",
+												precidence: 13,
+												associativity: "leftToRight",
+												operator: "and"
+											}
+										],
+										position: {
+											start: 825,
+											end: 860
+										},
+										output: [
+											{
+												type: "raw",
+												value: "      <h2 id=\"",
+												position: {
+													start: 861,
+													end: 875
+												}
+											},
+											{
+												type: "output",
+												position: {
+													start: 875,
+													end: 893
+												},
+												stack: [{
+													type: "Twig.expression.type.variable",
+													value: "modalTitleId",
+													match: ["modalTitleId"],
+													position: {
+														start: 875,
+														end: 893
+													}
+												}]
+											},
+											{
+												type: "raw",
+												value: "\" class=\"cui-modal-title\">",
+												position: {
+													start: 893,
+													end: 919
+												}
+											},
+											{
+												type: "output",
+												position: {
+													start: 919,
+													end: 930
+												},
+												stack: [{
+													type: "Twig.expression.type.variable",
+													value: "title",
+													match: ["title"],
+													position: {
+														start: 919,
+														end: 930
+													}
+												}]
+											},
+											{
+												type: "raw",
+												value: "</h2>\n      ",
+												position: {
+													start: 930,
+													end: 942
+												}
+											}
+										]
+									},
+									position: {
+										open: {
+											start: 825,
+											end: 860
+										},
+										close: {
+											start: 942,
+											end: 953
+										}
+									}
+								},
+								{
+									type: "raw",
+									value: "      ",
+									position: {
+										start: 954,
+										end: 960
+									}
+								},
+								{
+									type: "logic",
+									token: {
+										type: "Twig.logic.type.if",
+										stack: [
+											{
+												type: "Twig.expression.type.variable",
+												value: "showCloseButton",
+												match: ["showCloseButton"]
+											},
+											{
+												type: "Twig.expression.type.test",
+												filter: "defined"
+											},
+											{
+												type: "Twig.expression.type.variable",
+												value: "showCloseButton",
+												match: ["showCloseButton"]
+											},
+											{
+												type: "Twig.expression.type.operator.binary",
+												value: "and",
+												precidence: 13,
+												associativity: "leftToRight",
+												operator: "and"
+											}
+										],
+										position: {
+											start: 960,
+											end: 1015
+										},
+										output: [{
+											type: "raw",
+											value: "      <button type=\"button\" class=\"cui-modal-close-button\" aria-label=\"Close modal\">\n        &times;\n      </button>\n      ",
+											position: {
+												start: 1016,
+												end: 1139
+											}
+										}]
+									},
+									position: {
+										open: {
+											start: 960,
+											end: 1015
+										},
+										close: {
+											start: 1139,
+											end: 1150
+										}
+									}
+								},
+								{
+									type: "raw",
+									value: "    </div>\n    ",
+									position: {
+										start: 1151,
+										end: 1166
+									}
+								}
+							]
+						},
+						position: {
+							open: {
+								start: 694,
+								end: 783
+							},
+							close: {
+								start: 1166,
+								end: 1177
+							}
+						}
+					},
+					{
+						type: "raw",
+						value: "    <div class=\"cui-modal-body\">\n      ",
+						position: {
+							start: 1178,
+							end: 1217
+						}
+					},
+					{
+						type: "output",
+						position: {
+							start: 1217,
+							end: 1234
+						},
+						stack: [{
+							type: "Twig.expression.type.variable",
+							value: "content",
+							match: ["content"],
+							position: {
+								start: 1217,
+								end: 1234
+							}
+						}, {
+							type: "Twig.expression.type.filter",
+							value: "raw",
+							match: ["|raw", "raw"],
+							position: {
+								start: 1217,
+								end: 1234
+							}
+						}]
+					},
+					{
+						type: "raw",
+						value: "\n    </div>\n  </div>\n</div>\n",
+						position: {
+							start: 1234,
+							end: 1262
+						}
+					}
+				]
+			},
+			position: {
+				open: {
+					start: 45,
+					end: 82
+				},
+				close: {
+					start: 1262,
+					end: 1273
+				}
+			}
+		}],
+		precompiled: !0
+	});
+	t.options.allowInlineIncludes = !0;
+	try {
+		let n = e.defaultAttributes ? e.defaultAttributes : [];
+		return Array.isArray(n) || (n = Object.entries(n)), vn(t.render({
+			attributes: new F(n),
+			...e
+		}));
+	} catch (e) {
+		return vn("An error occurred whilst rendering /Users/silviacremascoli/Development/Repositories/core-ui-library/src/twig/Modal/Modal.twig: " + e.toString());
+	}
+}, bn = "button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])";
+function xn(e = document, t = {}) {
+	let { onClose: n, closeOnEscape: r = !0, closeOnOutsideClick: i = !0 } = t, a = Array.from(e.querySelectorAll(".cui-modal-overlay"));
+	if (a.length === 0) return;
+	let o = null, s = (e) => e.querySelector(".cui-modal"), c = (e) => {
+		e.hidden = !0, e.style.display = "none", document.body.style.overflow = "", o?.focus(), o = null, n?.();
+	};
+	a.forEach((e) => {
+		let t = s(e);
+		t && (o = document.activeElement, document.body.style.overflow = "hidden", requestAnimationFrame(() => {
+			t.focus();
+		}), e.querySelectorAll(".cui-modal-close-button, [data-cui-modal-close]").forEach((t) => {
+			t.addEventListener("click", () => c(e));
+		}), e.addEventListener("mousedown", (n) => {
+			i && !t.contains(n.target) && c(e);
+		}), t.addEventListener("keydown", (n) => {
+			let i = n;
+			if (r && i.key === "Escape") {
+				n.preventDefault(), c(e);
+				return;
+			}
+			if (i.key !== "Tab") return;
+			let a = Array.from(t.querySelectorAll(bn));
+			if (a.length === 0) {
+				n.preventDefault(), t.focus();
+				return;
+			}
+			let o = a[0], s = a[a.length - 1];
+			i.shiftKey && document.activeElement === o ? (n.preventDefault(), s.focus()) : !i.shiftKey && document.activeElement === s && (n.preventDefault(), o.focus());
+		}));
+	});
+}
+//#endregion
+//#region src/twig/Modal/index.ts
+function Sn(e) {
+	return yn(e);
+}
+//#endregion
+export { Lt as C, kt as D, At as E, Rt as S, Nt as T, Jt as _, gn as a, Ht as b, dn as c, an as d, on as f, Yt as g, en as h, _n as i, ln as l, tn as m, xn as n, mn as o, rn as p, yn as r, pn as s, Sn as t, cn as u, Kt as v, Pt as w, Vt as x, Gt as y };
