@@ -6,6 +6,7 @@ export { default as Button } from './Button';
 export { default as Icon } from './Icon/Icon.vue';
 export { default as Input } from './Input';
 export { default as Label } from './Label';
+export { default as Fieldset } from './Fieldset';
 export { default as Typography } from './Typography';
 export { default as Container } from './Container';
 export { Row, Col } from './Grid';

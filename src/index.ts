@@ -9,6 +9,7 @@ export type * from './components/Button/Button.types';
 export type * from './components/Grid/Grid.types';
 export type * from './components/Input/Input.types';
 export type * from './components/Label/Label.types';
+export type * from './components/Fieldset/Fieldset.types';
 export type * from './components/Typography/Typography.types';
 export type * from './components/Select/Select.types';
 export type * from './components/Textarea/Textarea.types';
@@ -22,18 +23,21 @@ export {
 	Button as ReactButton,
 	Input as ReactInput,
 	Label as ReactLabel,
+	Fieldset as ReactFieldset,
 	Typography as ReactTypography,
 } from './react';
 export {
 	Button as VueButton,
 	Input as VueInput,
 	Label as VueLabel,
+	Fieldset as VueFieldset,
 	Typography as VueTypography,
 } from './vue';
 export {
 	Button as TwigButton,
 	Input as TwigInput,
 	Label as TwigLabel,
+	Fieldset as TwigFieldset,
 	Typography as TwigTypography,
 } from './twig';
 

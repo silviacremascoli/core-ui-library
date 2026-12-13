@@ -10,6 +10,7 @@ export { Modal } from './Modal';
 export { Icon } from './Icon/Icon';
 export { Input } from './Input';
 export { Label } from './Label';
+export { Fieldset } from './Fieldset';
 export { Typography } from './Typography';
 export { Container } from './Container';
 export { Row, Col } from './Grid';

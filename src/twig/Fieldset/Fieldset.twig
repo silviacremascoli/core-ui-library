@@ -1,0 +1,5 @@
+{# Fieldset Component - Twig Template #}
+<fieldset class="cui-fieldset{% if className is defined %} {{ className|raw }}{% endif %}"{% if disabled %} disabled{% endif %}>
+  {% if legend is defined and legend is not empty %}<legend class="cui-fieldset__legend cui-label cui-label--medium">{{ legend }}</legend>{% endif %}
+  {{ content|default('')|raw }}
+</fieldset>
