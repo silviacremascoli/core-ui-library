@@ -58,15 +58,31 @@ const preview: Preview = {
         ],
       },
     },
+    mode: {
+      description: 'Appearance mode applied to the theme wrapper of every story',
+      toolbar: {
+        title: 'Mode',
+        icon: 'moon',
+        dynamicTitle: true,
+        items: [
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
+        ],
+      },
+    },
   },
   initialGlobals: {
     theme: 'default',
+    mode: 'light',
   },
   decorators: [
     (story, context) => {
       const themes = ['default', 'sage', 'amber', 'ocean', 'midnight'];
       const theme = themes.includes(context.globals.theme) ? context.globals.theme : 'default';
-      return `<div class="cui-theme--${theme}" style="background: var(--cui-color-background); color: var(--cui-color-text); padding: 16px;">${story()}</div>`;
+      const modes = ['light', 'dark'];
+      const mode = modes.includes(context.globals.mode) ? context.globals.mode : 'light';
+      const modeAttr = mode === 'dark' ? ' data-cui-mode="dark"' : '';
+      return `<div class="cui-theme--${theme}"${modeAttr} style="background: var(--cui-color-background); color: var(--cui-color-text); padding: 16px;">${story()}</div>`;
     },
   ],
   parameters: {
