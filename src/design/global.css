@@ -94,11 +94,15 @@
   --cui-transition-slow: all 0.3s ease;
 }
 
-/* FONTS */
-/* Apply the theme font to the page; components also use the token directly,
-   but plain markup (e.g. grid cells) inherits it from here */
+/* GLOBAL RULES */
+/* Apply the theme font and page colors to the page; components also use the
+   tokens directly, but plain markup (e.g. grid cells) inherits them from here.
+   The vars resolve from the theme active on <html>/<body> (default: :root), so
+   placing the theme class on <html> themes the whole page background */
 body {
   font-family: var(--cui-font-family);
+  background-color: var(--cui-color-background);
+  color: var(--cui-color-text);
 }
 
 
