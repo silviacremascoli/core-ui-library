@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Theming (dark mode):** every theme now ships a dark mode via `data-cui-mode="dark"` on the theme wrapper (supported on `:root` too) — `default`, `sage`, `amber` and `ocean` each get a `[data-cui-mode="dark"]` palette block in `themes.css` with `color-scheme: dark`, dark surfaces, lightened accents consistent with each theme's palette, and dark control backgrounds (`--cui-input-background`, matching midnight's opt-out pattern); `midnight` remains dark by default
 - **Theming (page background):** `body` now paints `background-color: var(--cui-color-background)` and `color: var(--cui-color-text)` in `global.css`, and those variables resolve from the theme active on `<html>` — placing the theme class (and `data-cui-mode`) on the `<html>` element themes the whole page background with no app-level `body:has(...)` rules
 - **Storybook:** new Mode toolbar selector (Light/Dark) next to the Theme selector in `.storybook/preview.ts` — it applies `data-cui-mode` to the theme wrapper of every story, so all components can be previewed in dark mode in combination with any theme
+- **Utilities:** new `cui-list-none` (`list-style: none`) in `utilities/text.css`, for semantic lists that should render without markers (nav lists, card lists, …)
+- **Utilities:** new `cui-flex-nowrap` (`flex-wrap: nowrap`) in `utilities/layout.css`, plus per-breakpoint `cui-flex-wrap-{bp}` / `cui-flex-nowrap-{bp}` variants (sm–xxl), so wrap behavior can switch at a breakpoint — e.g. `cui-flex-nowrap cui-flex-wrap-sm` is nowrap below sm and wraps from sm up
 
 ### Changed
 
@@ -18,11 +20,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Input stories:** removed the `OceanTheme` story — light/dark preview is now covered by the Mode toolbar toggle
 - **Docs:** README and `docs/PROJECT-OVERVIEW.md` document `data-cui-mode="dark"`, the Storybook Mode selector, and the page-background rule; the ocean focus color is listed as ocean blue (`--cui-color-primary`) in the theme table
 
+### Removed
+
+- **Utilities (text):** all arbitrary font-size classes `cui-text-[Npx]` (8–100px, 93 rules) are removed — the named scale `cui-text-xs…4xl` (plus per-breakpoint `cui-text-{bp}-{tier}` variants) covers sizing, and nothing in the library or the consuming apps used the arbitrary values. Use the closest tier instead (e.g. `cui-text-[22px]` → `cui-text-xl`/`cui-text-2xl`)
+- **Utilities:** the remaining arbitrary-value blocks are removed as well, since no consumer used them: `cui-rounded-[Npx]` (0–60px, base + per-breakpoint) in `border.css`, `cui-opacity-[N]` (0.05–1.0) in `effects.css`, and `cui-line-height-[N]` (1.0–2.0) in `text.css`. Use the named utilities instead — `cui-rounded-none/sm/md/lg/full`, `cui-opacity-50/75`, `cui-line-height-compact/tight/normal/relaxed`
+
 ### Fixed
 
 - **Theming (dark-mode cascade):** the default dark block previously used `:root[data-cui-mode="dark"]` (specificity 0,2,0), which overrode named themes' base blocks (0,1,0) on `<html>` — so ocean/sage in dark mode inherited the default theme's orange focus ring (`#e0764f`). The default dark selector is now `:where(:root, .cui-theme--default)[data-cui-mode="dark"]` (zero-specificity, so named theme dark blocks always win), and the ocean/sage dark blocks re-declare their focus-ring tokens explicitly
 - **Theming (dark-mode contrast):** all dark palettes audited against WCAG contrast — default's primary jade deepened (`#2a7d5c` / hover `#267554` / active `#1e5a44`) so white button text reaches 4.5:1; sage dark primary buttons keep the dark purple text (`--cui-button-primary-color: #26213f`, 7.68:1 on the light sage fill); borders lightened to ≥3:1 against the background in sage/amber/ocean; control marks use dark-on-light accents where the fill is light (sage, amber, ocean); ocean's button active state pinned to `#3d5f72` (6.82:1 with white text); ocean dark gains `--cui-color-surface: #1d2831` so `cui-*-surface` utilities (e.g. `cui-bg-surface` cards) work on the dark theme
 - **Ocean theme:** outline buttons now set `--cui-button-outline-hover-background: var(--cui-color-secondary-hover)` in both light and dark mode — the theme's `--cui-color-secondary` (`#e3f1f7`) is nearly identical to its page background (`#f6fafc`), so the default outline-button hover tint was invisible; the hover now uses the stronger `--cui-color-secondary-hover` (`#cee4ee`) for a clearly visible state
+- **Utilities (display cascade):** base `.cui-hidden` lived in `effects.css`, which is imported after `layout.css` — so in the built bundle it was emitted after the per-breakpoint display utilities and always won at equal specificity, making `cui-hidden cui-block-sm`-style combinations impossible (the breakpoint variant never applied). `.cui-hidden` now lives with the other base display utilities in `layout.css`, before the breakpoint blocks, so `cui-block-sm`/`cui-hidden-sm` correctly override it when their media query matches
 
 ## [0.4.3] - 2026-12-12
 
