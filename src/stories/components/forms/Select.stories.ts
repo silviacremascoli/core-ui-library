@@ -29,7 +29,7 @@ export interface SelectArgs {
 }
 
 const meta: Meta<SelectArgs> = {
-  title: 'Components/Select',
+  title: 'Components/Forms/Select',
   tags: ['autodocs'],
   render: (args) => Select(args),
   argTypes: {

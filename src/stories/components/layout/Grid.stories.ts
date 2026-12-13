@@ -26,7 +26,7 @@ const demoCol = (label: string, args: GridStoryArgs) =>
   });
 
 const meta: Meta<GridStoryArgs> = {
-  title: 'Components/Grid',
+  title: 'Components/Layout/Grid',
   tags: ['autodocs'],
   render: (args) => {
     const row = rowTemplate({

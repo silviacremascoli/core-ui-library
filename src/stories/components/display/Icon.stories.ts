@@ -5,7 +5,7 @@ import { fontAwesomeIconNames } from '../../../components/Icon/Icon.registry';
 import '../../../components/Icon/Icon.css';
 
 const meta: Meta<IconArgs> = {
-  title: 'Components/Icon',
+  title: 'Components/Display/Icon',
   tags: ['autodocs'],
   render: (args) => iconTemplate(args),
   argTypes: {

@@ -3,6 +3,7 @@ import type { Preview } from '@storybook/html';
 // Import global styles and themes for all stories
 import '../src/design/global.css';
 import '../src/design/themes.css';
+import '../src/design/utilities.css';
 
 const customViewports = {
   small: {
@@ -72,7 +73,17 @@ const preview: Preview = {
     layout: 'padded',
     options: {
       storySort: {
-        order: ['Project', 'Components', '*'],
+        order: [
+          'Project',
+          'Components/Controls',
+          'Components/Forms',
+          'Components/Layout',
+          'Components/Surfaces',
+          'Components/Overlay',
+          'Components/Display',
+          'Components/Typography',
+          '*',
+        ],
       },
     },
     controls: {

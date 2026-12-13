@@ -33,7 +33,7 @@ export interface RadioGroupArgs {
 }
 
 const meta: Meta<RadioArgs> = {
-  title: 'Components/Radio',
+  title: 'Components/Forms/Radio',
   tags: ['autodocs'],
   render: (args) => radioTemplate(args),
   argTypes: {
@@ -165,7 +165,7 @@ export const Filled: Story = {
 
 // Radio Group stories
 const groupMeta: Meta<RadioGroupArgs> = {
-  title: 'Components/Radio/RadioGroup',
+  title: 'Components/Forms/Radio/RadioGroup',
   tags: ['autodocs'],
   render: (args) => radioGroupTemplate(args),
   argTypes: {

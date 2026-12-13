@@ -21,7 +21,7 @@ export interface ModalArgs {
 }
 
 const meta: Meta<ModalArgs> = {
-  title: 'Components/Modal',
+  title: 'Components/Overlay/Modal',
   tags: ['autodocs'],
   render: (args, context) =>
     modalTemplate({
@@ -36,26 +36,14 @@ const meta: Meta<ModalArgs> = {
         .join(' '),
     }),
   decorators: [
-    // The html renderer expects a string from render(), so the behavior is
-    // wired after Storybook inserts the markup: on the next frame the
-    // freshly rendered overlay gets the same initModal() treatment a
-    // framework-free consumer applies (close button, Escape, outside click,
-    // focus management, Tab containment).
     (story: Parameters<Decorator<ModalArgs>>[0], context: Parameters<Decorator<ModalArgs>>[1]) => {
       if (context.viewMode === 'docs') {
-        // Docs view: embed the overlay in a fixed-height preview container.
-        // No initModal() here — it would scroll-lock the docs page and steal
-        // focus for every story at once; the interactive behavior is
-        // demonstrated in the story canvas.
         return `<div style="position: relative; height: 360px; overflow: hidden; border-radius: 12px;">${story() as string}</div>`;
       }
       requestAnimationFrame(() => {
-        // Reset any scroll lock left behind by a previously rendered story.
         document.body.style.overflow = '';
         const root = context?.canvasElement ?? document;
         const overlay = root.querySelector<HTMLElement>('.cui-modal-overlay');
-        // The closing options are part of the story's args (the Twig template
-        // is static markup), so forward them to the behavior wiring.
         if (overlay?.parentElement) {
           initModal(overlay.parentElement, {
             closeOnOutsideClick: context.args?.closeOnOutsideClick ?? true,
@@ -104,7 +92,7 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'A dialog surface with proper semantics: the container renders `role="dialog"` and `aria-modal="true"`, the title is associated via `aria-labelledby` (SSR-safe id), focus is placed on the dialog itself on open — no visible ring for pointer users — and is restored to the triggering element on close; Tab is contained inside the dialog, so keyboard users reach the close button first. Closing on Escape and outside click is on by default; the page behind the dialog is scroll-locked. This preview wires `initModal()`, so the close button, Escape and the overlay genuinely close the dialog — the same behavior React and Vue adapters have built in; Twig consumers call `initModal()` once after rendering (see `@silviacremascoli/core-ui/twig`).',
+          'A dialog surface with proper semantics: the container renders `role="dialog"` and `aria-modal="true"`, the title is associated via `aria-labelledby` (SSR-safe id), focus is placed on the dialog itself on open — no visible ring for pointer users — and is restored to the triggering element on close; Tab is contained inside the dialog, so keyboard users reach the close button first. Closing on Escape and outside click is on by default; the page behind the dialog is scroll-locked. This preview wires `initModal()`, so the close button, Escape and the overlay genuinely close the dialog — the same behavior React and Vue adapters have built in; Twig consumers call `initModal()` once after rendering (see `core-ui-library/twig`).',
       },
     },
   },

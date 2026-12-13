@@ -21,7 +21,7 @@ export interface CheckboxArgs {
 }
 
 const meta: Meta<CheckboxArgs> = {
-  title: 'Components/Checkbox',
+  title: 'Components/Forms/Checkbox',
   tags: ['autodocs'],
   render: (args) => checkboxTemplate(args),
   argTypes: {

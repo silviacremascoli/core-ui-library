@@ -8,7 +8,7 @@ import "../../../components/Button/Button.css";
 
 // Metadata with strict Meta typing
 const meta: Meta<ButtonArgs> = {
-  title: "Components/Button",
+  title: "Components/Controls/Button",
   tags: ["autodocs"],
 
   render: (args) => buttonTemplate(args),

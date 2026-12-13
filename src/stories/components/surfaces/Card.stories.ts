@@ -14,7 +14,7 @@ export interface CardArgs {
 }
 
 const meta: Meta<CardArgs> = {
-  title: 'Components/Card',
+  title: 'Components/Surfaces/Card',
   tags: ['autodocs'],
   render: (args) => cardTemplate(args),
   decorators: [

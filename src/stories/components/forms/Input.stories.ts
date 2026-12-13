@@ -8,7 +8,7 @@ import "../../../components/Input/Input.css";
 import "../../../components/Label/Label.css";
 
 const meta: Meta<InputArgs> = {
-  title: "Components/Input",
+  title: "Components/Forms/Input",
   tags: ["autodocs"],
   render: (args) => inputTemplate(args),
   argTypes: {

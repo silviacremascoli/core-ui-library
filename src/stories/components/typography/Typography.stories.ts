@@ -6,7 +6,7 @@ import '../../../components/Typography/Typography.css';
 type TypographyStoryArgs = TypographyArgs & { customFontFamily?: string };
 
 const meta: Meta<TypographyStoryArgs> = {
-  title: 'Components/Typography',
+  title: 'Components/Typography/Typography',
   tags: ['autodocs'],
   render: ({ customFontFamily, fontFamily, ...args }) => typographyTemplate({
     ...args,

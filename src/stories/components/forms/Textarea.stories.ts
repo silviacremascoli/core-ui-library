@@ -31,7 +31,7 @@ export interface TextareaArgs {
 }
 
 const meta: Meta<TextareaArgs> = {
-  title: 'Components/Textarea',
+  title: 'Components/Forms/Textarea',
   tags: ['autodocs'],
   render: (args) => textareaTemplate(args),
   argTypes: {

@@ -14,7 +14,7 @@ export interface ContainerArgs {
 }
 
 const meta: Meta<ContainerArgs> = {
-  title: 'Components/Container',
+  title: 'Components/Layout/Container',
   tags: ['autodocs'],
   render: (args) => containerTemplate(args),
   argTypes: {

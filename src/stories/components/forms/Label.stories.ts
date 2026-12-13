@@ -15,7 +15,7 @@ export interface LabelArgs {
 }
 
 const meta: Meta<LabelArgs> = {
-  title: 'Components/Label',
+  title: 'Components/Forms/Label',
   tags: ['autodocs'],
   render: (args) => labelTemplate(args),
   argTypes: {
