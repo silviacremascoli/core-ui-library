@@ -95,7 +95,7 @@ npm run build-storybook  # static Storybook build (as deployed on Netlify)
 
 The spacing and sizing utility classes are **compiled by Sass loops** in `src/design/utilities/spacing.scss` and `sizing.scss` — those rules should not be handwritten. The value × property × breakpoint matrices live in the SCSS variables at the top of those files: `$spacing-values` must match the `--cui-spacing-*` tokens in `src/design/global.css`, and `$breakpoints` (shared via `_config.scss`) controls which responsive variants are emitted.
 
-Use the Storybook toolbar's Theme selector to preview components in each theme.
+Use the Storybook toolbar's Theme selector to preview components in each theme, and the Mode selector to switch any theme between light and dark appearance (`.cui-theme--midnight` is dark by default).
 
 ## Using the Library
 
@@ -156,7 +156,9 @@ export function ContactForm() {
 
 Available themes are `.cui-theme--default`, `.cui-theme--sage`, `.cui-theme--amber`, `.cui-theme--ocean`, and `.cui-theme--midnight`. Components inherit `.cui-theme--default` from the root palette; add a theme wrapper to select a different palette or scope a nested theme.
 
-For Ocean's mode-specific Input focus ring, set `data-cui-mode="light"` or `data-cui-mode="dark"` on the `.cui-theme--ocean` wrapper. A dedicated story clearly shows these focus styles.
+Every theme ships with a dark mode: set `data-cui-mode=\"dark\"` on the theme wrapper (for example `<div class=\"cui-theme--ocean\"data-cui-mode=\"dark\">`) to switch to that theme's dark palette. `.cui-theme--midnight` is dark by default. In Storybook, use the toolbar's Mode selector to preview any theme in dark mode.
+
+The page background follows the active theme: the library sets `body { background-color: var(--cui-color-background); color: var(--cui-color-text); }`, and those variables resolve from the theme on `<html>`. To theme the whole page, put the theme class (and `data-cui-mode`) on the `<html>` element, e.g. `<html class="cui-theme--ocean" data-cui-mode="dark">` — no extra CSS needed. A theme class on a wrapper element only styles that subtree.
 
 ### Buttons
 

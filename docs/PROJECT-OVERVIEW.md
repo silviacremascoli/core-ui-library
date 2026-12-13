@@ -59,7 +59,7 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 | `default` | Neutral palette, suitable for any project | Terracotta (`#a84f36`) |
 | `sage` | Green-based, organic feel | Sage green (`--cui-color-primary-active`, `#5c715e`) |
 | `amber` | Warm, earthy tones | Deep amber (`--cui-color-warning`, `#9a5e00`) |
-| `ocean` | Cool, professional | Terracotta (light mode, `#ba7154`) / Ocean-blue (dark mode, `#56899d`) |
+| `ocean` | Cool, professional | Ocean blue (`--cui-color-primary`, `#56899d`) |
 | `midnight` | Dark mode optimized | Electric coral (`#ff4a57`) |
 
 ### Design Tokens
@@ -458,7 +458,7 @@ npm run build      # build the library
 npm run build-storybook  # static Storybook build (as deployed on Netlify)
 ```
 
-Use the Storybook toolbar's Theme selector to preview components in each of the 5 themes.
+Use the Storybook toolbar's Theme selector to preview components in each of the 5 themes, and the Mode selector to switch any theme between light and dark appearance (`midnight` is dark by default).
 
 ---
 
@@ -610,7 +610,8 @@ import "core-ui-library/styles";
 ### Theming
 - Use theme classes on container elements
 - Nested themes are supported
-- Ocean theme supports light/dark modes via `data-cui-mode`
+- All themes support a dark mode via `data-cui-mode="dark"` on the theme wrapper; `midnight` is dark by default
+- In Storybook, the toolbar's Mode selector applies `data-cui-mode` to every story's theme wrapper
 
 ### Icons
 - Use registered FontAwesome icon names
