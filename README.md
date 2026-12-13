@@ -99,13 +99,31 @@ Use the Storybook toolbar's Theme selector to preview components in each theme.
 
 ## Using the Library
 
-The package can be installed from GitHub. Pin a release tag or commit for reproducible installs; the GitHub dependency runs the package's `prepare` script and builds `dist`.
+The package can be installed from GitHub:
 
 ```json
 {
   "dependencies": {
-    "core-ui-library": "github:silviacremascoli/core-ui-library#<tag-or-commit>"
+    "core-ui-library": "github:silviacremascoli/core-ui-library#main"
   }
+}
+```
+
+The `dist/` folder is gitignored, so the GitHub dependency runs the package's `prepare` script and builds `dist` at install time on your machine or CI — that is what makes the export subpaths (`core-ui-library/react`, `/vue`, `/twig`, `/styles`) resolve. To pin a reproducible version, use a release tag or commit sha instead of `#main` (e.g. `github:silviacremascoli/core-ui-library#v0.4.3`).
+
+### Updating the library
+
+To pick up new library changes from `main`, re-install the branch explicitly:
+
+```bash
+npm install core-ui-library@github:silviacremascoli/core-ui-library#main
+```
+
+or add a script to your `package.json` and run that instead:
+
+```json
+"scripts": {
+  "update:core-ui": "npm install core-ui-library@github:silviacremascoli/core-ui-library#main"
 }
 ```
 
