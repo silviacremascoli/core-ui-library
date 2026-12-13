@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Icon registry (SSR support):** `loadIconRegistry()` is exported from the root, React and Vue entries — server-side renderers (Astro, Nuxt, Next) await it once before rendering, and components then resolve icons synchronously (`resolveIconMarkupSyncIfLoaded`) so the SVG markup is baked into the static HTML. Without the preload, an SSG build renders empty icon spans; with it, static sites keep their icons while still shipping no registry code to the browser
 - **React/Vue Icon and Select:** resolve icon markup asynchronously (registry chunk) with render-safe fallbacks — an unavailable registry leaves the icon as an empty span and the Select fully usable without its arrow
 
+### Fixed
+
+- **Select:** the custom arrow (`.cui-select-arrow`) was no longer vertically aligned with the `<select>` — its top offset is adjusted to `8px` so the chevron centers correctly against the control
+
 ## [0.4.4] - 2026-12-13
 
 ### Added
