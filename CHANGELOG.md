@@ -4,6 +4,24 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.4] - 2026-12-13
+
+### Added
+
+- **Theming (dark mode):** every theme now ships a dark mode via `data-cui-mode="dark"` on the theme wrapper (supported on `:root` too) — `default`, `sage`, `amber` and `ocean` each get a `[data-cui-mode="dark"]` palette block in `themes.css` with `color-scheme: dark`, dark surfaces, lightened accents consistent with each theme's palette, and dark control backgrounds (`--cui-input-background`, matching midnight's opt-out pattern); `midnight` remains dark by default
+- **Theming (page background):** `body` now paints `background-color: var(--cui-color-background)` and `color: var(--cui-color-text)` in `global.css`, and those variables resolve from the theme active on `<html>` — placing the theme class (and `data-cui-mode`) on the `<html>` element themes the whole page background with no app-level `body:has(...)` rules
+- **Storybook:** new Mode toolbar selector (Light/Dark) next to the Theme selector in `.storybook/preview.ts` — it applies `data-cui-mode` to the theme wrapper of every story, so all components can be previewed in dark mode in combination with any theme
+
+### Changed
+
+- **Ocean theme:** removed the `[data-cui-mode="light"]` / `[data-cui-mode="dark"]` focus-ring overrides and the terracotta (`#ba7154`) dual ring that contrasted with the palette — the focus ring is now a single `0 0 0 3px var(--cui-color-primary)` ring that follows the theme's ocean blue in every mode
+- **Input stories:** removed the `OceanTheme` story — light/dark preview is now covered by the Mode toolbar toggle
+- **Docs:** README and `docs/PROJECT-OVERVIEW.md` document `data-cui-mode="dark"`, the Storybook Mode selector, and the page-background rule; the ocean focus color is listed as ocean blue (`--cui-color-primary`) in the theme table
+
+### Fixed
+
+- **Theming (dark-mode contrast):** all dark palettes audited against WCAG contrast — default's primary jade deepened (`#2a7d5c` / hover `#267554` / active `#1e5a44`) so white button text reaches 4.5:1; sage dark primary buttons keep the dark purple text (`--cui-button-primary-color: #26213f`, 7.68:1 on the light sage fill); borders lightened to ≥3:1 against the background in sage/amber/ocean; control marks use dark-on-light accents where the fill is light (sage, amber, ocean); ocean's button active state pinned to `#3d5f72` (6.82:1 with white text); ocean dark gains `--cui-color-surface: #1d2831` so `cui-*-surface` utilities (e.g. `cui-bg-surface` cards) work on the dark theme
+
 ## [0.4.3] - 2026-12-12
 
 ### Added
