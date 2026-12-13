@@ -374,6 +374,10 @@
   --cui-button-primary-focus-background: #386477;
   --cui-button-primary-focus-color: var(--cui-color-text-inverse);
   --cui-button-primary-focus-border-color: #386477;
+  /* The default fallback (--cui-color-secondary) is nearly identical to the
+     background in this theme, so use the stronger hover tone for a visible
+     outline-button hover */
+  --cui-button-outline-hover-background: var(--cui-color-secondary-hover);
 
   /* Colors */
   --cui-color-primary: #56899d;
@@ -436,6 +440,7 @@
   --cui-button-primary-focus-border-color: #4b7288;
   --cui-button-primary-active-background: #3d5f72;
   --cui-button-primary-active-border-color: #3d5f72;
+  --cui-button-outline-hover-background: var(--cui-color-secondary-hover);
   --cui-color-primary: #6fa3ba;
   --cui-color-primary-hover: #5b93ac;
   --cui-color-primary-active: #7fb4c9;
