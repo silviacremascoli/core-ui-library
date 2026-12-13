@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.5] - 2026-12-14
+
+### Changed
+
+- **Icon registry (bundle size):** the Font Awesome icon registry (~2,100+ icons) is no longer statically imported by the React and Vue adapters — it now loads through a dynamic import (`Icon.lazy.ts`) on first use, which keeps it in a separate chunk that consumers only fetch when an Icon is actually rendered (or a Select resolves its chevron). Previously, importing any single core-ui React or Vue component bundled the entire icon registry into the consuming app (~1.9 MB of JavaScript even when no icon was used). The first icon render resolves asynchronously after the registry chunk loads; the markup then renders as soon as it arrives. The Twig adapters keep the static import (server-side rendering, no browser bundle cost), and Storybook keeps direct registry access for its controls
+- **React/Vue Icon and Select:** resolve icon markup asynchronously (registry chunk) with render-safe fallbacks — an unavailable registry leaves the icon as an empty span and the Select fully usable without its arrow
+
 ## [0.4.4] - 2026-12-13
 
 ### Added

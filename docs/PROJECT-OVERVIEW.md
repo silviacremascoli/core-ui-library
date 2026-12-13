@@ -102,7 +102,7 @@ src/
 │   ├── Container/           # Container.css + Container.types.ts
 │   ├── Fieldset/            # Fieldset.css + Fieldset.types.ts
 │   ├── Grid/                # Grid.css + Grid.types.ts (Row + Col)
-│   ├── Icon/                # Icon.css + Icon.types.ts + Icon.registry.ts
+│   ├── Icon/                # Icon.css + Icon.types.ts + Icon.registry.ts + Icon.lazy.ts
 │   ├── Input/               # Input.css + Input.types.ts
 │   ├── Label/               # Label.css + Label.types.ts
 │   ├── Modal/               # Modal.css + Modal.types.ts + Modal.behavior.ts
@@ -173,7 +173,7 @@ src/
 
 **Status:** ✅ Live with 2,100+ icons
 
-- **Icon Registry:** All FontAwesome Free icons automatically imported
+- **Icon Registry:** All FontAwesome Free icons, loaded lazily — the registry lives in its own chunk (via `Icon.lazy.ts`), fetched on first icon resolution, so consumers that render no Icon component never download it
   - **Solid icons:** `plus`, `check`, `xmark`, `heart`, etc.
   - **Regular icons:** `heart-regular`, `envelope-regular`, `user-regular`, etc. (with `-regular` suffix)
   - **Brand icons:** `github`, `twitter`, `facebook`, `docker`, etc.
