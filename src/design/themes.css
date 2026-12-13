@@ -48,9 +48,10 @@
   --cui-border-radius-lg: 10px;
 }
 
-/* DEFAULT DARK MODE: deep warm charcoal surfaces with lightened jade accents */
-:root[data-cui-mode="dark"],
-.cui-theme--default[data-cui-mode="dark"] {
+/* DEFAULT DARK MODE: deep warm charcoal surfaces with lightened jade accents.
+   :where() keeps this block at zero specificity so a named theme's own
+   [data-cui-mode="dark"] block (higher specificity) always wins on <html> */
+:where(:root, .cui-theme--default)[data-cui-mode="dark"] {
   color-scheme: dark;
   --cui-color-primary: #2a7d5c;
   --cui-color-primary-hover: #267554;
@@ -233,6 +234,8 @@
   --cui-color-overlay: rgba(10, 8, 24, 0.55);
   --cui-color-control-mark: #26213f;
   --cui-focus-ring-color: #b6d2bf;
+  --cui-focus-ring-shadow: none;
+  --cui-control-focus-ring-shadow: none;
   --cui-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
@@ -467,6 +470,9 @@
   --cui-color-border-dark: #5f727c;
   --cui-color-overlay: rgba(8, 14, 18, 0.55);
   --cui-color-control-mark: #141c22;
+  --cui-focus-ring-color: var(--cui-color-primary);
+  --cui-focus-ring-shadow: 0 0 0 3px var(--cui-color-primary);
+  --cui-control-focus-ring-shadow: 0 0 0 3px var(--cui-color-primary);
 }
 
 /* MIDNIGHT THEME: Dark navy & slate background, vibrant electric coral accent, and glowing focus ring */

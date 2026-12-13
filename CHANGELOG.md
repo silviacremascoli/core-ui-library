@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Theming (dark-mode cascade):** the default dark block previously used `:root[data-cui-mode="dark"]` (specificity 0,2,0), which overrode named themes' base blocks (0,1,0) on `<html>` — so ocean/sage in dark mode inherited the default theme's orange focus ring (`#e0764f`). The default dark selector is now `:where(:root, .cui-theme--default)[data-cui-mode="dark"]` (zero-specificity, so named theme dark blocks always win), and the ocean/sage dark blocks re-declare their focus-ring tokens explicitly
 - **Theming (dark-mode contrast):** all dark palettes audited against WCAG contrast — default's primary jade deepened (`#2a7d5c` / hover `#267554` / active `#1e5a44`) so white button text reaches 4.5:1; sage dark primary buttons keep the dark purple text (`--cui-button-primary-color: #26213f`, 7.68:1 on the light sage fill); borders lightened to ≥3:1 against the background in sage/amber/ocean; control marks use dark-on-light accents where the fill is light (sage, amber, ocean); ocean's button active state pinned to `#3d5f72` (6.82:1 with white text); ocean dark gains `--cui-color-surface: #1d2831` so `cui-*-surface` utilities (e.g. `cui-bg-surface` cards) work on the dark theme
 
 ## [0.4.3] - 2026-12-12
