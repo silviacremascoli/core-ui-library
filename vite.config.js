@@ -28,6 +28,7 @@ export default defineConfig({
         'twig/index': resolve(__dirname, 'src/twig/index.ts'),
       },
       name: 'CoreUI',
+      cssFileName: 'core-ui',
       fileName: (format, entryName) => {
         if (entryName === 'index') {
           return `core-ui.${format}.js`;
