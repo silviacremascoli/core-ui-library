@@ -223,29 +223,6 @@ export const Time: Story = {
   },
 };
 
-export const OceanTheme: Story = {
-  globals: { theme: "ocean" },
-  render: (args) => `
-    <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-      <div class="cui-theme--ocean" data-cui-mode="light" style="padding: 24px; background: var(--cui-color-background); border-radius: 12px; display: flex; flex-direction: column; gap: 12px; flex: 1 1 260px;">
-        <label style="font-family: var(--cui-font-family); font-size: 0.875rem; color: var(--cui-color-text); font-weight: 500;">Light · Terracotta focus</label>
-        ${inputTemplate({ ...args, label: "Light mode", placeholder: "Type something...", shape: "default", clearable: true, fullWidth: true })}
-      </div>
-      <div class="cui-theme--ocean" data-cui-mode="dark" style="padding: 24px; background: var(--cui-color-background); border-radius: 12px; display: flex; flex-direction: column; gap: 12px; flex: 1 1 260px;">
-        <label style="font-family: var(--cui-font-family); font-size: 0.875rem; color: var(--cui-color-text); font-weight: 500;">Dark · Ocean-blue focus</label>
-        ${inputTemplate({ ...args, label: "Dark mode", placeholder: "Type something...", shape: "default", clearable: true, fullWidth: true })}
-      </div>
-    </div>
-  `,
-  parameters: {
-    docs: {
-      description: {
-        story: "Ocean theme supports light and dark appearance modes. Tab between the fields to see the terracotta light ring and ocean-blue dark ring.",
-      },
-    },
-  },
-};
-
 export const Accessibility: Story = {
   args: {
     label: "First name",
