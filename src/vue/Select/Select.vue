@@ -47,7 +47,7 @@
 <script lang="ts">
 import { defineComponent, computed, ref, useId, PropType } from 'vue';
 import type { SelectOption, SelectSize } from '../../components/Select/Select.types';
-import { resolveIconMarkupAsync } from '../../components/Icon/Icon.lazy';
+import { resolveIconMarkupAsync, resolveIconMarkupSyncIfLoaded } from '../../components/Icon/Icon.lazy';
 import { handleSelectKeydown } from '../../components/Select/Select.behavior';
 
 export default defineComponent({
@@ -104,9 +104,9 @@ export default defineComponent({
       ].filter(Boolean).join(' ');
     });
 
-    // The chevron comes from the lazily loaded icon registry chunk; the
-    // arrow appears as soon as the registry has loaded.
-    const arrowMarkup = ref('');
+    // In SSR the registry is preloaded, so the chevron resolves
+    // synchronously; in the browser it arrives with the lazy chunk.
+    const arrowMarkup = ref(resolveIconMarkupSyncIfLoaded('chevron-down') ?? '');
     resolveIconMarkupAsync('chevron-down')
       .then((markup) => { arrowMarkup.value = markup ?? ''; })
       .catch(() => { /* Registry unavailable; select stays usable. */ });

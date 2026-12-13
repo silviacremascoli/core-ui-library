@@ -18,7 +18,7 @@
 <script lang="ts">
 import { defineComponent, computed, ref, watch, PropType } from 'vue';
 import type { IconSize, IconColor } from '../../components/Icon/Icon.types';
-import { resolveIconMarkupAsync } from '../../components/Icon/Icon.lazy';
+import { resolveIconMarkupAsync, resolveIconMarkupSyncIfLoaded } from '../../components/Icon/Icon.lazy';
 
 export default defineComponent({
   name: 'Icon',
@@ -51,9 +51,11 @@ export default defineComponent({
       ].filter(Boolean).join(' ');
     });
 
-    // The registry chunk loads lazily on first use, so the markup resolves
-    // asynchronously and the icon renders as soon as it arrives.
-    const iconMarkup = ref<string | undefined>(undefined);
+    // In SSR (e.g. an Astro build), the registry is preloaded before
+    // rendering, so the first icon resolves synchronously and the markup is
+    // baked into the static HTML. In the browser it resolves asynchronously
+    // from the lazy registry chunk on first use.
+    const iconMarkup = ref<string | undefined>(resolveIconMarkupSyncIfLoaded(props.icon));
 
     watch(
       () => props.icon,

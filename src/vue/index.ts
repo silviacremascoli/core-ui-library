@@ -25,3 +25,7 @@ export type { TypographyProps, TypographyTag, TypographyVariant, TypographyAlign
 export type { SelectProps, SelectArgs, SelectOption, SelectSize } from '../components/Select/Select.types';
 export type { TextareaProps, TextareaArgs, TextareaSize } from '../components/Textarea/Textarea.types';
 
+
+// Preloads the Font Awesome registry so server-side rendering (Astro, Nuxt)
+// can resolve icons synchronously during the build.
+export { loadIconRegistry } from '../components/Icon/Icon.lazy';

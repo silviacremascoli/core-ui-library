@@ -26,3 +26,7 @@ export type { CheckboxProps } from '../components/Checkbox/Checkbox.types';
 export type { RadioProps, RadioArgs, RadioOption, RadioGroupProps, RadioGroupArgs } from '../components/Radio/Radio.types';
 export type { ModalProps, ModalSize, ModalPosition } from '../components/Modal/Modal.types';
 
+
+// Preloads the Font Awesome registry so server-side rendering (Next.js, Astro)
+// can resolve icons synchronously during the build.
+export { loadIconRegistry } from '../components/Icon/Icon.lazy';

@@ -13,11 +13,30 @@
 type RegistryModule = typeof import('./Icon.registry');
 
 let registryPromise: Promise<RegistryModule> | null = null;
+let cachedRegistry: RegistryModule | null = null;
 
-/** Loads the icon registry once; subsequent calls share the same promise. */
+/**
+ * Loads the icon registry once; subsequent calls share the same promise.
+ * Server-side renderers (Astro, Nuxt, Next) should await this once before
+ * rendering, so components can resolve icons synchronously (see
+ * `resolveIconMarkupSyncIfLoaded`).
+ */
 export function loadIconRegistry(): Promise<RegistryModule> {
-  registryPromise ??= import('./Icon.registry');
+  if (cachedRegistry) return Promise.resolve(cachedRegistry);
+  registryPromise ??= import('./Icon.registry').then((module) => {
+    cachedRegistry = module;
+    return module;
+  });
   return registryPromise;
+}
+
+/**
+ * Synchronously resolves an icon when the registry has already been loaded
+ * (e.g. preloaded during SSR), and returns undefined otherwise — the
+ * component then falls back to the asynchronous resolution.
+ */
+export function resolveIconMarkupSyncIfLoaded(name: string): string | undefined {
+  return cachedRegistry?.resolveIconMarkup(name);
 }
 
 /**

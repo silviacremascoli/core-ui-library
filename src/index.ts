@@ -41,3 +41,6 @@ export {
 	Typography as TwigTypography,
 } from './twig';
 
+
+// Preloads the Font Awesome registry for server-side rendering setups.
+export { loadIconRegistry } from './components/Icon/Icon.lazy';

@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useState } from 'react';
 import type { SelectProps, SelectOption } from '../../components/Select/Select.types';
-import { resolveIconMarkupAsync } from '../../components/Icon/Icon.lazy';
+import { resolveIconMarkupAsync, resolveIconMarkupSyncIfLoaded } from '../../components/Icon/Icon.lazy';
 import { handleSelectKeydown } from '../../components/Select/Select.behavior';
 import '../../components/Select/Select.css';
 
@@ -35,7 +35,9 @@ export function Select({
 
   // The chevron comes from the lazily loaded icon registry chunk, so the
   // markup resolves asynchronously after the first render.
-  const [arrowMarkup, setArrowMarkup] = useState('');
+  const [arrowMarkup, setArrowMarkup] = useState(() =>
+    resolveIconMarkupSyncIfLoaded('chevron-down') ?? ''
+  );
 
   useEffect(() => {
     let cancelled = false;

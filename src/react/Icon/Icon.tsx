@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { IconProps } from '../../components/Icon/Icon.types';
-import { resolveIconMarkupAsync } from '../../components/Icon/Icon.lazy';
+import { resolveIconMarkupAsync, resolveIconMarkupSyncIfLoaded } from '../../components/Icon/Icon.lazy';
 import '../../components/Icon/Icon.css';
 
 export function Icon({
@@ -28,7 +28,11 @@ export function Icon({
 
   // The icon registry is loaded lazily in a separate chunk, so the markup
   // resolves asynchronously and the icon renders as soon as it arrives.
-  const [iconMarkup, setIconMarkup] = useState<string | undefined>(undefined);
+  // In SSR the registry is preloaded, so the first icon resolves
+  // synchronously; in the browser the lazy chunk arrives on first use.
+  const [iconMarkup, setIconMarkup] = useState<string | undefined>(() =>
+    resolveIconMarkupSyncIfLoaded(icon)
+  );
 
   useEffect(() => {
     let cancelled = false;
