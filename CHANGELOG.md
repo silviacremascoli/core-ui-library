@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Storybook:** new Mode toolbar selector (Light/Dark) next to the Theme selector in `.storybook/preview.ts` — it applies `data-cui-mode` to the theme wrapper of every story, so all components can be previewed in dark mode in combination with any theme
 - **Utilities:** new `cui-list-none` (`list-style: none`) in `utilities/text.css`, for semantic lists that should render without markers (nav lists, card lists, …)
 - **Utilities:** new `cui-flex-nowrap` (`flex-wrap: nowrap`) in `utilities/layout.css`, plus per-breakpoint `cui-flex-wrap-{bp}` / `cui-flex-nowrap-{bp}` variants (sm–xxl), so wrap behavior can switch at a breakpoint — e.g. `cui-flex-nowrap cui-flex-wrap-sm` is nowrap below sm and wraps from sm up
+- **Utilities:** new per-breakpoint `cui-flex-{bp}` (`display: flex`, sm–xxl) in `utilities/layout.css`, so an element that is `cui-hidden` at base can become a flex container at a breakpoint (`cui-hidden cui-flex-sm`) — `cui-block-sm` would set `display: block` and break the inner flex layout
 
 ### Changed
 

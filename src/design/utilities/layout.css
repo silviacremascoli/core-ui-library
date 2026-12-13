@@ -25,22 +25,27 @@
 /* Breakpoints: sm 576px, md 768px, lg 992px, xl 1200px, xxl 1400px */
 @media (min-width: 576px) {
   .cui-block-sm { display: block; }
+  .cui-flex-sm { display: flex; }
   .cui-hidden-sm { display: none; }
 }
 @media (min-width: 768px) {
   .cui-block-md { display: block; }
+  .cui-flex-md { display: flex; }
   .cui-hidden-md { display: none; }
 }
 @media (min-width: 992px) {
   .cui-block-lg { display: block; }
+  .cui-flex-lg { display: flex; }
   .cui-hidden-lg { display: none; }
 }
 @media (min-width: 1200px) {
   .cui-block-xl { display: block; }
+  .cui-flex-xl { display: flex; }
   .cui-hidden-xl { display: none; }
 }
 @media (min-width: 1400px) {
   .cui-block-xxl { display: block; }
+  .cui-flex-xxl { display: flex; }
   .cui-hidden-xxl { display: none; }
 }
 
