@@ -5,14 +5,18 @@
 .cui-inline-flex { display: inline-flex; }
 .cui-flex-col { flex-direction: column; }
 .cui-flex-wrap { flex-wrap: wrap; }
+.cui-flex-nowrap { flex-wrap: nowrap; }
 .cui-items-center { align-items: center; }
 .cui-justify-center { justify-content: center; }
 
-/* Display utilities */
+/* Display utilities — base rules must precede the breakpoint variants below
+   so a breakpoint class (e.g. cui-block-sm) wins over cui-hidden at equal
+   specificity when its media query matches */
 .cui-block { display: block; }
 .cui-inline-block { display: inline-block; }
 .cui-grid { display: grid; }
 .cui-inline { display: inline; }
+.cui-hidden { display: none; }
 
 /* Display utilities, per breakpoint (viewport-based; grid columns have
    container-aware hide/show props instead — see Grid.css)
@@ -62,6 +66,8 @@
   .cui-flex-row-reverse-sm{flex-direction:row-reverse}
   .cui-flex-col-sm{flex-direction:column}
   .cui-flex-col-reverse-sm{flex-direction:column-reverse}
+  .cui-flex-wrap-sm{flex-wrap:wrap}
+  .cui-flex-nowrap-sm{flex-wrap:nowrap}
   .cui-justify-start-sm{justify-content:start}
   .cui-justify-center-sm{justify-content:center}
   .cui-justify-end-sm{justify-content:end}
@@ -80,6 +86,8 @@
   .cui-flex-row-reverse-md{flex-direction:row-reverse}
   .cui-flex-col-md{flex-direction:column}
   .cui-flex-col-reverse-md{flex-direction:column-reverse}
+  .cui-flex-wrap-md{flex-wrap:wrap}
+  .cui-flex-nowrap-md{flex-wrap:nowrap}
   .cui-justify-start-md{justify-content:start}
   .cui-justify-center-md{justify-content:center}
   .cui-justify-end-md{justify-content:end}
@@ -98,6 +106,8 @@
   .cui-flex-row-reverse-lg{flex-direction:row-reverse}
   .cui-flex-col-lg{flex-direction:column}
   .cui-flex-col-reverse-lg{flex-direction:column-reverse}
+  .cui-flex-wrap-lg{flex-wrap:wrap}
+  .cui-flex-nowrap-lg{flex-wrap:nowrap}
   .cui-justify-start-lg{justify-content:start}
   .cui-justify-center-lg{justify-content:center}
   .cui-justify-end-lg{justify-content:end}
@@ -116,6 +126,8 @@
   .cui-flex-row-reverse-xl{flex-direction:row-reverse}
   .cui-flex-col-xl{flex-direction:column}
   .cui-flex-col-reverse-xl{flex-direction:column-reverse}
+  .cui-flex-wrap-xl{flex-wrap:wrap}
+  .cui-flex-nowrap-xl{flex-wrap:nowrap}
   .cui-justify-start-xl{justify-content:start}
   .cui-justify-center-xl{justify-content:center}
   .cui-justify-end-xl{justify-content:end}
@@ -134,6 +146,8 @@
   .cui-flex-row-reverse-xxl{flex-direction:row-reverse}
   .cui-flex-col-xxl{flex-direction:column}
   .cui-flex-col-reverse-xxl{flex-direction:column-reverse}
+  .cui-flex-wrap-xxl{flex-wrap:wrap}
+  .cui-flex-nowrap-xxl{flex-wrap:nowrap}
   .cui-justify-start-xxl{justify-content:start}
   .cui-justify-center-xxl{justify-content:center}
   .cui-justify-end-xxl{justify-content:end}
