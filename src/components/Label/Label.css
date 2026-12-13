@@ -69,11 +69,6 @@
   border: 0;
 }
 
-/* ===== INTERACTION ===== */
-.cui-label:hover:not(.cui-label--disabled) {
-  color: var(--cui-color-primary-text, var(--cui-color-primary));
-}
-
 /* ===== UTILITY CLASSES ===== */
 .cui-label--block { display: block; }
 .cui-label--margin-bottom-xs { margin-bottom: var(--cui-spacing-4); }
