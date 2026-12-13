@@ -4,7 +4,7 @@
 
 Core UI Library is a framework-agnostic component library built on a CSS-first design system architecture. Each component is implemented once in CSS and TypeScript, then exposed across **React**, **Vue**, and **Twig** frameworks.
 
-**Status:** Actively maintained with 12 live components (Button, Input, Label, Typography, Icon, Container, Grid, Select, Textarea, Card, Checkbox, Modal) and comprehensive documentation.
+**Status:** Actively maintained with 14 live components (Button, Input, Label, Fieldset, Typography, Icon, Container, Grid, Select, Textarea, Card, Checkbox, Radio, Modal) and comprehensive documentation.
 
 ---
 
@@ -36,9 +36,10 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 | **Card** | ✅ Live | 8 stories | ✅ Complete |
 | **Checkbox** | ✅ Live | 11 stories | ✅ Complete |
 | **Radio** (+ RadioGroup) | ✅ Live | 15 stories | ✅ Complete |
+| **Fieldset** | ✅ Live | 2 stories + autodocs | ✅ Complete |
 | **Modal** | ✅ Live | 8 stories | ✅ Complete |
 
-**Total: 133 documented story variants**
+**Total: 135 documented story variants**
 
 ### 🚧 In Development
 
@@ -99,6 +100,7 @@ src/
 │   ├── Card/                # Card.css + Card.types.ts + Card.behavior.ts
 │   ├── Checkbox/            # Checkbox.css + Checkbox.types.ts
 │   ├── Container/           # Container.css + Container.types.ts
+│   ├── Fieldset/            # Fieldset.css + Fieldset.types.ts
 │   ├── Grid/                # Grid.css + Grid.types.ts (Row + Col)
 │   ├── Icon/                # Icon.css + Icon.types.ts + Icon.registry.ts
 │   ├── Input/               # Input.css + Input.types.ts
@@ -113,6 +115,7 @@ src/
 │   ├── Card/
 │   ├── Checkbox/
 │   ├── Container/
+│   ├── Fieldset/
 │   ├── Grid/
 │   ├── Icon/
 │   ├── Input/
@@ -127,6 +130,7 @@ src/
 │   ├── Card/
 │   ├── Checkbox/
 │   ├── Container/
+│   ├── Fieldset/
 │   ├── Grid/
 │   ├── Icon/
 │   ├── Input/
@@ -141,6 +145,7 @@ src/
 │   ├── Card/
 │   ├── Checkbox/
 │   ├── Container/
+│   ├── Fieldset/
 │   ├── Grid/
 │   ├── Icon/
 │   ├── Input/
@@ -239,6 +244,24 @@ src/
   - Disabled state
   - Visually hidden (screen-reader only)
   - Form association via `htmlFor`
+
+### Fieldset Component
+
+**Status:** ✅ Live with 2 stories + autodocs
+
+- **Semantics:** native `<fieldset>` + `<legend>` — the legend is the group's accessible name, announced by screen readers as such; no `<legend>` is rendered when `legend` is empty
+- **Styling:** the legend carries the Label classes (`cui-label cui-label--medium`), so group legends are visually identical to `Label`; `.cui-fieldset` only resets the UA fieldset chrome (`border: 0; margin: 0; padding: 0`)
+- **Props:** `legend`, content (React `children` / Vue default slot / Twig `content` string), `disabled` (native: disables and announces the whole group, excluded from submission), `className`
+- **Composition:** content is opaque — any library components can be grouped inside (Input, RadioGroup, Checkbox, …); the Storybook story demonstrates a mixed group
+
+**Usage:**
+```tsx
+<Fieldset legend="Personal details">
+  <Label htmlFor="name">Name</Label>
+  <Input id="name" fullWidth />
+  <Checkbox id="newsletter" name="newsletter" label="Subscribe to the newsletter" />
+</Fieldset>
+```
 
 ### Select Component
 
@@ -398,6 +421,7 @@ Full versioned history lives in **[CHANGELOG.md](https://github.com/silviacremas
 
 **At a glance:**
 
+- **v0.4.3 (2026-12-12):** Fieldset live across React/Vue/Twig — native `<fieldset>`+`<legend>` group semantics with the legend styled via the Label classes, `disabled` group support, exports at all entry points; Label `:hover` tint removed; Storybook preview now loads `utilities.css` so utility classes work in every story; stories grouped by purpose in the sidebar (`Components/<Group>/<Component>`); `dist` no longer tracked in Git (rebuilt via `prepare` on install)
 - **v0.4.2 (2026-12-10):** Card, Checkbox, Radio (+ RadioGroup) and Modal live across React/Vue/Twig with full exports; Modal dialog semantics + focus management, Checkbox SSR-safe ids and `errorMessage`, Radio production-ready with full group semantics (`role="radiogroup"`, native arrow-key navigation, group error messages), interactive keyboard-operable Cards (`bordered`/`outlined` variants removed, `tinted` variant added); Checkbox/Radio `outlined` renamed to `accent` with a visible primary border, keyboard-only focus rings (`:focus-visible`), scaled and optically centered marks, unified disabled-checked recipe; Card radius unified across themes; ocean page background tinted (`#f6fafc`); stories fully documented with uniform names and working previews; Label required-marker fix; packaging: `dist` committed + guarded `prepare` for direct GitHub installs
 - **v0.4.1 (2026-12-02):** Input `errorMessage` prop (`role="alert"` + `aria-describedby` pattern, SSR-safe ids); Select/Textarea keyboard focus test fixes; theming: white control backgrounds across themes, midnight dark controls with red accent
 - **v0.4.0 (2026-11-30):** Breaking: spacing tokens/utilities renamed to value-based (`--cui-spacing-<px>`, `cui-p-12`, `cui-mt-48`, `cui-px-sm-32`), arbitrary `[Npx]` spacing classes removed, sizing trimmed to value-named classes (`cui-max-w-350`, `cui-w-100`); spacing/sizing utilities now Sass-generated (`utilities/spacing.scss`, `sizing.scss`); fixed Vue Button `iconSize` prop/computed conflict and Input's unregistered `Icon` component
@@ -459,6 +483,7 @@ Use the Storybook toolbar's Theme selector to preview components in each of the 
 - Form
 - Checkbox ✅ live
 - Radio ✅ live
+- Fieldset ✅ live
 
 
 ### Phase 4 - Surfaces 🚧 In Progress
@@ -525,6 +550,16 @@ import "core-ui-library/styles";
 <Textarea id="message" name="message" rows={8} required maxLength={500} />
 ```
 
+### Grouping controls (Fieldset)
+```tsx
+<Fieldset legend="Personal details">
+  <Label htmlFor="name">Name</Label>
+  <Input id="name" type="text" fullWidth />
+  <RadioGroup label="Preferred contact" name="contact" options={[{ value: 'email', label: 'Email' }, { value: 'phone', label: 'Phone' }]} />
+  <Checkbox id="newsletter" name="newsletter" label="Subscribe to the newsletter" />
+</Fieldset>
+```
+
 ### Typography
 ```tsx
 <Typography variant="h1">Welcome</Typography>
@@ -554,8 +589,8 @@ import "core-ui-library/styles";
 
 ## 📊 Statistics
 
-- **Components:** 12 live, ~8 in development
-- **Total Stories:** 133+ documented
+- **Components:** 14 live, ~7 in development
+- **Total Stories:** 135+ documented
 - **Icon Coverage:** 2,100+ FontAwesome Free icons
 - **Themes:** 5 (default, sage, amber, ocean, midnight)
 - **Frameworks:** 3 (React, Vue, Twig)

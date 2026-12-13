@@ -4,7 +4,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.4.2] - 2026-12-12
+## [0.4.3] - 2026-12-12
+
+### Added
+
+- **Fieldset:** new component, live across React, Vue and Twig and exported from every entry point (`Fieldset` from `core-ui-library/react|vue|twig` plus `fieldsetTemplate` for Twig, `ReactFieldset` / `VueFieldset` / `TwigFieldset` at the combined package root, shared `FieldsetProps`/`FieldsetArgs` types re-exported from the root):
+  - Native `<fieldset>` + `<legend>` semantics — the legend is the group's accessible name, announced by screen readers as such; no `<legend>` is rendered when `legend` is empty. The legend text is HTML-escaped in Twig and rendered as text in React/Vue (no injection)
+  - The legend element carries the Label classes (`cui-label cui-label--medium`), so group legends are visually identical to `Label` with no duplicated CSS — `Fieldset.css` only resets the UA fieldset chrome (`border: 0; margin: 0; padding: 0`) and the legend spacing
+  - New `disabled` prop in all three adapters — native fieldset behavior: the group is announced as disabled and every contained control is disabled and excluded from form submission
+  - Content is opaque, so any library components can be grouped inside — React `children`, Vue default slot, Twig `content` string composed from any `*Template()` (the Storybook story demonstrates Input + RadioGroup + Checkbox in one fieldset). `className` is appended to `cui-fieldset`; React/Vue forward remaining HTML/ARIA attributes via `...props` / `$attrs`
+  - Storybook stories: `Default` (mixed control group under a legend) and `WithoutLegend`, with autodocs
+
+### Changed
+
+- **Packaging:** `dist` is gitignored again and no longer committed — reverting the 0.4.2 approach of shipping a committed build. The `prepare` script now runs the full build (`npm run build`), and since npm installs a git dependency's devDependencies and runs `prepare` before packing, installing from GitHub (`github:silviacremascoli/core-ui-library`) now builds `dist` at install time instead of relying on committed output. The now-unused `scripts/prepare-guard.mjs` was removed. Consumers keep the same dependency spec; a fresh `npm install` picks up library changes without any dist commit
+- **Docs:** the README now states explicitly that the framework JavaScript entries (`react`, `vue`, `twig`) do not import the CSS bundle and that `import "core-ui-library/styles"` (i.e. `core-ui-library/styles`) in the app entry point is required — relying on a side effect from importing an adapter leaves the app unstyled
+- **Label:** removed the `:hover` color tint (the `.cui-label:hover:not(.cui-label--disabled)` rule) — labels are static text and no longer change color on hover; the Fieldset legend, which carries the `cui-label` classes, benefits too
+- **Storybook:** the preview (`.storybook/preview.ts`) now imports `utilities.css`, so utility classes (`cui-mb-8`, `cui-form-group`, `cui-shadow-lg`, …) actually apply in stories — previously only `global.css`/`themes.css` and per-story component CSS were loaded, so utilities silently did nothing in the canvas (and in dev, where CSS is per-story)
+- **Storybook organization:** stories are now grouped by purpose in the sidebar via hierarchical titles — `Components/Controls/Button`, `Components/Forms/{Input,Label,Fieldset,Select,Textarea,Checkbox,Radio}`, `Components/Layout/{Container,Grid}`, `Components/Surfaces/Card`, `Components/Overlay/Modal`, `Components/Display/Icon`, `Components/Typography/Typography` — mirroring `src/stories/components/`, with the group order set explicitly in `storySort.order`. Note: story ids and deep links change accordingly (e.g. `components-input--default` → `components-forms-input--default`), so Chromatic baselines need a one-time refresh
+
+## [0.4.2] - 2026-12-10
 
 ### Added
 

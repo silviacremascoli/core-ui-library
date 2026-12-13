@@ -17,7 +17,7 @@ At work I built and maintained enterprise design systems (Storybook, Twig, TYPO3
 
 ## Current components
 
-Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, **Textarea**, **Card**, **Checkbox**, **Radio** and **Modal** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices. See the [Roadmap](#roadmap) for what's coming next.
+Currently, **Button**, **Input**, **Label**, **Fieldset**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, **Textarea**, **Card**, **Checkbox**, **Radio** and **Modal** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices. See the [Roadmap](#roadmap) for what's coming next.
 
 | Component | React | Vue | Twig | Stories | Status | Highlights |
 | --------- | :-----: | :---: | :----: | :-------: | :------: | :--------- |
@@ -33,6 +33,7 @@ Currently, **Button**, **Input**, **Label**, **Typography**, **Icon**, **Contain
 | **Card** | ✅ | ✅ | ✅ | ✅ | **Live** | Content grouping with default (bordered), elevated (shadow) and tinted (borderless, secondary background) variants, small/medium/large sizes and padding overrides; interactive mode renders `role="button"` with Enter/Space activation and visible focus |
 | **Checkbox** | ✅ | ✅ | ✅ | ✅ | **Live** | Native input with custom box, label association, indeterminate state exposed as `aria-checked="mixed"`, error state with `aria-invalid` and optional `errorMessage` (`role="alert"` + `aria-describedby`), sizes and variants (default, accent, filled), disabled/required, marks scaled with the box size, keyboard-only focus ring, SSR-safe ids |
 | **Radio** (+ RadioGroup) | ✅ | ✅ | ✅ | ✅ | **Live** | Native inputs with custom circle; `RadioGroup` renders `role="radiogroup"` with a visible label via `aria-labelledby` and native arrow-key navigation through the shared `name`, group error `errorMessage` (`role="alert"` + `aria-describedby` on every option), sizes/variants, SSR-safe ids |
+| **Fieldset** | ✅ | ✅ | ✅ | ✅ | **Live** | Native `<fieldset>` + `<legend>`: the legend is the group's accessible name, announced by screen readers; legend styled via the Label classes; `disabled` disables the whole group natively; content is opaque so any components compose inside (React `children`, Vue slot, Twig `content`); `className` passthrough |
 | **Modal** | ✅ | ✅ | ✅ | ✅ | **Live** | `role="dialog"` + `aria-modal` with the title associated via `aria-labelledby`, focus moves in on open and is restored on close, Tab containment, Escape/outside-click close (both optional), scroll lock, four sizes and three positions |
 
 *Note: The other components shown in the roadmap below are currently in local development and have not been committed to Git yet. They are rolling out in upcoming releases.*
@@ -110,7 +111,7 @@ The package can be installed from GitHub. Pin a release tag or commit for reprod
 
 Use `core-ui-library/vue` for Vue components, `core-ui-library/react` for React components and `core-ui-library/twig` for Twig templates. The React adapter currently requires React and React DOM 19; the Vue adapter requires Vue 3.
 
-Import the adapter for your framework and the shared stylesheet once in your app entry point. The stylesheet export includes component styles, design tokens, and theme presets.
+Import the adapter for your framework and the shared stylesheet once in your app entry point. The stylesheet export includes component styles, design tokens, and theme presets. The import is required: the framework JavaScript entries (`react`, `vue`, `twig`) do not import the CSS bundle, so relying on a side effect from importing an adapter alone leaves the app unstyled — always add `import "core-ui-library/styles";` (i.e. `core-ui-library/styles`) in your app entry point.
 
 The build includes TypeScript declarations for the root and framework entry points, as well as the stylesheet import.
 
@@ -162,6 +163,21 @@ Twig accepts plain text through `content` and escapes it as HTML. Twig also acce
 #### Font family
 
 Poppins is the default `--cui-font-family` for library components across all themes. The shared stylesheet loads weights 400, 500, 600, and 700 from Google Fonts, with system fonts as fallbacks if the request is blocked or unavailable. Projects can override the token themselves. The library does not globally restyle host-page paragraphs: to use the same font for ordinary page text, apply `font-family: var(--cui-font-family)` to the application's body or container after importing the stylesheet.
+
+### Fieldset
+
+Group related controls under a shared, accessible name with `<Fieldset legend="…">`. It renders a real `<fieldset>` + `<legend>` — the correct semantics for naming a control group, announced by screen readers — and the legend is styled identically to `Label`. Content is opaque: compose any components inside (React `children`, Vue default slot, Twig `content` string built from the `*Template` functions). Pass `disabled` to disable every control in the group natively.
+
+```tsx
+import { Fieldset, Label, Input, RadioGroup, Checkbox } from "core-ui-library/react";
+
+<Fieldset legend="Personal details">
+  <Label htmlFor="name">Name</Label>
+  <Input id="name" fullWidth />
+  <RadioGroup label="Preferred contact" name="contact" options={[{ value: 'email', label: 'Email' }, { value: 'phone', label: 'Phone' }]} />
+  <Checkbox id="newsletter" name="newsletter" label="Subscribe to the newsletter" />
+</Fieldset>
+```
 
 ### Icons
 
@@ -240,6 +256,7 @@ src/
 │   ├── Card/    (Card.css, Card.types.ts, Card.behavior.ts)
 │   ├── Checkbox/ (Checkbox.css, Checkbox.types.ts)
 │   ├── Container/ (Container.css, Container.types.ts)
+│   ├── Fieldset/ (Fieldset.css, Fieldset.types.ts)
 │   ├── Grid/    (Grid.css, Grid.types.ts)
 │   ├── Icon/    (Icon.css, Icon.types.ts, Icon.registry.ts)
 │   ├── Input/   (Input.css, Input.types.ts)
@@ -439,7 +456,7 @@ export const Elevated: Story = { args: { variant: 'elevated', content: 'Elevated
 - [x] **Phase 1 — Foundation ✅ Complete:** Button, Input, Label, Typography, Icon
 - [x] **Phase 2 — Layout ✅ Complete:** Container, Grid (Row + Col)
 - [x] **Phase 3a — Forms ✅ Select & Textarea live:** Select, Textarea
-- [ ] **Phase 3b — Forms 🚧 In progress:** Checkbox ✅ live · Radio ✅ live · Form remaining
+- [ ] **Phase 3b — Forms 🚧 In progress:** Checkbox ✅ live · Radio ✅ live · Fieldset ✅ live · Form remaining
 - [ ] **Phase 4 — Surfaces 🚧 In progress:** Card ✅ live · Modal ✅ live · Loader remaining
 - [ ] **Phase 5 — Media:** Image, Video
 - [ ] **Phase 6 — Feedback:** Alert, Toast, Progress
