@@ -1,6 +1,6 @@
-import React, { useId } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import type { SelectProps, SelectOption } from '../../components/Select/Select.types';
-import { resolveIconMarkup } from '../../components/Icon/Icon.registry';
+import { resolveIconMarkupAsync } from '../../components/Icon/Icon.lazy';
 import { handleSelectKeydown } from '../../components/Select/Select.behavior';
 import '../../components/Select/Select.css';
 
@@ -32,6 +32,24 @@ export function Select({
   const selectId = id || `cui-select-${generatedId}`;
   const errorId = `${selectId}-error`;
   const describedBy = [ariaDescribedBy, error && errorMessage ? errorId : ''].filter(Boolean).join(' ') || undefined;
+
+  // The chevron comes from the lazily loaded icon registry chunk, so the
+  // markup resolves asynchronously after the first render.
+  const [arrowMarkup, setArrowMarkup] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+    resolveIconMarkupAsync('chevron-down')
+      .then((markup) => {
+        if (!cancelled) setArrowMarkup(markup ?? '');
+      })
+      .catch(() => {
+        // Registry unavailable; the select stays usable without the arrow.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     onChange?.(event.target.value, event.nativeEvent);
@@ -98,7 +116,7 @@ export function Select({
         <div
           className="cui-select-arrow"
           aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: resolveIconMarkup('chevron-down') ?? '' }}
+          dangerouslySetInnerHTML={{ __html: arrowMarkup }}
         />
       </div>
 

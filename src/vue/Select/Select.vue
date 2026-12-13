@@ -45,9 +45,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, useId, PropType } from 'vue';
+import { defineComponent, computed, ref, useId, PropType } from 'vue';
 import type { SelectOption, SelectSize } from '../../components/Select/Select.types';
-import { resolveIconMarkup } from '../../components/Icon/Icon.registry';
+import { resolveIconMarkupAsync } from '../../components/Icon/Icon.lazy';
 import { handleSelectKeydown } from '../../components/Select/Select.behavior';
 
 export default defineComponent({
@@ -104,7 +104,12 @@ export default defineComponent({
       ].filter(Boolean).join(' ');
     });
 
-    const arrowMarkup = resolveIconMarkup('chevron-down') ?? '';
+    // The chevron comes from the lazily loaded icon registry chunk; the
+    // arrow appears as soon as the registry has loaded.
+    const arrowMarkup = ref('');
+    resolveIconMarkupAsync('chevron-down')
+      .then((markup) => { arrowMarkup.value = markup ?? ''; })
+      .catch(() => { /* Registry unavailable; select stays usable. */ });
 
     const handleChange = (event: Event) => {
       const target = event.target as HTMLSelectElement;

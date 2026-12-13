@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import type { IconProps } from '../../components/Icon/Icon.types';
-import { resolveIconMarkup } from '../../components/Icon/Icon.registry';
+import { resolveIconMarkupAsync } from '../../components/Icon/Icon.lazy';
 import '../../components/Icon/Icon.css';
 
 export function Icon({
@@ -26,7 +26,23 @@ export function Icon({
     className
   ].filter(Boolean).join(' ');
 
-  const iconMarkup = resolveIconMarkup(icon);
+  // The icon registry is loaded lazily in a separate chunk, so the markup
+  // resolves asynchronously and the icon renders as soon as it arrives.
+  const [iconMarkup, setIconMarkup] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    let cancelled = false;
+    resolveIconMarkupAsync(icon)
+      .then((markup) => {
+        if (!cancelled) setIconMarkup(markup);
+      })
+      .catch(() => {
+        // Registry unavailable; the icon renders as an empty span.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [icon]);
 
   const commonProps = {
     className: classNames,

@@ -16,9 +16,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, PropType } from 'vue';
+import { defineComponent, computed, ref, watch, PropType } from 'vue';
 import type { IconSize, IconColor } from '../../components/Icon/Icon.types';
-import { resolveIconMarkup } from '../../components/Icon/Icon.registry';
+import { resolveIconMarkupAsync } from '../../components/Icon/Icon.lazy';
 
 export default defineComponent({
   name: 'Icon',
@@ -51,7 +51,23 @@ export default defineComponent({
       ].filter(Boolean).join(' ');
     });
 
-    const iconMarkup = computed(() => resolveIconMarkup(props.icon));
+    // The registry chunk loads lazily on first use, so the markup resolves
+    // asynchronously and the icon renders as soon as it arrives.
+    const iconMarkup = ref<string | undefined>(undefined);
+
+    watch(
+      () => props.icon,
+      async (icon, _, onCleanup) => {
+        let cancelled = false;
+        onCleanup(() => { cancelled = true; });
+        try {
+          iconMarkup.value = await resolveIconMarkupAsync(icon);
+        } catch {
+          iconMarkup.value = undefined;
+        }
+      },
+      { immediate: true }
+    );
 
     return { classNames, iconMarkup };
   }
