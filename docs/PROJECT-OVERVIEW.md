@@ -379,7 +379,7 @@ src/
 
 - **Fit:** cover (default), contain, fill, none, scale-down (object-fit) · **Radius:** none, sm, md (default), lg, full · **Loading:** lazy (default), eager · **Fetch priority:** `fetchPriority` high/low/auto (`fetchpriority` attribute, `high` for LCP hero images)
 - **Features:**
-  - `src` + `alt` required; `width`/`height` rendered as attributes to reserve space and prevent layout shift (pair with `fit` when both are set); `srcSet`/`sizes` pass through responsive-image attributes (variants generated at build time by the consumer's bundler)
+  - `src` + `alt` required; `width`/`height` rendered as attributes to reserve space and prevent layout shift (pair with `fit` when both are set); `srcSet`/`sizes` pass through responsive-image attributes (variants generated at build time by the consumer's bundler; include 2x width-descriptor candidates for retina) · `decoding` defaults to `async`
   - Responsive by default (`max-width: 100%`), placeholder background tone while loading
   - Optional `lightbox`: the thumbnail becomes a real `<button>` trigger that opens a full-screen `role="dialog"` preview of `lightboxSrc` (defaults to `src`, for a higher-res file); focus moves to the close button on open and is restored to the trigger on close, Tab contained, Escape/backdrop/close-button dismissal, page scroll-locked while open — built into the React and Vue adapters, `initImageLightbox()` for Twig consumers
   - The lightbox close button uses the `Icon` component (`xmark`), size configurable via `lightboxIconSize` (default `xl`); in React/Vue the registry loads lazily, so call `loadIconRegistry()` at the app entry for a synchronous first render
