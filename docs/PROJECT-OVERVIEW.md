@@ -4,7 +4,7 @@
 
 Core UI Library is a framework-agnostic component library built on a CSS-first design system architecture. Each component is implemented once in CSS and TypeScript, then exposed across **React**, **Vue**, and **Twig** frameworks.
 
-**Status:** Actively maintained with 14 live components (Button, Input, Label, Fieldset, Typography, Icon, Container, Grid, Select, Textarea, Card, Checkbox, Radio, Modal) and comprehensive documentation.
+**Status:** Actively maintained with 15 live components (Button, Input, Label, Fieldset, Typography, Icon, Container, Grid, Select, Textarea, Card, Checkbox, Radio, Modal, Image) and comprehensive documentation.
 
 ---
 
@@ -38,14 +38,15 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 | **Radio** (+ RadioGroup) | ✅ Live | 15 stories | ✅ Complete |
 | **Fieldset** | ✅ Live | 2 stories + autodocs | ✅ Complete |
 | **Modal** | ✅ Live | 8 stories | ✅ Complete |
+| **Image** | ✅ Live | 6 stories | ✅ Complete |
 
-**Total: 135 documented story variants**
+**Total: 141 documented story variants**
 
 ### 🚧 In Development
 
 - **Forms:** Form
 - **Surfaces:** Loader
-- **Media:** Image, Video
+- **Media:** Video
 - **Feedback:** Alert, Toast, Progress
 
 ---
@@ -103,6 +104,7 @@ src/
 │   ├── Fieldset/            # Fieldset.css + Fieldset.types.ts
 │   ├── Grid/                # Grid.css + Grid.types.ts (Row + Col)
 │   ├── Icon/                # Icon.css + Icon.types.ts + Icon.registry.ts + Icon.lazy.ts
+│   ├── Image/               # Image.css + Image.types.ts + Image.behavior.ts
 │   ├── Input/               # Input.css + Input.types.ts
 │   ├── Label/               # Label.css + Label.types.ts
 │   ├── Modal/               # Modal.css + Modal.types.ts + Modal.behavior.ts
@@ -118,6 +120,7 @@ src/
 │   ├── Fieldset/
 │   ├── Grid/
 │   ├── Icon/
+│   ├── Image/
 │   ├── Input/
 │   ├── Label/
 │   ├── Modal/
@@ -133,6 +136,7 @@ src/
 │   ├── Fieldset/
 │   ├── Grid/
 │   ├── Icon/
+│   ├── Image/
 │   ├── Input/
 │   ├── Label/
 │   ├── Modal/
@@ -148,6 +152,7 @@ src/
 │   ├── Fieldset/
 │   ├── Grid/
 │   ├── Icon/
+│   ├── Image/
 │   ├── Input/
 │   ├── Label/
 │   ├── Modal/
@@ -368,6 +373,22 @@ src/
 <Modal isOpen={open} title="Confirm" onClose={() => setOpen(false)}>Content</Modal>
 ```
 
+### Image Component
+
+**Status:** ✅ Live with 6 stories
+
+- **Fit:** cover (default), contain, fill, none, scale-down (object-fit) · **Radius:** none, sm, md (default), lg, full · **Loading:** lazy (default), eager · **Fetch priority:** `fetchPriority` high/low/auto (`fetchpriority` attribute, `high` for LCP hero images)
+- **Features:**
+  - `src` + `alt` required; `width`/`height` rendered as attributes to reserve space and prevent layout shift (pair with `fit` when both are set)
+  - Responsive by default (`max-width: 100%`), placeholder background tone while loading
+  - Optional `lightbox`: the thumbnail becomes a real `<button>` trigger that opens a full-screen `role="dialog"` preview of `lightboxSrc` (defaults to `src`, for a higher-res file); focus moves to the close button on open and is restored to the trigger on close, Tab contained, Escape/backdrop/close-button dismissal, page scroll-locked while open — built into the React and Vue adapters, `initImageLightbox()` for Twig consumers
+  - The lightbox close button uses the `Icon` component (`xmark`), size configurable via `lightboxIconSize` (default `xl`); in React/Vue the registry loads lazily, so call `loadIconRegistry()` at the app entry for a synchronous first render
+
+**Usage:**
+```tsx
+<Image src="/img/thumb.png" alt="Project screenshot" width={320} height={210} lightbox lightboxSrc="/img/full.png" />
+```
+
 
 ### Typography Component
 
@@ -493,7 +514,7 @@ Use the Storybook toolbar's Theme selector to preview components in each of the 
 - Loader
 
 ### Phase 5 - Media
-- Image
+- Image ✅ live
 - Video
 ### Phase 6 - Feedback
 - Alert, Toast

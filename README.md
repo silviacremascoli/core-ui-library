@@ -17,7 +17,7 @@ At work I built and maintained enterprise design systems (Storybook, Twig, TYPO3
 
 ## Current components
 
-Currently, **Button**, **Input**, **Label**, **Fieldset**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, **Textarea**, **Card**, **Checkbox**, **Radio** and **Modal** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices. See the [Roadmap](#roadmap) for what's coming next.
+Currently, **Button**, **Input**, **Label**, **Fieldset**, **Typography**, **Icon**, **Container**, **Grid**, **Select**, **Textarea**, **Card**, **Checkbox**, **Radio**, **Modal** and **Image** are live across all three framework adapters and have **fully documented Storybook stories** with usage guidance and best practices. See the [Roadmap](#roadmap) for what's coming next.
 
 | Component | React | Vue | Twig | Stories | Status | Highlights |
 | --------- | :-----: | :---: | :----: | :-------: | :------: | :--------- |
@@ -35,6 +35,7 @@ Currently, **Button**, **Input**, **Label**, **Fieldset**, **Typography**, **Ico
 | **Radio** (+ RadioGroup) | ✅ | ✅ | ✅ | ✅ | **Live** | Native inputs with custom circle; `RadioGroup` renders `role="radiogroup"` with a visible label via `aria-labelledby` and native arrow-key navigation through the shared `name`, group error `errorMessage` (`role="alert"` + `aria-describedby` on every option), sizes/variants, SSR-safe ids |
 | **Fieldset** | ✅ | ✅ | ✅ | ✅ | **Live** | Native `<fieldset>` + `<legend>`: the legend is the group's accessible name, announced by screen readers; legend styled via the Label classes; `disabled` disables the whole group natively; content is opaque so any components compose inside (React `children`, Vue slot, Twig `content`); `className` passthrough |
 | **Modal** | ✅ | ✅ | ✅ | ✅ | **Live** | `role="dialog"` + `aria-modal` with the title associated via `aria-labelledby`, focus moves in on open and is restored on close, Tab containment, Escape/outside-click close (both optional), scroll lock, four sizes and three positions |
+| **Image** | ✅ | ✅ | ✅ | ✅ | **Live** | Responsive image with `fit` (object-fit) and `radius` controls, lazy/eager loading, reserved `width`/`height` to prevent layout shift; optional `lightbox` renders a keyboard-operable trigger that opens a full-screen `role="dialog"` preview (`lightboxSrc` for a higher-res file) with focus restore, Tab containment, Escape/backdrop/close-button dismissal and scroll lock |
 
 *Note: The other components shown in the roadmap below are currently in local development and have not been committed to Git yet. They are rolling out in upcoming releases.*
 
@@ -262,6 +263,23 @@ import "core-ui-library/styles";
 
 **Utility classes** (in `utilities.css`): per-breakpoint display helpers (`cui-block-lg`, `cui-hidden-lg`, …) and per-breakpoint text alignment (`cui-text-left-lg`, `cui-text-center-md`, … — min-width media queries ordered sm → xxl, so the highest matching breakpoint wins), plus `cui-img-fluid`, `cui-text-muted`, and a clamp-based fluid type scale (`cui-text-fluid-lg`/`xl`/`2xl`/`3xl` via `--cui-font-size-fluid-*`). Combine a base class with a breakpoint variant to switch at a breakpoint, e.g. `class="cui-text-center cui-text-left-lg"` centers below lg and left-aligns from lg up.
 
+### Image
+
+`src` and `alt` are always required (`alt=""` for decorative images). The image is responsive by default (`max-width: 100%`) and `width`/`height` are rendered as attributes, so pass them to reserve space and avoid layout shift — when both are set, pair them with `fit` (`cover` by default) to control cropping. `loading` is `lazy` by default; use `loading="eager"` + `fetchPriority="high"` for above-the-fold hero images.
+
+```tsx
+import { Image } from "core-ui-library/react";
+import "core-ui-library/styles";
+
+<Image src="/img/photo.jpg" alt="Description of the photo" width={800} height={600} fit="cover" radius="lg" />
+```
+
+**Lightbox:** pass `lightbox` to make the image a trigger button (`aria-haspopup="dialog"`) that opens a full-screen preview of `lightboxSrc` (defaults to `src` — use it for a higher-resolution file). The overlay is a `role="dialog"` labelled with the image `alt`; focus moves to its close button on open and returns to the trigger on close, Tab is contained, and Escape, backdrop click or the close button dismiss it while page scroll is locked. The close icon is the `Icon` component (`xmark`), size via `lightboxIconSize` (default `xl`). Combining `lightbox` with `className="cui-image--full-width"` keeps the image full width. In React/Vue the behavior is built in; Twig consumers call `initImageLightbox()` once after rendering. In SSR setups (e.g. Astro), call `loadIconRegistry()` at the app entry so the close icon renders synchronously.
+
+```tsx
+<Image src="/img/thumb.jpg" alt="Project photo" width={320} height={210} lightbox lightboxSrc="/img/full.jpg" />
+```
+
 ## Project Structure
 
 ```
@@ -279,6 +297,7 @@ src/
 │   ├── Fieldset/ (Fieldset.css, Fieldset.types.ts)
 │   ├── Grid/    (Grid.css, Grid.types.ts)
 │   ├── Icon/    (Icon.css, Icon.types.ts, Icon.registry.ts)
+│   ├── Image/   (Image.css, Image.types.ts, Image.behavior.ts)
 │   ├── Input/   (Input.css, Input.types.ts)
 │   ├── Label/   (Label.css, Label.types.ts)
 │   ├── Modal/   (Modal.css, Modal.types.ts, Modal.behavior.ts)
@@ -478,7 +497,7 @@ export const Elevated: Story = { args: { variant: 'elevated', content: 'Elevated
 - [x] **Phase 3a — Forms ✅ Select & Textarea live:** Select, Textarea
 - [ ] **Phase 3b — Forms 🚧 In progress:** Checkbox ✅ live · Radio ✅ live · Fieldset ✅ live · Form remaining
 - [ ] **Phase 4 — Surfaces 🚧 In progress:** Card ✅ live · Modal ✅ live · Loader remaining
-- [ ] **Phase 5 — Media:** Image, Video
+- [ ] **Phase 5 — Media 🚧 In progress:** Image ✅ live · Video remaining
 - [ ] **Phase 6 — Feedback:** Alert, Toast, Progress
 
 - **Ongoing — Integration:** use and expand the library in my own projects (starting with my portfolio site)
