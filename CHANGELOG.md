@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **Select:** the custom arrow (`.cui-select-arrow`) was no longer vertically aligned with the `<select>` — its top offset is adjusted to `8px` so the chevron centers correctly against the control
+- **Select arrow (vertical centering, corrected approach):** the earlier attempt padded `.cui-select-arrow` with `top: 8px`, which — combined with `bottom: 0` — shifts the flex-centered chevron about 4px below the control's center and made the misalignment worse. The container now spans the full control height (`top: 0; bottom: 0`) for exact geometric centering, and the SVG carries a tiny optical lift (`translateY(-0.06em)`) because the chevron-down glyph sits slightly low inside its square viewBox — together the arrow is exactly centered, optically, at any size
 
 ## [0.4.4] - 2026-12-13
 

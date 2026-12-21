@@ -72,7 +72,7 @@
 /* ===== SELECT ARROW (CUSTOM) ===== */
 .cui-select-arrow {
   position: absolute;
-  top: 8px;
+  top: 0;
   bottom: 0;
   right: var(--cui-spacing-12);
   display: flex;
@@ -87,6 +87,10 @@
   width: 1em;
   height: 1em;
   fill: currentColor;
+  /* Optical correction: the chevron-down glyph sits slightly low inside its
+     square viewBox, so geometric centering renders it ~1px down; this
+     tiny lift makes it look exactly centered at any size. */
+  transform: translateY(-0.06em);
 }
 
 /* ===== SIZES ===== (same scale as .cui-input--*) */
