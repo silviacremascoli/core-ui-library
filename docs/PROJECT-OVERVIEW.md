@@ -38,9 +38,9 @@ Core UI Library is a framework-agnostic component library built on a CSS-first d
 | **Radio** (+ RadioGroup) | ✅ Live | 15 stories | ✅ Complete |
 | **Fieldset** | ✅ Live | 2 stories + autodocs | ✅ Complete |
 | **Modal** | ✅ Live | 8 stories | ✅ Complete |
-| **Image** | ✅ Live | 6 stories | ✅ Complete |
+| **Image** | ✅ Live | 7 stories | ✅ Complete |
 
-**Total: 141 documented story variants**
+**Total: 142 documented story variants**
 
 ### 🚧 In Development
 
@@ -379,7 +379,7 @@ src/
 
 - **Fit:** cover (default), contain, fill, none, scale-down (object-fit) · **Radius:** none, sm, md (default), lg, full · **Loading:** lazy (default), eager · **Fetch priority:** `fetchPriority` high/low/auto (`fetchpriority` attribute, `high` for LCP hero images)
 - **Features:**
-  - `src` + `alt` required; `width`/`height` rendered as attributes to reserve space and prevent layout shift (pair with `fit` when both are set)
+  - `src` + `alt` required; `width`/`height` rendered as attributes to reserve space and prevent layout shift (pair with `fit` when both are set); `srcSet`/`sizes` pass through responsive-image attributes (variants generated at build time by the consumer's bundler)
   - Responsive by default (`max-width: 100%`), placeholder background tone while loading
   - Optional `lightbox`: the thumbnail becomes a real `<button>` trigger that opens a full-screen `role="dialog"` preview of `lightboxSrc` (defaults to `src`, for a higher-res file); focus moves to the close button on open and is restored to the trigger on close, Tab contained, Escape/backdrop/close-button dismissal, page scroll-locked while open — built into the React and Vue adapters, `initImageLightbox()` for Twig consumers
   - The lightbox close button uses the `Icon` component (`xmark`), size configurable via `lightboxIconSize` (default `xl`); in React/Vue the registry loads lazily, so call `loadIconRegistry()` at the app entry for a synchronous first render

@@ -265,7 +265,7 @@ import "core-ui-library/styles";
 
 ### Image
 
-`src` and `alt` are always required (`alt=""` for decorative images). The image is responsive by default (`max-width: 100%`) and `width`/`height` are rendered as attributes, so pass them to reserve space and avoid layout shift — when both are set, pair them with `fit` (`cover` by default) to control cropping. `loading` is `lazy` by default; use `loading="eager"` + `fetchPriority="high"` for above-the-fold hero images.
+`src` and `alt` are always required (`alt=""` for decorative images). The image is responsive by default (`max-width: 100%`) and `width`/`height` are rendered as attributes, so pass them to reserve space and avoid layout shift — when both are set, pair them with `fit` (`cover` by default) to control cropping. `loading` is `lazy` by default; use `loading="eager"` + `fetchPriority="high"` for above-the-fold hero images. For responsive variants, pass `srcSet`/`sizes` (rendered as the `srcset`/`sizes` attributes) with URLs your bundler generated at build time. `src` stays as the fallback.
 
 ```tsx
 import { Image } from "core-ui-library/react";
