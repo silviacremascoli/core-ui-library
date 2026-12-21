@@ -14,6 +14,8 @@
         :height="height"
         :loading="loading"
         :fetchpriority="fetchPriority"
+        :srcset="srcSet"
+        :sizes="sizes"
         :class="classNames"
         v-bind="$attrs"
       />
@@ -56,6 +58,8 @@
     :height="height"
     :loading="loading"
     :fetchpriority="fetchPriority"
+    :srcset="srcSet"
+    :sizes="sizes"
     :class="classNames"
     v-bind="$attrs"
   />
@@ -82,6 +86,8 @@ export default defineComponent({
     radius: { type: String as PropType<ImageRadius>, default: 'md' },
     loading: { type: String as PropType<ImageLoading>, default: 'lazy' },
     fetchPriority: { type: String as PropType<ImageFetchPriority>, default: undefined },
+    srcSet: { type: String, default: undefined },
+    sizes: { type: String, default: undefined },
     lightbox: { type: Boolean, default: false },
     lightboxSrc: { type: String, default: '' },
     lightboxIconSize: { type: String as PropType<IconSize>, default: 'xl' },

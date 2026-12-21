@@ -15,6 +15,8 @@ export function Image({
   radius = 'md',
   loading = 'lazy',
   fetchPriority,
+  srcSet,
+  sizes,
   lightbox = false,
   lightboxSrc,
   lightboxIconSize = 'xl',
@@ -107,6 +109,8 @@ export function Image({
       height={height}
       loading={loading}
       fetchPriority={fetchPriority}
+      srcSet={srcSet}
+      sizes={sizes}
       className={classNames}
       {...props}
     />

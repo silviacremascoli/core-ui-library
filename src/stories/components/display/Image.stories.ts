@@ -12,6 +12,8 @@ export interface ImageArgs {
   radius?: 'none' | 'sm' | 'md' | 'lg' | 'full';
   loading?: 'lazy' | 'eager';
   fetchPriority?: 'high' | 'low' | 'auto';
+  srcSet?: string;
+  sizes?: string;
   lightbox?: boolean;
   lightboxSrc?: string;
   lightboxIconSize?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
@@ -44,6 +46,8 @@ const meta: Meta<ImageArgs> = {
     radius: { control: 'select', options: ['none', 'sm', 'md', 'lg', 'full'], description: 'Corner radius: none, sm, md (default), lg, or full (circle/pill)' },
     loading: { control: 'select', options: ['lazy', 'eager'], description: 'Native loading strategy: lazy (default) defers offscreen images; use eager for above-the-fold hero images' },
     fetchPriority: { control: 'select', options: ['high', 'low', 'auto'], description: 'Fetch priority hint (fetchpriority attribute): high for above-the-fold LCP hero images, low for offscreen images, auto (default) lets the browser decide' },
+    srcSet: { control: 'text', description: 'Candidate URLs with width descriptors (srcset attribute), e.g. "/img/photo-480.webp 480w, /img/photo-960.webp 960w"' },
+    sizes: { control: 'text', description: 'Sizes hint for srcset (sizes attribute), e.g. "(min-width: 992px) 45vw, 100vw"' },
     lightbox: { control: 'boolean', description: 'Enable the lightbox: the image becomes a button that opens a full-screen preview (role="dialog", Escape/backdrop/close-button dismiss, focus restored on close)' },
     lightboxSrc: { control: 'text', description: 'Full-size image shown in the lightbox overlay; defaults to src — pass a higher-resolution file than the thumbnail' },
     lightboxIconSize: { control: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'], description: 'Size of the lightbox close icon (Icon component size), default xl' },
@@ -142,6 +146,25 @@ export const HeroEager: Story = {
       description: {
         story:
           'Above-the-fold images should use `loading="eager"` plus `fetchPriority="high"` so the browser prioritizes them for LCP. `cui-image--full-width` stretches the image to its container while `fit="cover"` keeps the crop clean.',
+      },
+    },
+  },
+};
+export const Responsive: Story = {
+  args: {
+    src: 'https://picsum.photos/seed/cui-responsive/480/320',
+    srcSet:
+      'https://picsum.photos/seed/cui-responsive/480/320 480w, https://picsum.photos/seed/cui-responsive/960/640 960w, https://picsum.photos/seed/cui-responsive/1440/960 1440w',
+    sizes: '(min-width: 992px) 45vw, 100vw',
+    alt: 'Landscape photo served in three widths, picked by the browser',
+    width: 480,
+    height: 320,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `srcSet` (candidate URLs with width descriptors) and `sizes` (which slot the image occupies) to serve responsive variants — the browser picks the smallest adequate candidate. The component does not generate the files: build the variants with your bundler and hand the URLs over. `src` stays as the fallback.',
       },
     },
   },

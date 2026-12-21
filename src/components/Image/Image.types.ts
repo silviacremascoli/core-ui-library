@@ -33,6 +33,12 @@ export interface ImageProps {
   /** Fetch priority hint (rendered as the fetchpriority attribute): 'high' for above-the-fold LCP hero images, 'low' for offscreen images, 'auto' (default) lets the browser decide */
   fetchPriority?: ImageFetchPriority;
 
+  /** Candidate image URLs with width descriptors (rendered as the srcset attribute), e.g. '/img/photo-480.webp 480w, /img/photo-960.webp 960w' — generate the variants at build time */
+  srcSet?: string;
+
+  /** Sizes hint telling the browser which candidate to pick (rendered as the sizes attribute); pair with srcSet, e.g. '(min-width: 992px) 45vw, 100vw' */
+  sizes?: string;
+
   /** Enable the lightbox: the image becomes a button that opens a full-screen preview overlay (Escape, backdrop click and the close button dismiss it; focus is restored on close) */
   lightbox?: boolean;
 
@@ -55,6 +61,8 @@ export interface ImageArgs {
   radius?: ImageRadius;
   loading?: ImageLoading;
   fetchPriority?: ImageFetchPriority;
+  srcSet?: string;
+  sizes?: string;
   lightbox?: boolean;
   lightboxSrc?: string;
   lightboxIconSize?: IconSize;
