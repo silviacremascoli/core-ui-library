@@ -4,6 +4,23 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.6] - 2026-12-21
+
+### Added
+
+- **Image:** new component, live across React, Vue and Twig and exported from every entry point (`Image` from `core-ui-library/react|vue|twig`, `ReactImage` / `VueImage` / `TwigImage` at the combined package root, `imageTemplate` and `initImageLightbox` for Twig, shared `ImageProps`/`ImageArgs`/`ImageFit`/`ImageRadius`/`ImageLoading`/`ImageFetchPriority` types re-exported from the root):
+  - `src` and `alt` are required (`alt=""` for decorative images); the image is responsive by default (`max-width: 100%`) with a placeholder background tone while loading, and `width`/`height` are rendered as attributes to reserve space and prevent layout shift — when both are set, pair them with `fit` (`cover` default; also `contain`/`fill`/`none`/`scale-down`) to control cropping
+  - `radius` (`none`/`sm`/`md` default/`lg`/`full` — `full` for avatars), `loading` (`lazy` default, `eager` for above-the-fold images) and `fetchPriority` (`high`/`low`/`auto`, rendered as the `fetchpriority` attribute) for loading and LCP control; utility classes `cui-image--full-width` / `cui-image--centered`
+  - Optional `lightbox`: the thumbnail becomes a real `<button>` trigger (`aria-haspopup="dialog"`, `aria-label="Preview image: …"`, zoom-in cursor, `:focus-visible` ring) that opens a full-screen preview of `lightboxSrc` (defaults to `src`, for a higher-resolution file) in a `role="dialog"` + `aria-modal` overlay labelled with the image `alt`
+  - Lightbox accessibility, identical in all three adapters: focus moves to the close button on open and is restored to the trigger on close, Tab is contained inside the dialog, Escape closes from anywhere (document-level listener), backdrop click and the close button dismiss, and page scroll is locked while open. The close button is pinned to the viewport corner over the backdrop (never overlapping the image, which is capped below full-viewport so a corner button always fits), uses the `Icon` component (`xmark`, size via `lightboxIconSize`, default `xl`) and the theme's `--cui-color-text-inverse` for icon and focus ring. React/Vue handle the behavior internally; Twig consumers call the new `initImageLightbox()` (from `Image.behavior.ts`, exported from `core-ui-library/twig`) once after rendering — it is idempotent per element, so re-running after re-renders is safe
+  - `lightbox` combined with `className="cui-image--full-width"` keeps the image full width — the trigger wrapper stretches via `:has()`, so `width: 100%` on the image resolves against the container, not the shrink-to-fit wrapper
+  - In SSR setups (e.g. Astro) call `loadIconRegistry()` at the app entry so the close icon resolves synchronously; otherwise the React/Vue registry chunk loads lazily on first open
+  - Storybook stories: 6 documented stories under `Components/Display/Image` (Default, CroppedToBox, Contain, Avatar, HeroEager, Lightbox) with controls for every prop and the lightbox behavior wired into the canvas via `initImageLightbox()`
+
+### Docs
+
+- README and `docs/PROJECT-OVERVIEW.md` list Image as live (15 live components, 141 documented story variants), with a component-table row, a new `### Image` usage section in the README (props, lightbox behavior, Twig `initImageLightbox()`, SSR `loadIconRegistry()` note), the project-structure trees, a dedicated component section in the overview, and Phase 5 (Media) marked in progress with Image live
+
 ## [0.4.5] - 2026-12-14
 
 ### Changed
