@@ -2,7 +2,7 @@
 
 // Spacing utilities, compiled by Sass loops at build time
 // To add new utilities, $spacing-values must match the --cui-spacing-* tokens in ../global.css
-$spacing-values: 0, 2, 4, 6, 8, 10, 12, 16, 24, 32, 48, 64, 80, 96;
+$spacing-values: 0, 2, 4, 6, 8, 10, 12, 16, 24, 32, 40, 48, 64, 80, 96;
 
 // prop => comment group ("margin" | "padding" | "gap"); map order is the emission order
 $prop-kinds: (
