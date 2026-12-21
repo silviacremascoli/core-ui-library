@@ -16,6 +16,7 @@
         :fetchpriority="fetchPriority"
         :srcset="srcSet"
         :sizes="sizes"
+        :decoding="decoding"
         :class="classNames"
         v-bind="$attrs"
       />
@@ -60,6 +61,7 @@
     :fetchpriority="fetchPriority"
     :srcset="srcSet"
     :sizes="sizes"
+    :decoding="decoding"
     :class="classNames"
     v-bind="$attrs"
   />
@@ -68,7 +70,7 @@
 <script lang="ts">
 import { defineComponent, ref, computed, watch, onUnmounted, nextTick, PropType } from 'vue';
 import Icon from '../Icon/Icon.vue';
-import type { ImageFit, ImageRadius, ImageLoading, ImageFetchPriority } from '../../components/Image/Image.types';
+import type { ImageFit, ImageRadius, ImageLoading, ImageFetchPriority, ImageDecoding } from '../../components/Image/Image.types';
 import type { IconSize } from '../../components/Icon/Icon.types';
 
 const FOCUSABLE =
@@ -88,6 +90,7 @@ export default defineComponent({
     fetchPriority: { type: String as PropType<ImageFetchPriority>, default: undefined },
     srcSet: { type: String, default: undefined },
     sizes: { type: String, default: undefined },
+    decoding: { type: String as PropType<ImageDecoding>, default: 'async' },
     lightbox: { type: Boolean, default: false },
     lightboxSrc: { type: String, default: '' },
     lightboxIconSize: { type: String as PropType<IconSize>, default: 'xl' },

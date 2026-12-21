@@ -17,6 +17,7 @@ export function Image({
   fetchPriority,
   srcSet,
   sizes,
+  decoding = 'async',
   lightbox = false,
   lightboxSrc,
   lightboxIconSize = 'xl',
@@ -111,6 +112,7 @@ export function Image({
       fetchPriority={fetchPriority}
       srcSet={srcSet}
       sizes={sizes}
+      decoding={decoding}
       className={classNames}
       {...props}
     />

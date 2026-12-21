@@ -14,6 +14,7 @@ export interface ImageArgs {
   fetchPriority?: 'high' | 'low' | 'auto';
   srcSet?: string;
   sizes?: string;
+  decoding?: 'async' | 'sync' | 'auto';
   lightbox?: boolean;
   lightboxSrc?: string;
   lightboxIconSize?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
@@ -48,6 +49,7 @@ const meta: Meta<ImageArgs> = {
     fetchPriority: { control: 'select', options: ['high', 'low', 'auto'], description: 'Fetch priority hint (fetchpriority attribute): high for above-the-fold LCP hero images, low for offscreen images, auto (default) lets the browser decide' },
     srcSet: { control: 'text', description: 'Candidate URLs with width descriptors (srcset attribute), e.g. "/img/photo-480.webp 480w, /img/photo-960.webp 960w"' },
     sizes: { control: 'text', description: 'Sizes hint for srcset (sizes attribute), e.g. "(min-width: 992px) 45vw, 100vw"' },
+    decoding: { control: 'select', options: ['async', 'sync', 'auto'], description: 'Decoding hint (decoding attribute), default async — decode off the main thread; sync only when the image must decode before paint' },
     lightbox: { control: 'boolean', description: 'Enable the lightbox: the image becomes a button that opens a full-screen preview (role="dialog", Escape/backdrop/close-button dismiss, focus restored on close)' },
     lightboxSrc: { control: 'text', description: 'Full-size image shown in the lightbox overlay; defaults to src — pass a higher-resolution file than the thumbnail' },
     lightboxIconSize: { control: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'], description: 'Size of the lightbox close icon (Icon component size), default xl' },
@@ -59,6 +61,7 @@ const meta: Meta<ImageArgs> = {
     fit: 'cover',
     radius: 'md',
     loading: 'lazy',
+    decoding: 'async',
     lightboxIconSize: 'xl',
   },
 };
@@ -154,7 +157,7 @@ export const Responsive: Story = {
   args: {
     src: 'https://picsum.photos/seed/cui-responsive/480/320',
     srcSet:
-      'https://picsum.photos/seed/cui-responsive/480/320 480w, https://picsum.photos/seed/cui-responsive/960/640 960w, https://picsum.photos/seed/cui-responsive/1440/960 1440w',
+      'https://picsum.photos/seed/cui-responsive/480/320 480w, https://picsum.photos/seed/cui-responsive/960/640 960w, https://picsum.photos/seed/cui-responsive/1920/1280 1920w',
     sizes: '(min-width: 992px) 45vw, 100vw',
     alt: 'Landscape photo served in three widths, picked by the browser',
     width: 480,
@@ -164,7 +167,7 @@ export const Responsive: Story = {
     docs: {
       description: {
         story:
-          'Pass `srcSet` (candidate URLs with width descriptors) and `sizes` (which slot the image occupies) to serve responsive variants — the browser picks the smallest adequate candidate. The component does not generate the files: build the variants with your bundler and hand the URLs over. `src` stays as the fallback.',
+          'Pass `srcSet` (candidate URLs with width descriptors) and `sizes` (which slot the image occupies) to serve responsive variants — the browser picks the smallest adequate candidate. Include a 2x candidate (here `1920w` for a `960w` slot) so retina screens do not upscale. The component does not generate the files: build the variants with your bundler and hand the URLs over. `src` stays as the fallback. `decoding="async"` (the default) keeps decoding off the main thread.',
       },
     },
   },

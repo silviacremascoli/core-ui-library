@@ -7,6 +7,7 @@ export type ImageFit = 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
 export type ImageRadius = 'none' | 'sm' | 'md' | 'lg' | 'full';
 export type ImageLoading = 'lazy' | 'eager';
 export type ImageFetchPriority = 'high' | 'low' | 'auto';
+export type ImageDecoding = 'async' | 'sync' | 'auto';
 
 export interface ImageProps {
   /** Image source URL (required) */
@@ -39,6 +40,9 @@ export interface ImageProps {
   /** Sizes hint telling the browser which candidate to pick (rendered as the sizes attribute); pair with srcSet, e.g. '(min-width: 992px) 45vw, 100vw' */
   sizes?: string;
 
+  /** Decoding hint (rendered as the decoding attribute), default 'async' — lets the browser decode off the main thread; use 'sync' only when the image must be decoded before paint */
+  decoding?: ImageDecoding;
+
   /** Enable the lightbox: the image becomes a button that opens a full-screen preview overlay (Escape, backdrop click and the close button dismiss it; focus is restored on close) */
   lightbox?: boolean;
 
@@ -63,6 +67,7 @@ export interface ImageArgs {
   fetchPriority?: ImageFetchPriority;
   srcSet?: string;
   sizes?: string;
+  decoding?: ImageDecoding;
   lightbox?: boolean;
   lightboxSrc?: string;
   lightboxIconSize?: IconSize;
