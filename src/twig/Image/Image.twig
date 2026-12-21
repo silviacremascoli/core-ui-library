@@ -1,0 +1,49 @@
+{# Image Component - Twig Template #}
+{% if lightbox|default(false) %}
+<span class="cui-image-lightbox">
+  <button
+    type="button"
+    class="cui-image-lightbox-trigger"
+    aria-label="Preview image: {{ alt }}"
+    aria-haspopup="dialog"
+  >
+    <img
+      src="{{ src }}"
+      alt="{{ alt }}"
+      {% if width is defined %}width="{{ width }}"{% endif %}
+      {% if height is defined %}height="{{ height }}"{% endif %}
+      loading="{{ loading|default('lazy') }}"
+      {% if fetchPriority is defined %}fetchpriority="{{ fetchPriority }}"{% endif %}
+      class="cui-image cui-image--fit-{{ fit|default('cover') }} cui-image--radius-{{ radius|default('md') }}{% if className is defined %} {{ className|raw }}{% endif %}"
+    />
+  </button>
+  <div class="cui-lightbox-overlay" hidden>
+    <div
+      class="cui-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ alt }}"
+      tabindex="-1"
+    >
+      <button type="button" class="cui-lightbox__close" aria-label="Close image preview">
+        {{ closeIconMarkup|raw }}
+      </button>
+      <img
+        src="{{ lightboxSrc|default(src) }}"
+        alt="{{ alt }}"
+        class="cui-lightbox__image"
+      />
+    </div>
+  </div>
+</span>
+{% else %}
+<img
+  src="{{ src }}"
+  alt="{{ alt }}"
+  {% if width is defined %}width="{{ width }}"{% endif %}
+  {% if height is defined %}height="{{ height }}"{% endif %}
+  loading="{{ loading|default('lazy') }}"
+  {% if fetchPriority is defined %}fetchpriority="{{ fetchPriority }}"{% endif %}
+  class="cui-image cui-image--fit-{{ fit|default('cover') }} cui-image--radius-{{ radius|default('md') }}{% if className is defined %} {{ className|raw }}{% endif %}"
+/>
+{% endif %}

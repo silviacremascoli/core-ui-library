@@ -17,6 +17,7 @@ export type * from './components/Card/Card.types';
 export type * from './components/Checkbox/Checkbox.types';
 export type * from './components/Radio/Radio.types';
 export type * from './components/Modal/Modal.types';
+export type * from './components/Image/Image.types';
 
 // Preserve framework-qualified names at the combined package root.
 export {
@@ -25,6 +26,7 @@ export {
 	Label as ReactLabel,
 	Fieldset as ReactFieldset,
 	Typography as ReactTypography,
+	Image as ReactImage,
 } from './react';
 export {
 	Button as VueButton,
@@ -32,6 +34,7 @@ export {
 	Label as VueLabel,
 	Fieldset as VueFieldset,
 	Typography as VueTypography,
+	Image as VueImage,
 } from './vue';
 export {
 	Button as TwigButton,
@@ -39,6 +42,7 @@ export {
 	Label as TwigLabel,
 	Fieldset as TwigFieldset,
 	Typography as TwigTypography,
+	Image as TwigImage,
 } from './twig';
 
 
